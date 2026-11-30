@@ -1,0 +1,13 @@
+{
+  "name": "shishang-zuiqiang/backend",
+  "description": "PHP JSON API for the Shishang Zuiqiang campus food app",
+  "type": "project",
+  "require": {
+    "php": ">=8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}

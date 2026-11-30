@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root {
+  color-scheme: light;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f8f7f4;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f8f7f4;
+  color: #252720;
+}
+
+::selection {
+  background: #d5ed8b;
+  color: #252720;
+}

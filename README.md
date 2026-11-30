@@ -28,31 +28,41 @@
 
 ## 技术栈
 
-待团队确认。建议在开始编码前共同完成以下决策：
+当前已确定的基础技术方案：
 
-- 前端框架与 UI 方案
-- 后端语言、框架与数据库
-- 用户登录和鉴权方式
-- 图片存储与部署方案
-- 比赛演示环境与数据来源
-
-技术决策确定后，请在本节补充实际版本与启动命令。
+- 前端：Nuxt 3（Vue.js）+ Nuxt UI
+- 后端：PHP 8.2+，先以轻量 JSON API 起步
+- 缓存与日志：开发期写入仓库内 `backend/storage/cache/` 和 `backend/storage/logs/`，运行数据由 Git 忽略
+- 数据库、登录鉴权、图片存储与部署方式：待团队评审
 
 ## 目录结构
 
 ```text
 .
-├─ .github/              # Issue 与 Pull Request 模板
+├─ backend/              # PHP JSON API 与本地缓存/日志
+├─ frontend/             # Nuxt 3 + Nuxt UI
 ├─ docs/                 # 需求、设计、接口和会议记录
+├─ .github/              # Issue 与 Pull Request 模板
 ├─ README.md             # 项目说明
 └─ CONTRIBUTING.md       # 团队协作规范
 ```
 
-源代码目录将在技术方案确定后补充。
-
 ## 本地开发
 
-代码初始化后补充环境要求、安装依赖、配置环境变量和启动项目的命令。
+环境要求：Node.js 20+、npm、PHP 8.2+。当前项目尚无外部 PHP 依赖。
+
+```bash
+# 前端
+cd frontend
+npm install
+npm run dev
+
+# 另开终端启动后端
+cd backend
+php -S 127.0.0.1:8000 -t public
+```
+
+前端默认访问 `http://127.0.0.1:8000/api/health.php`。可用 `NUXT_PUBLIC_API_BASE` 修改后端地址；后端跨域白名单可用 `CORS_ALLOWED_ORIGINS` 设置。具体说明见 [技术结构与本地开发](docs/technical-overview.md)。
 
 请勿把真实密码、API Key、数据库连接串或其他密钥提交到仓库。
 
@@ -68,6 +78,7 @@
 ## 文档索引
 
 - [产品需求草案](docs/product-brief.md)
+- [技术结构与本地开发](docs/technical-overview.md)
 - [团队协作规范](CONTRIBUTING.md)
 
 ## 参赛信息

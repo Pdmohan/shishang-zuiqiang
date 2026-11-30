@@ -73,3 +73,8 @@ uploads/
 storage/
 data/local/
 
+# Runtime cache and logs are stored locally inside the PHP backend
+!backend/storage/
+backend/storage/*
+!backend/storage/.gitignore
+

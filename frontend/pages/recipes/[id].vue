@@ -10,7 +10,10 @@
 
       <article v-else>
         <p class="site-eyebrow">{{ categoryName }}</p>
-        <h1 class="site-title">{{ recipe.name }}</h1>
+        <div class="title-row">
+          <h1 class="site-title">{{ recipe.name }}</h1>
+          <FavoriteButton v-if="favoriteRecipe" :recipe="favoriteRecipe" show-label />
+        </div>
         <p class="site-lead">{{ recipe.summary }}</p>
 
         <div class="site-meta facts">
@@ -66,6 +69,8 @@
 </template>
 
 <script setup lang="ts">
+import type { FavoriteRecipe } from '~/composables/useFavorites'
+
 interface RecipeIngredient {
   id: string
   name: string
@@ -106,11 +111,24 @@ const { data, pending } = await useAsyncData(
   { watch: [id] },
 )
 
-const recipe = computed(() => data.value)
-const mainIngredients = computed(() => recipe.value?.ingredients.filter(item => item.role === 'main') ?? [])
-const seasoningIngredients = computed(() => recipe.value?.ingredients.filter(item => item.role !== 'main') ?? [])
+const recipe = computed<RecipeDetail | null>(() => data.value ?? null)
+const mainIngredients = computed(() => recipe.value?.ingredients.filter((item: RecipeIngredient) => item.role === 'main') ?? [])
+const seasoningIngredients = computed(() => recipe.value?.ingredients.filter((item: RecipeIngredient) => item.role !== 'main') ?? [])
 
 const categoryName = computed(() => recipe.value?.categoryName ?? '')
+const favoriteRecipe = computed<FavoriteRecipe | null>(() => recipe.value
+  ? {
+      id: recipe.value.id,
+      name: recipe.value.name,
+      category: recipe.value.category,
+      categoryName: recipe.value.categoryName,
+      difficulty: recipe.value.difficulty,
+      time: recipe.value.time,
+      servings: recipe.value.servings,
+      taste: recipe.value.taste,
+      summary: recipe.value.summary,
+    }
+  : null)
 
 const difficultyText: Record<string, string> = {
   easy: '新手友好',
@@ -130,6 +148,14 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 .back {
   display: inline-block;
   font-size: 14px;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .facts {

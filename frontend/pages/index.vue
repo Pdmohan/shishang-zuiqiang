@@ -11,6 +11,7 @@
         <a href="#拼饭">一起拼饭</a>
         <a href="/recipes">菜谱</a>
         <a href="/ingredients">食材</a>
+        <a href="/favorites">我的收藏</a>
       </nav>
       <button type="button" class="ghost-btn">登录 / 注册</button>
     </header>
@@ -35,19 +36,39 @@
 
           <aside class="menu-card rise" style="--d: 300ms" aria-label="今日精选菜单">
             <div class="menu-head">
-              <span class="menu-kicker">Today's Menu</span>
-              <span class="menu-title">今日精选</span>
+              <div class="menu-heading">
+                <span class="menu-kicker">Today's Menu</span>
+                <span class="menu-title">今天吃什么</span>
+              </div>
+              <button
+                type="button"
+                class="menu-shuffle"
+                :disabled="!recipePool.length"
+                @click="pickMenu"
+              >
+                换一换
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 7h-4.5a4 4 0 0 0-3.2 1.6L8 14.4A4 4 0 0 1 4.8 16H3" />
+                  <path d="m17 4 3 3-3 3" />
+                  <path d="M3 8h1.8A4 4 0 0 1 8 9.6l.7 1" />
+                  <path d="m17 14 3 3-3 3" />
+                </svg>
+              </button>
             </div>
-            <ol class="menu-list">
-              <li v-for="food in featuredFoods" :key="food.name">
-                <div>
-                  <h3>{{ food.name }}</h3>
-                  <p>{{ food.place }}</p>
-                </div>
-                <strong>{{ food.price }}</strong>
+            <TransitionGroup tag="ol" name="menu-swap" class="menu-list">
+              <li v-for="recipe in menuRecipes" :key="recipe.id">
+                <NuxtLink :to="`/recipes/${recipe.id}`" class="menu-link">
+                  <div>
+                    <h3>{{ recipe.name }}</h3>
+                    <p>{{ recipe.categoryName }} · {{ recipe.taste }}</p>
+                  </div>
+                  <strong>{{ recipe.time }}<small>分钟</small></strong>
+                </NuxtLink>
               </li>
-            </ol>
-            <p class="menu-foot">为你挑选，不让选择变成负担。</p>
+            </TransitionGroup>
+            <p class="menu-foot">
+              {{ recipePool.length ? '点菜名看做法，换一换发现新口味。' : '连接后端后，将为你随机推荐菜谱。' }}
+            </p>
           </aside>
         </section>
       </div>
@@ -108,6 +129,33 @@ interface ApiHealth {
   timestamp: string
 }
 
+interface RecipeSummary {
+  id: string
+  name: string
+  category: string
+  difficulty: string
+  time: number
+  servings: number
+  taste: string
+  summary: string
+  image?: string | null
+}
+
+interface RecipeList {
+  status: string
+  categories: Array<{ id: string, name: string }>
+  data: RecipeSummary[]
+}
+
+interface MenuRecipe {
+  id: string
+  name: string
+  category: string
+  categoryName: string
+  time: number
+  taste: string
+}
+
 const config = useRuntimeConfig()
 const apiState = ref<'checking' | 'online' | 'offline'>('checking')
 const apiMessage = computed(() => {
@@ -115,6 +163,31 @@ const apiMessage = computed(() => {
   if (apiState.value === 'offline') return '后端暂未连接'
   return '正在检查后端…'
 })
+
+const fallbackMenu: MenuRecipe[] = [
+  { id: 'xihongshi-chao-jidan', name: '西红柿炒鸡蛋', category: 'home', categoryName: '家常热菜', time: 15, taste: '酸甜' },
+  { id: 'qingjiao-rousi', name: '青椒肉丝', category: 'home', categoryName: '家常热菜', time: 20, taste: '咸鲜微辣' },
+  { id: 'hongshao-paigu', name: '红烧排骨', category: 'meat', categoryName: '荤菜与炖煮', time: 60, taste: '咸甜' },
+]
+
+const recipePool = ref<MenuRecipe[]>([])
+const menuRecipes = ref<MenuRecipe[]>(fallbackMenu)
+
+function pickMenu() {
+  if (!recipePool.value.length) return
+
+  const visibleIds = new Set(menuRecipes.value.map((recipe: MenuRecipe) => recipe.id))
+  const freshRecipes = recipePool.value.filter((recipe: MenuRecipe) => !visibleIds.has(recipe.id))
+  const candidates = freshRecipes.length >= 3 ? freshRecipes : recipePool.value
+  const shuffled = [...candidates]
+
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1))
+    ;[shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex]!, shuffled[index]!]
+  }
+
+  menuRecipes.value = shuffled.slice(0, 3)
+}
 
 // 图片来自 Pexels（Pexels License，可免费商用，无需署名）
 const featuredFoods = [
@@ -129,6 +202,22 @@ onMounted(async () => {
     apiState.value = result.status === 'ok' ? 'online' : 'offline'
   } catch {
     apiState.value = 'offline'
+  }
+
+  try {
+    const result = await $fetch<RecipeList>(`${config.public.apiBase}/api/recipes.php`)
+    const categoryNames = Object.fromEntries(result.categories.map(item => [item.id, item.name]))
+    recipePool.value = result.data.map(recipe => ({
+      id: recipe.id,
+      name: recipe.name,
+      category: recipe.category,
+      categoryName: categoryNames[recipe.category] ?? recipe.category,
+      time: recipe.time,
+      taste: recipe.taste,
+    }))
+    pickMenu()
+  } catch {
+    // 保留静态菜单，页面在 API 未启动时仍可正常浏览
   }
 })
 </script>
@@ -223,16 +312,34 @@ onMounted(async () => {
   content: ""; position: absolute; inset: -1px; border-radius: 28px; pointer-events: none;
   background: radial-gradient(360px 220px at 100% 0%, rgba(213, 237, 139, 0.14), transparent 70%);
 }
-.menu-head { position: relative; display: flex; flex-direction: column; gap: 10px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.menu-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.menu-heading { display: flex; flex-direction: column; gap: 10px; }
 .menu-kicker { color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 16px; }
 .menu-title { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.menu-shuffle {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; height: 32px; padding: 0 12px;
+  border: 1px solid rgba(242, 239, 231, 0.16); border-radius: 999px; background: transparent;
+  color: var(--muted); font: inherit; font-size: 12px; cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.menu-shuffle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.menu-shuffle:hover:not(:disabled) { color: var(--accent); border-color: rgba(213, 237, 139, 0.45); background: rgba(213, 237, 139, 0.06); }
+.menu-shuffle:disabled { opacity: 0.45; cursor: default; }
 .menu-list { position: relative; margin: 0; padding: 0; list-style: none; }
 .menu-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .menu-list li:last-child { border-bottom: 0; }
+.menu-link { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 16px; color: inherit; text-decoration: none; }
+.menu-link > div { min-width: 0; }
 .menu-list h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
 .menu-list p { margin: 0; color: var(--faint); font-size: 12px; }
-.menu-list strong { color: var(--accent); font-size: 20px; font-weight: 600; white-space: nowrap; }
+.menu-list strong { display: inline-flex; align-items: baseline; gap: 2px; color: var(--accent); font-size: 20px; font-weight: 600; white-space: nowrap; }
+.menu-list strong small { color: var(--faint); font-size: 11px; font-weight: 400; }
+.menu-link:hover h3 { color: var(--accent); }
+.menu-link:hover strong { color: #e3f5a6; }
 .menu-foot { position: relative; margin: 14px 0 0; color: var(--faint); font-size: 12px; letter-spacing: 0.04em; }
+.menu-swap-enter-active, .menu-swap-leave-active { transition: opacity .22s ease, transform .22s ease; }
+.menu-swap-enter-from, .menu-swap-leave-to { opacity: 0; transform: translateY(6px); }
+.menu-swap-leave-active { position: absolute; width: 100%; }
 
 /* Sections */
 .recommendations { padding: 120px 40px 120px; }

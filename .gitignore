@@ -12,6 +12,7 @@ dist/
 build/
 .next/
 .nuxt/
+.output/
 .cache/
 coverage/
 *.tsbuildinfo

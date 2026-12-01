@@ -230,7 +230,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 
 .steps p {
   margin: 0;
-  color: rgba(242, 239, 231, 0.86);
+  color: var(--text-soft);
   font-size: 15px;
   line-height: 1.8;
 }

@@ -30,10 +30,7 @@
 
       <section class="browse-tools" aria-label="搜索和筛选菜谱">
         <label class="search-field">
-          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
+          <UIcon name="i-ri-search-line" size="17" class="search-icon" />
           <input
             v-model.trim="keyword"
             type="search"
@@ -47,7 +44,7 @@
             aria-label="清空搜索"
             @click="keyword = ''"
           >
-            ×
+            <UIcon name="i-ri-close-line" size="16" />
           </button>
         </label>
 
@@ -153,7 +150,8 @@ interface RecipeList {
 }
 
 const config = useRuntimeConfig()
-const category = ref('')
+const route = useRoute()
+const category = ref(typeof route.query.category === 'string' ? route.query.category : '')
 const keyword = ref('')
 const difficulty = ref('')
 const maxTime = ref<number | null>(null)
@@ -250,7 +248,7 @@ useHead({ title: '菜谱 · 食上最强' })
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: rgba(242, 239, 231, 0.025);
+  background: var(--surface-soft);
 }
 
 .search-field {
@@ -262,22 +260,17 @@ useHead({ title: '菜谱 · 食上最强' })
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(11, 12, 10, 0.45);
+  background: var(--surface-strong);
   transition: border-color 0.2s ease;
 }
 
 .search-field:focus-within {
-  border-color: rgba(213, 237, 139, 0.6);
+  border-color: var(--accent);
 }
 
 .search-icon {
   flex: none;
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: var(--muted);
-  stroke-linecap: round;
-  stroke-width: 1.8;
+  color: var(--muted);
 }
 
 .search-field input {
@@ -291,7 +284,7 @@ useHead({ title: '菜谱 · 食上最强' })
 }
 
 .search-field input::placeholder {
-  color: rgba(242, 239, 231, 0.38);
+  color: var(--placeholder);
 }
 
 .search-field input::-webkit-search-cancel-button {
@@ -299,13 +292,15 @@ useHead({ title: '菜谱 · 食上最强' })
 }
 
 .clear-search {
+  display: grid;
   flex: none;
   width: 24px;
   height: 24px;
   padding: 0;
+  place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgba(242, 239, 231, 0.08);
+  background: var(--surface);
   color: var(--muted);
   font-size: 18px;
   line-height: 1;

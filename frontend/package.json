@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.161",
+    "@iconify-json/ri": "^1.2.10",
     "@nuxt/ui": "^3.0.0",
     "nuxt": "^3.17.5"
   },

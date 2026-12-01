@@ -32,6 +32,10 @@
 - 菜谱按分类、难度和耗时筛选，支持按菜名、口味、简介关键词搜索
 - 菜谱列表和详情页均可收藏，导航显示收藏数量并可在“我的收藏”统一管理
 - 收藏保存在浏览器本地，刷新后仍会保留，演示阶段无需登录或数据库
+- 支持注册、登录、退出和账号页；密码加密保存，登录状态通过 PHP Session 保持
+- 支持浅色/深色主题：20:00–07:59 自动深色，其余时间自动浅色，也可手动选择
+- 首页新增“一日三餐”场景入口、菜谱/食材统计条，并可直接跳到对应分类
+- 全站提供带阅读进度的悬浮回到顶部按钮，底部字标带漂浮与光晕动效
 - 菜谱详情展示食材用量、主辅料区分、步骤和小贴士
 - 食材列表支持分类与关键词搜索，并可从食材反查相关菜谱
 - 首页展示后端 API 连接状态，API 未启动时仍保留静态内容可浏览
@@ -40,16 +44,17 @@
 
 当前已确定的基础技术方案：
 
-- 前端：Nuxt 3（Vue.js）+ Nuxt UI
+- 前端：Nuxt 3（Vue.js）+ Nuxt UI + Remix Icon
 - 后端：PHP 8.2+，先以轻量 JSON API 起步
-- 缓存与日志：开发期写入仓库内 `backend/storage/cache/` 和 `backend/storage/logs/`，运行数据由 Git 忽略
-- 数据库、登录鉴权、图片存储与部署方式：待团队评审
+- 账号：PHP Session + JSON 文件用户存储，密码使用 `password_hash` 加密
+- 缓存、日志、账号与 Session：开发期写入 `backend/storage/`，运行数据由 Git 忽略
+- 数据库、图片存储与正式部署方式：待团队评审
 
 ## 目录结构
 
 ```text
 .
-├─ backend/              # PHP JSON API 与本地缓存/日志
+├─ backend/              # PHP JSON API、账号、会话与本地存储
 ├─ frontend/             # Nuxt 3 + Nuxt UI
 ├─ docs/                 # 需求、设计、接口和会议记录
 ├─ .github/              # Issue 与 Pull Request 模板
@@ -72,9 +77,11 @@ cd backend
 php -S 127.0.0.1:8000 -t public
 ```
 
-前端默认访问 `http://127.0.0.1:8000/api/health.php`。可用 `NUXT_PUBLIC_API_BASE` 修改后端地址；后端跨域白名单可用 `CORS_ALLOWED_ORIGINS` 设置。具体说明见 [技术结构与本地开发](docs/technical-overview.md)。
+前端默认通过同源 `/api/**` 访问后端，由 Nuxt 代理到 `http://127.0.0.1:8000`，这样账号 Cookie 在 `localhost` 和 `127.0.0.1` 下都能正常工作。可用 `NUXT_API_PROXY_TARGET` 修改代理目标；`NUXT_PUBLIC_API_BASE` 可改为直连地址。具体说明见 [技术结构与本地开发](docs/technical-overview.md)。
 
 前端默认打开 `http://127.0.0.1:3000/`。开发模式下修改 `frontend/` 中的页面或样式会自动热更新，不需要手动重新构建。
+
+主题默认跟随本地时间：20:00–07:59 使用深色，08:00–19:59 使用浅色。导航栏的太阳/月亮按钮可以切换“跟随时间 / 浅色 / 深色”，选择会保存在浏览器 `localStorage` 的 `sszq-theme` 中。
 
 ### 生产构建预览
 
@@ -101,6 +108,7 @@ npm run preview
 
 - [产品需求草案](docs/product-brief.md)
 - [技术结构与本地开发](docs/technical-overview.md)
+- [账号 API](docs/account-api.md)
 - [团队协作规范](CONTRIBUTING.md)
 
 ## 参赛信息

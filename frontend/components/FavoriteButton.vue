@@ -8,9 +8,7 @@
     :title="active ? '取消收藏' : '收藏菜谱'"
     @click.stop.prevent="toggleFavorite(recipe)"
   >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
-    </svg>
+    <UIcon :name="active ? 'i-ri-heart-3-fill' : 'i-ri-heart-3-line'" size="17" />
     <span v-if="showLabel">{{ active ? '已收藏' : '收藏' }}</span>
   </button>
 </template>
@@ -40,9 +38,9 @@ const active = computed(() => isFavorite(props.recipe.id))
   gap: 7px;
   height: 36px;
   padding: 0 13px;
-  border: 1px solid rgba(242, 239, 231, 0.16);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(11, 12, 10, 0.5);
+  background: var(--surface-strong);
   color: var(--muted);
   font: inherit;
   font-size: 13px;
@@ -52,30 +50,15 @@ const active = computed(() => isFavorite(props.recipe.id))
 }
 
 .favorite-button:hover {
-  border-color: rgba(213, 237, 139, 0.5);
+  border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-1px);
 }
 
-.favorite-button svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
-  transition: fill 0.2s ease;
-}
-
 .favorite-button.is-favorite {
-  border-color: rgba(232, 201, 138, 0.5);
-  background: rgba(232, 201, 138, 0.08);
-  color: #e8c98a;
-}
-
-.favorite-button.is-favorite svg {
-  fill: currentColor;
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold);
 }
 
 .favorite-button--floating {

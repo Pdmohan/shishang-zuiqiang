@@ -1,0 +1,239 @@
+[
+  {
+    "id": "fanqie-jidan-tang",
+    "name": "番茄蛋花汤",
+    "category": "soup",
+    "difficulty": "easy",
+    "time": 10,
+    "servings": 2,
+    "taste": "酸鲜",
+    "summary": "番茄先炒出汁，加水煮开后淋入蛋液，五分钟就能端上桌。",
+    "ingredients": [
+      { "id": "fanqie", "amount": "2 个", "role": "main" },
+      { "id": "jidan", "amount": "2 个", "role": "main" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "1 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "番茄切块，鸡蛋打散。",
+      "热锅热油，炒番茄至出汁。",
+      "加入约 800 毫升热水煮开。",
+      "边搅拌边淋入蛋液，形成蛋花。",
+      "加盐调味，撒葱花，淋香油即可。"
+    ],
+    "tips": ["蛋液要慢慢倒入，蛋花才会更细。"]
+  },
+  {
+    "id": "zicai-jidan-tang",
+    "name": "紫菜蛋花汤",
+    "category": "soup",
+    "difficulty": "easy",
+    "time": 8,
+    "servings": 2,
+    "taste": "鲜咸",
+    "summary": "一把紫菜加一个鸡蛋，宿舍里最省事的快速汤品。",
+    "ingredients": [
+      { "id": "zicai", "amount": "1 小把", "role": "main" },
+      { "id": "jidan", "amount": "1 个", "role": "main" },
+      { "id": "xiami", "amount": "1 小把", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "紫菜撕成小片，虾米用温水泡软。",
+      "水烧开后放入虾米和虾米水煮 2 分钟。",
+      "放入紫菜，淋入蛋液搅成蛋花。",
+      "加盐和香油调味，撒葱花即可。"
+    ],
+    "tips": ["紫菜要最后放，煮太久会发硬。"]
+  },
+  {
+    "id": "donggua-paigu-tang",
+    "name": "冬瓜排骨汤",
+    "category": "soup",
+    "difficulty": "medium",
+    "time": 60,
+    "servings": 3,
+    "taste": "清鲜",
+    "summary": "排骨炖出的汤底清甜，冬瓜吸饱了汤汁，清爽又不油腻。",
+    "ingredients": [
+      { "id": "paigu", "amount": "400 克", "role": "main" },
+      { "id": "donggua", "amount": "半个", "role": "main" },
+      { "id": "jiang", "amount": "4 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "排骨冷水焯去血沫，洗净。",
+      "冬瓜去皮去籽，切厚块。",
+      "排骨加水、姜片、葱段和料酒，大火烧开后转小火炖 40 分钟。",
+      "放入冬瓜，继续小火炖 15 分钟，至冬瓜变透明。",
+      "加盐调味即可。"
+    ],
+    "tips": ["冬瓜要最后放，煮久了会过于绵软。"]
+  },
+  {
+    "id": "yumi-paigu-tang",
+    "name": "玉米排骨汤",
+    "category": "soup",
+    "difficulty": "medium",
+    "time": 90,
+    "servings": 3,
+    "taste": "甜鲜",
+    "summary": "玉米的甜香与胡萝卜的清甜融进排骨汤里，是一锅香甜滋补的家常汤。",
+    "ingredients": [
+      { "id": "paigu", "amount": "400 克", "role": "main" },
+      { "id": "yumi", "amount": "1 根", "role": "main" },
+      { "id": "huluobo", "amount": "1 根", "role": "main" },
+      { "id": "jiang", "amount": "4 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "排骨焯水去血沫，玉米切段，胡萝卜切滚刀块。",
+      "锅中加水、排骨、姜片、葱段和料酒，大火烧开后转小火炖 45 分钟。",
+      "放入玉米段和胡萝卜，继续炖 30 分钟。",
+      "加盐调味即可。"
+    ],
+    "tips": ["玉米段切得稍大，炖煮后不易散。"]
+  },
+  {
+    "id": "suanla-tang",
+    "name": "酸辣汤",
+    "category": "soup",
+    "difficulty": "medium",
+    "time": 25,
+    "servings": 3,
+    "taste": "酸辣鲜香",
+    "summary": "醋与胡椒的酸辣直冲鼻尖，木耳、豆腐和蛋花让汤浓郁又丰富。",
+    "ingredients": [
+      { "id": "doufu", "amount": "100 克", "role": "main" },
+      { "id": "muer", "amount": "10 克（泡发）", "role": "main" },
+      { "id": "jidan", "amount": "1 个", "role": "main" },
+      { "id": "baicu", "amount": "3 大勺", "role": "seasoning" },
+      { "id": "heihujiao", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "lajiaojiang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "dianfen", "amount": "1 大勺（水淀粉）", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "豆腐、木耳切丝，鸡蛋打散。",
+      "锅中加水烧开，放入豆腐丝、木耳丝煮 3 分钟。",
+      "加入生抽、盐、辣椒酱和黑胡椒调味。",
+      "用水淀粉勾薄芡，边搅边淋入蛋液。",
+      "最后加白醋和香油，出锅前搅匀即可。"
+    ],
+    "tips": ["白醋最后放，酸味才够鲜明。", "芡汁要薄，口感更清爽。"]
+  },
+  {
+    "id": "xianggu-doufu-tang",
+    "name": "菌菇豆腐汤",
+    "category": "soup",
+    "difficulty": "easy",
+    "time": 20,
+    "servings": 2,
+    "taste": "鲜咸",
+    "summary": "多种菌菇同煮，汤色奶白，豆腐嫩滑，素食者也能喝得鲜美。",
+    "ingredients": [
+      { "id": "xianggu", "amount": "3 朵", "role": "main" },
+      { "id": "jinzhengu", "amount": "1 小把", "role": "main" },
+      { "id": "doufu", "amount": "1 盒", "role": "main" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "香菇切片，金针菇去根，豆腐切块。",
+      "锅中少油，炒香姜片和葱段。",
+      "加入热水和香菇片，大火煮开。",
+      "放入豆腐和金针菇，中火煮 8 分钟。",
+      "加盐调味，淋香油即可。"
+    ],
+    "tips": ["先炒香菇，汤底会更鲜。"]
+  },
+  {
+    "id": "lianou-paigu-tang",
+    "name": "莲藕排骨汤",
+    "category": "soup",
+    "difficulty": "medium",
+    "time": 90,
+    "servings": 3,
+    "taste": "清甜",
+    "summary": "藕粉香甜，排骨软嫩，一锅汤带来秋天的温润感觉。",
+    "ingredients": [
+      { "id": "paigu", "amount": "400 克", "role": "main" },
+      { "id": "lianou", "amount": "半节", "role": "main" },
+      { "id": "jiang", "amount": "4 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "heihujiao", "amount": "少许", "role": "seasoning" }
+    ],
+    "steps": [
+      "排骨焯水去血沫，莲藕去皮切块。",
+      "锅中加水、排骨、姜葱和料酒，大火煮开后转小火炖 50 分钟。",
+      "放入莲藕块，再炖 30 分钟。",
+      "加盐和少许黑胡椒调味即可。"
+    ],
+    "tips": ["莲藕切块后尽快入锅，减少氧化变色。"]
+  },
+  {
+    "id": "haidai-paigu-tang",
+    "name": "海带排骨汤",
+    "category": "soup",
+    "difficulty": "medium",
+    "time": 80,
+    "servings": 3,
+    "taste": "鲜咸",
+    "summary": "海带煮至软滑，汤底带着海味的鲜，是一碗经典的家常营养汤。",
+    "ingredients": [
+      { "id": "paigu", "amount": "400 克", "role": "main" },
+      { "id": "haidai", "amount": "1 把（泡发）", "role": "main" },
+      { "id": "jiang", "amount": "4 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "海带干品泡软，切成小块。",
+      "排骨焯水去血沫，洗净。",
+      "锅中加水、排骨、姜葱和料酒，大火烧开后转小火炖 40 分钟。",
+      "放入海带，继续炖 30 分钟至软烂。",
+      "加盐调味即可。"
+    ],
+    "tips": ["海带要泡透再煮，否则口感会发硬。"]
+  },
+  {
+    "id": "sigua-jidan-tang",
+    "name": "丝瓜蛋汤",
+    "category": "soup",
+    "difficulty": "easy",
+    "time": 10,
+    "servings": 2,
+    "taste": "清鲜",
+    "summary": "丝瓜煮至翠绿，鸡蛋轻轻搅散，清爽的一碗汤适合夏天的晚饭。",
+    "ingredients": [
+      { "id": "sigua", "amount": "1 根", "role": "main" },
+      { "id": "jidan", "amount": "2 个", "role": "main" },
+      { "id": "jiang", "amount": "2 片", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "丝瓜去皮切片，鸡蛋打散。",
+      "锅中加水和姜片烧开。",
+      "放入丝瓜煮 3 分钟，至颜色变得翠绿。",
+      "淋入蛋液，搅散成蛋花。",
+      "加盐和香油调味即可。"
+    ],
+    "tips": ["丝瓜煮太久会发黄，断生即可。"]
+  }
+]

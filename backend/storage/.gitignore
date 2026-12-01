@@ -1,0 +1,3 @@
+# Runtime cache and logs stay local to this repository and are never committed.
+*
+!.gitignore

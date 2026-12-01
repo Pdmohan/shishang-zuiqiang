@@ -1,0 +1,202 @@
+[
+  {
+    "id": "jidan-bing",
+    "name": "手抓饼鸡蛋卷",
+    "category": "breakfast",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 1,
+    "taste": "咸香",
+    "summary": "手抓饼煎至外酥里软，裹上鸡蛋、生菜与火腿，一卷就是一顿早餐。",
+    "ingredients": [
+      { "id": "shoujiaobing", "amount": "1 张", "role": "main" },
+      { "id": "jidan", "amount": "1 个", "role": "main" },
+      { "id": "shengcai", "amount": "2 片", "role": "seasoning" },
+      { "id": "huotui", "amount": "1 片", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "1 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "手抓饼放入平底锅，小火煎至两面微黄。",
+      "鸡蛋打在饼中间，用铲子摊开，撒少许盐。",
+      "蛋液凝固后翻面，将饼边折向中间。",
+      "放入生菜和火腿，卷起切段即可。"
+    ],
+    "tips": ["鸡蛋摊开后再放配料，卷起来不容易散。"]
+  },
+  {
+    "id": "pidan-shourou-zhou",
+    "name": "皮蛋瘦肉粥",
+    "category": "breakfast",
+    "difficulty": "easy",
+    "time": 60,
+    "servings": 2,
+    "taste": "咸鲜",
+    "summary": "大米熬到绵软，肉丝与皮蛋的鲜香融入粥底，暖胃又好消化。",
+    "ingredients": [
+      { "id": "dami", "amount": "100 克", "role": "main" },
+      { "id": "pidan", "amount": "1 个", "role": "main" },
+      { "id": "zhulijian", "amount": "80 克", "role": "main" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "heihujiao", "amount": "少许", "role": "seasoning" }
+    ],
+    "steps": [
+      "大米洗净，浸泡 30 分钟。",
+      "猪里脊切丝，用生抽和淀粉腌 5 分钟。",
+      "锅中加水和大米，大火烧开后转小火熬 30 分钟，期间搅动防粘底。",
+      "皮蛋切块，放入粥中，加姜片再熬 10 分钟。",
+      "放入肉丝煮熟，加盐和黑胡椒调味，撒葱花即可。"
+    ],
+    "tips": ["粥要用小火慢熬，搅动几次可以防止粘底。"]
+  },
+  {
+    "id": "congyou-jidan-bing",
+    "name": "葱花鸡蛋饼",
+    "category": "breakfast",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 1,
+    "taste": "咸香",
+    "summary": "面糊里加葱花与鸡蛋，煎至两面金黄，外香内软，是最简单的早餐饼。",
+    "ingredients": [
+      { "id": "mianfen", "amount": "100 克", "role": "main" },
+      { "id": "jidan", "amount": "1 个", "role": "main" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "面粉加水、盐搅成稀糊，加入鸡蛋和葱花搅匀。",
+      "平底锅热油，倒入面糊摊平。",
+      "中小火煎至底部定型，翻面再煎至两面金黄。",
+      "切块装盘即可。"
+    ],
+    "tips": ["面糊稀一点，饼会更薄更脆。"]
+  },
+  {
+    "id": "congyou-bing",
+    "name": "葱油饼",
+    "category": "breakfast",
+    "difficulty": "medium",
+    "time": 40,
+    "servings": 2,
+    "taste": "咸香酥脆",
+    "summary": "层层酥皮夹着葱香，一口咬下油香四溢，是街边早餐的经典。",
+    "ingredients": [
+      { "id": "mianfen", "amount": "200 克", "role": "main" },
+      { "id": "dacong", "amount": "3 根", "role": "main" },
+      { "id": "yan", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "3 大勺", "role": "seasoning" },
+      { "id": "huajiao", "amount": "少许", "role": "seasoning" }
+    ],
+    "steps": [
+      "面粉加温水和成面团，醒发 20 分钟。",
+      "葱切末，加盐和热油拌匀。",
+      "面团擀成长方形，刷油、撒葱油和少许花椒。",
+      "卷成长条，盘成圆形，再擀成饼。",
+      "平底锅中小火煎至两面金黄即可。"
+    ],
+    "tips": ["葱油要趁热拌，香味更足。"]
+  },
+  {
+    "id": "shaomai",
+    "name": "猪肉烧麦",
+    "category": "breakfast",
+    "difficulty": "medium",
+    "time": 40,
+    "servings": 3,
+    "taste": "咸鲜",
+    "summary": "皮薄馅大，肉汁饱满，蒸好的烧麦冒着热气，早餐最有仪式感。",
+    "ingredients": [
+      { "id": "wuhuarou", "amount": "200 克", "role": "main" },
+      { "id": "jiaozipi", "amount": "20 张（烧麦皮）", "role": "main" },
+      { "id": "dacong", "amount": "1 根（葱末）", "role": "seasoning" },
+      { "id": "jiang", "amount": "2 片（姜末）", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "肉馅中加入生抽、料酒、姜末、葱末、盐和香油，搅打上劲。",
+      "烧麦皮中心放一勺馅，收拢捏成石榴状。",
+      "蒸锅上铺湿纱布，烧麦摆入，大火蒸 10 分钟。",
+      "趁热食用。"
+    ],
+    "tips": ["肉馅中加一小勺水，蒸出来更多汁。"]
+  },
+  {
+    "id": "tudou-bing",
+    "name": "土豆饼",
+    "category": "breakfast",
+    "difficulty": "easy",
+    "time": 25,
+    "servings": 2,
+    "taste": "咸香",
+    "summary": "土豆丝拌上面粉和葱花，煎成金黄的小饼，外脆里糯。",
+    "ingredients": [
+      { "id": "tudou", "amount": "2 个", "role": "main" },
+      { "id": "mianfen", "amount": "3 大勺", "role": "main" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "3 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "土豆擦成丝，用清水漂洗后沥干。",
+      "加入面粉、葱花和盐拌匀。",
+      "平底锅热油，将土豆丝压成饼状放入。",
+      "中小火煎至两面金黄即可。"
+    ],
+    "tips": ["土豆丝沥干后再拌面粉，饼更容易成型。"]
+  },
+  {
+    "id": "yumi-wotou",
+    "name": "玉米窝头",
+    "category": "breakfast",
+    "difficulty": "easy",
+    "time": 40,
+    "servings": 3,
+    "taste": "清甜",
+    "summary": "玉米面蒸成的窝头带着天然甜香，搭配一碗粥，简单又实在。",
+    "ingredients": [
+      { "id": "yumimian", "amount": "250 克", "role": "main" },
+      { "id": "mianfen", "amount": "50 克", "role": "main" }
+    ],
+    "steps": [
+      "玉米面与面粉混合，加少许温水和成较硬的面团。",
+      "分成小剂子，捏成中间凹陷的窝头形状。",
+      "蒸锅上汽后，窝头放入，大火蒸 20 分钟。",
+      "关火焖 3 分钟再取出，避免回缩。"
+    ],
+    "tips": ["玉米面较粗，水要一次加够，不然不易成团。"]
+  },
+  {
+    "id": "zhengjiao-roufeng",
+    "name": "猪肉蒸饺",
+    "category": "breakfast",
+    "difficulty": "medium",
+    "time": 40,
+    "servings": 3,
+    "taste": "咸鲜",
+    "summary": "饺子皮包入鲜肉与汤汁，一口咬开汁水满溢，是早茶里的经典。",
+    "ingredients": [
+      { "id": "jiaozipi", "amount": "20 张", "role": "main" },
+      { "id": "wuhuarou", "amount": "200 克", "role": "main" },
+      { "id": "dacong", "amount": "1 根（葱末）", "role": "seasoning" },
+      { "id": "jiang", "amount": "2 片（姜末）", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "肉馅加入生抽、姜末、葱末、盐和香油，加少许水搅打至上劲。",
+      "饺子皮中央放入馅料，对折捏出褶子。",
+      "蒸锅铺上湿纱布，饺子之间留出空隙。",
+      "大火蒸 8–10 分钟至肉馅熟透即可。"
+    ],
+    "tips": ["肉馅加少量冰水搅打，口感更多汁。"]
+  }
+]

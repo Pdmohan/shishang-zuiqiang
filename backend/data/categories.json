@@ -1,0 +1,25 @@
+{
+  "recipes": [
+    { "id": "home", "name": "家常热菜", "description": "炒菜快手，一家人的日常饭桌" },
+    { "id": "meat", "name": "荤菜与炖煮", "description": "红烧、卤、炖，慢工出细活" },
+    { "id": "seafood", "name": "海鲜水产", "description": "鱼虾蟹贝，鲜味最直接" },
+    { "id": "veg", "name": "素菜小炒", "description": "时蔬为主，清爽下饭" },
+    { "id": "soup", "name": "汤羹", "description": "一锅暖胃，适合三餐搭配" },
+    { "id": "cold", "name": "凉菜小吃", "description": "拌一拌就能上桌" },
+    { "id": "staple", "name": "主食面点", "description": "面、饭、饼，一顿饭的主角" },
+    { "id": "breakfast", "name": "早餐", "description": "清晨五分钟的仪式感" },
+    { "id": "dessert", "name": "甜品饮品", "description": "饭后一口甜，或者下午茶" }
+  ],
+  "ingredients": [
+    { "id": "meat", "name": "肉类" },
+    { "id": "seafood", "name": "水产" },
+    { "id": "veg", "name": "蔬菜" },
+    { "id": "fungi", "name": "菌菇" },
+    { "id": "soy", "name": "豆蛋奶" },
+    { "id": "grain", "name": "谷物主食" },
+    { "id": "fruit", "name": "水果" },
+    { "id": "dry", "name": "干货" },
+    { "id": "season", "name": "调味料" },
+    { "id": "sweet", "name": "糖与烘焙" }
+  ]
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "id": "hongdou-sha",
+    "name": "红豆沙",
+    "category": "dessert",
+    "difficulty": "medium",
+    "time": 90,
+    "servings": 4,
+    "taste": "甜糯",
+    "summary": "红豆煮到开花、捣成细沙，甜而不腻，可以直接喝，也能做馅料。",
+    "ingredients": [
+      { "id": "hongdou", "amount": "200 克", "role": "main" },
+      { "id": "bingtang", "amount": "100 克", "role": "seasoning" }
+    ],
+    "steps": [
+      "红豆洗净，浸泡一夜。",
+      "加入足量水，大火烧开后转小火煮 60 分钟，至红豆软烂。",
+      "用勺子压碎部分红豆，或用料理机打成细沙。",
+      "加入冰糖，小火边煮边搅，至浓稠即可。"
+    ],
+    "tips": ["泡豆时间足够，煮的时间会大大缩短。", "冰糖最后加，避免红豆变硬。"]
+  },
+  {
+    "id": "mangguo-ximi-lu",
+    "name": "芒果西米露",
+    "category": "dessert",
+    "difficulty": "easy",
+    "time": 25,
+    "servings": 2,
+    "taste": "香甜清爽",
+    "summary": "芒果、椰奶与西米的组合，夏天冰镇后口感清凉，甜度可以自己控制。",
+    "ingredients": [
+      { "id": "mangguo", "amount": "1 个", "role": "main" },
+      { "id": "ximi", "amount": "50 克", "role": "main" },
+      { "id": "niunai", "amount": "200 毫升", "role": "main" },
+      { "id": "bingtang", "amount": "1 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "西米放入沸水中煮 10 分钟，中途搅动，直到中间只剩一点白芯。",
+      "关火加盖焖 10 分钟，过冷水沥干。",
+      "芒果去皮切块，取一半打成芒果泥。",
+      "碗中放西米，加入牛奶和冰糖，铺上芒果块，倒上芒果泥。",
+      "冷藏 30 分钟后食用。"
+    ],
+    "tips": ["西米煮好后过冷水，可防止粘连。"]
+  },
+  {
+    "id": "suannai-shuiguo-bei",
+    "name": "酸奶水果杯",
+    "category": "dessert",
+    "difficulty": "easy",
+    "time": 10,
+    "servings": 1,
+    "taste": "清甜酸爽",
+    "summary": "一杯酸奶、几样水果，不需要任何烹饪，适合早餐或下午茶。",
+    "ingredients": [
+      { "id": "suannai", "amount": "1 杯（约 150 克）", "role": "main" },
+      { "id": "pingguo", "amount": "半个", "role": "main" },
+      { "id": "boluo", "amount": "4 片", "role": "main" },
+      { "id": "caomei", "amount": "5 颗", "role": "main" },
+      { "id": "fengmi", "amount": "1 小勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "苹果、菠萝切小丁，草莓切片。",
+      "杯底铺一层水果，倒入酸奶。",
+      "再铺一层水果，淋上蜂蜜。",
+      "冷藏 10 分钟后食用。"
+    ],
+    "tips": ["选用原味酸奶，可以自由搭配水果。"]
+  },
+  {
+    "id": "yiner-lianzi-geng",
+    "name": "银耳莲子羹",
+    "category": "dessert",
+    "difficulty": "medium",
+    "time": 90,
+    "servings": 3,
+    "taste": "清甜软糯",
+    "summary": "银耳煮到胶质丰润，加入莲子与红枣，一碗温润甘甜，适合秋冬夜晚。",
+    "ingredients": [
+      { "id": "yiner", "amount": "1 朵（干）", "role": "main" },
+      { "id": "lianzi", "amount": "30 克", "role": "main" },
+      { "id": "hongzao", "amount": "5 颗", "role": "seasoning" },
+      { "id": "bingtang", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "银耳泡发，去掉硬根，撕成小朵。",
+      "莲子泡软，去掉莲芯。",
+      "锅中加水，放入银耳大火煮开后转小火煮 40 分钟。",
+      "加入莲子和红枣，再煮 20 分钟。",
+      "加冰糖调味，煮至浓稠即可。"
+    ],
+    "tips": ["银耳要小火慢煮，胶质才会丰富。"]
+  },
+  {
+    "id": "jiang-zhuang-nai",
+    "name": "姜撞奶",
+    "category": "dessert",
+    "difficulty": "easy",
+    "time": 20,
+    "servings": 2,
+    "taste": "姜香微甜",
+    "summary": "姜汁与牛奶相撞，凝成嫩滑的奶冻，香气温和，冬天最舒服。",
+    "ingredients": [
+      { "id": "niunai", "amount": "250 毫升", "role": "main" },
+      { "id": "jiang", "amount": "1 小块（约 20 克）", "role": "main" },
+      { "id": "bingtang", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "生姜捣碎，加少量温水挤出姜汁，过滤去渣。",
+      "牛奶加冰糖小火加热至温热（约 60 摄氏度），不要沸腾。",
+      "将姜汁缓缓倒入牛奶中，轻轻搅拌。",
+      "静置 10 分钟，待其凝固后即可食用。"
+    ],
+    "tips": ["牛奶温度不宜过高，否则无法凝固。"]
+  },
+  {
+    "id": "jiaotang-bu-ding",
+    "name": "焦糖布丁",
+    "category": "dessert",
+    "difficulty": "medium",
+    "time": 60,
+    "servings": 4,
+    "taste": "香甜焦香",
+    "summary": "蛋奶液蒸至嫩滑，表面淋上焦糖，口感丝滑，是西式甜点的入门款。",
+    "ingredients": [
+      { "id": "jidan", "amount": "3 个", "role": "main" },
+      { "id": "niunai", "amount": "250 毫升", "role": "main" },
+      { "id": "bingtang", "amount": "80 克", "role": "seasoning" }
+    ],
+    "steps": [
+      "白糖加少量水小火熬至琥珀色，倒入模具底部。",
+      "牛奶加热至温热，加入糖搅匀。",
+      "鸡蛋打散，缓缓倒入牛奶中，过筛去除气泡。",
+      "将蛋奶液倒入模具，盖上保鲜膜。",
+      "蒸锅小火蒸 15 分钟，关火焖 5 分钟，冷藏后倒扣即可。"
+    ],
+    "tips": ["蒸的时候火不要太大，表面才会光滑无孔。"]
+  },
+  {
+    "id": "nailao-shuangpi-nai",
+    "name": "双皮奶",
+    "category": "dessert",
+    "difficulty": "medium",
+    "time": 30,
+    "servings": 2,
+    "taste": "奶香顺滑",
+    "summary": "牛奶蒸出两层奶皮，口感细滑，是岭南甜品中的经典。",
+    "ingredients": [
+      { "id": "niunai", "amount": "300 毫升", "role": "main" },
+      { "id": "jidan", "amount": "1 个", "role": "main" },
+      { "id": "bingtang", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "牛奶加冰糖小火煮至糖化，关火放凉。",
+      "鸡蛋打散，与放凉的牛奶混合，过筛。",
+      "将蛋奶液倒入碗中，表面撇去泡沫。",
+      "蒸锅小火蒸 12 分钟，关火焖 3 分钟。",
+      "放凉后冷藏，表面形成的奶皮即为双皮奶。"
+    ],
+    "tips": ["牛奶不要煮沸，否则奶皮不够厚。"]
+  },
+  {
+    "id": "hongzao-huangtang-cha",
+    "name": "红枣黑糖姜茶",
+    "category": "dessert",
+    "difficulty": "easy",
+    "time": 25,
+    "servings": 2,
+    "taste": "甜辣暖身",
+    "summary": "姜片与红枣同煮，黑糖的醇厚让这杯暖茶驱寒又好喝。",
+    "ingredients": [
+      { "id": "jiang", "amount": "4 片", "role": "main" },
+      { "id": "hongzao", "amount": "5 颗", "role": "main" },
+      { "id": "huangtang", "amount": "30 克", "role": "seasoning" }
+    ],
+    "steps": [
+      "姜切片，红枣去核或切开。",
+      "锅中加水，放入姜片和红枣。",
+      "大火煮开后转小火煮 15 分钟。",
+      "加入黑糖搅匀，煮至溶化即可。"
+    ],
+    "tips": ["黑糖最后加，香气更浓郁。"]
+  },
+  {
+    "id": "ningmeng-dan-tian",
+    "name": "柠檬蛋白甜挞",
+    "category": "dessert",
+    "difficulty": "hard",
+    "time": 60,
+    "servings": 6,
+    "taste": "酸甜清爽",
+    "summary": "柠檬奶油馅配上酥脆挞皮，顶部一层蛋白酥，清新又有层次。",
+    "image": "/images/food-dessert.jpg",
+    "ingredients": [
+      { "id": "mianfen", "amount": "150 克（挞皮）", "role": "main" },
+      { "id": "huangyou", "amount": "80 克", "role": "main" },
+      { "id": "jidan", "amount": "3 个", "role": "main" },
+      { "id": "chengzi", "amount": "1 个（取汁与皮屑）", "role": "main" },
+      { "id": "bingtang", "amount": "80 克", "role": "seasoning" }
+    ],
+    "steps": [
+      "黄油软化，加入面粉和少许糖揉成面团，压入挞模。",
+      "挞皮铺上烘焙纸，压上重石，180 摄氏度烤 15 分钟，取出晾凉。",
+      "蛋黄与柠檬汁、柠檬皮屑、部分糖拌匀，隔水加热至浓稠，制成柠檬馅。",
+      "蛋白加剩余糖打至硬性发泡，做成蛋白霜。",
+      "挞壳中注入柠檬馅，铺上蛋白霜，用喷枪或烤箱上色。"
+    ],
+    "tips": ["柠檬馅要隔水加热，避免蛋黄结块。", "蛋白霜要尽快上色，以免塌陷。"]
+  },
+  {
+    "id": "huasheng-tang",
+    "name": "花生汤",
+    "category": "dessert",
+    "difficulty": "easy",
+    "time": 60,
+    "servings": 3,
+    "taste": "香甜软糯",
+    "summary": "花生煮到软烂，汤汁绵香，是冬天里最朴素的一碗甜汤。",
+    "ingredients": [
+      { "id": "huasheng", "amount": "100 克", "role": "main" },
+      { "id": "yiner", "amount": "半朵（可选）", "role": "main" },
+      { "id": "bingtang", "amount": "3 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "花生洗净，浸泡 2 小时。",
+      "加入足量水，大火烧开后转小火煮 45 分钟。",
+      "加入泡软的银耳（可选）继续煮 15 分钟。",
+      "加冰糖调味，煮至软烂即可。"
+    ],
+    "tips": ["花生要泡透，煮的时间才会短。"]
+  }
+]

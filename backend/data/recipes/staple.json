@@ -1,0 +1,294 @@
+[
+  {
+    "id": "hongshao-niurou-mian",
+    "name": "红烧牛肉面",
+    "category": "staple",
+    "difficulty": "medium",
+    "time": 120,
+    "servings": 2,
+    "taste": "咸鲜浓香",
+    "summary": "牛肉炖到软烂，汤汁里是八角与桂皮的香，配一碗劲道的面，最能慰藉人心。",
+    "image": "/images/food-noodle.jpg",
+    "ingredients": [
+      { "id": "niurou", "amount": "300 克", "role": "main" },
+      { "id": "mian", "amount": "2 份", "role": "main" },
+      { "id": "doubanjiang", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "bajiao", "amount": "2 颗", "role": "seasoning" },
+      { "id": "guipi", "amount": "1 小段", "role": "seasoning" },
+      { "id": "xiangye", "amount": "2 片", "role": "seasoning" },
+      { "id": "jiang", "amount": "4 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "2 根", "role": "seasoning" },
+      { "id": "shengchou", "amount": "3 大勺", "role": "seasoning" },
+      { "id": "laochou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "bingtang", "amount": "1 小块", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "牛肉切块，冷水焯去血沫，洗净。",
+      "锅中少油炒香豆瓣、姜片、葱段，放入牛肉翻炒。",
+      "加入八角、桂皮、香叶、料酒、生抽、老抽和冰糖，倒入热水没过牛肉。",
+      "大火烧开后转小火炖 90 分钟，直到牛肉软烂，加盐调味。",
+      "面条煮熟过凉水，盛入碗中，浇上牛肉和汤汁，撒葱花。"
+    ],
+    "tips": ["炖牛肉时加少许白萝卜，能让汤更清甜。", "面条煮好后用凉水过一遍，口感更劲道。"]
+  },
+  {
+    "id": "xiangjian-jitui-fan",
+    "name": "香煎鸡腿饭",
+    "category": "staple",
+    "difficulty": "easy",
+    "time": 30,
+    "servings": 1,
+    "taste": "咸香微甜",
+    "summary": "鸡腿皮煎至金黄酥脆，搭配浓郁的酱汁与米饭，一盒就能吃饱吃好。",
+    "image": "/images/food-chicken.jpg",
+    "ingredients": [
+      { "id": "jitui", "amount": "1 只", "role": "main" },
+      { "id": "dami", "amount": "1 碗（米饭）", "role": "main" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "haoyou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "suan", "amount": "2 瓣", "role": "seasoning" },
+      { "id": "heihujiao", "amount": "少许", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "1 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "鸡腿去骨（或用带骨鸡腿），用生抽、蚝油、蒜末、黑胡椒和盐腌 20 分钟。",
+      "平底锅冷油放入鸡腿，皮朝下，小火煎至皮金黄。",
+      "翻面煎至全熟，切块。",
+      "用锅中余油加少许水，煮成浓汁。",
+      "米饭铺底，摆上鸡腿，淋上酱汁即可。"
+    ],
+    "tips": ["从冷油开始煎鸡皮，出油更多，皮更脆。"]
+  },
+  {
+    "id": "yangzhou-chaofan",
+    "name": "扬州炒饭",
+    "category": "staple",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "咸香",
+    "summary": "隔夜米饭炒得粒粒分明，配上鸡蛋、火腿与青豆，简单又出香。",
+    "ingredients": [
+      { "id": "dami", "amount": "2 碗（隔夜饭）", "role": "main" },
+      { "id": "jidan", "amount": "2 个", "role": "main" },
+      { "id": "huluobo", "amount": "半根", "role": "seasoning" },
+      { "id": "wandou", "amount": "50 克", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "米饭用手抓散，让每粒饭分开。",
+      "鸡蛋打散，热油炒成小块盛出。",
+      "胡萝卜切丁，与豌豆一起焯熟。",
+      "锅中热油，放入米饭大火翻炒至粒粒分明。",
+      "加入鸡蛋、胡萝卜、豌豆和葱花，加盐和生抽炒匀即可。"
+    ],
+    "tips": ["隔夜饭更干爽，不容易粘锅。", "用锅铲压散饭粒，炒出来更有颗粒感。"]
+  },
+  {
+    "id": "fanqie-jidan-mian",
+    "name": "番茄鸡蛋面",
+    "category": "staple",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 1,
+    "taste": "酸鲜",
+    "summary": "一碗番茄鸡蛋面，十几分钟搞定，是最治愈的一碗面。",
+    "ingredients": [
+      { "id": "mian", "amount": "1 份", "role": "main" },
+      { "id": "fanqie", "amount": "1 个", "role": "main" },
+      { "id": "jidan", "amount": "1 个", "role": "main" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "baitang", "amount": "半小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "1 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "番茄切块，鸡蛋打散。",
+      "锅中热油，炒番茄至出汁。",
+      "加水煮开，放入面条煮至八成熟。",
+      "淋入蛋液，搅成蛋花。",
+      "加盐、白糖调味，面条煮透后撒葱花即可。"
+    ],
+    "tips": ["番茄先炒出汁，汤底会更红亮。"]
+  },
+  {
+    "id": "zhajiang-mian",
+    "name": "炸酱面",
+    "category": "staple",
+    "difficulty": "medium",
+    "time": 40,
+    "servings": 2,
+    "taste": "咸鲜酱香",
+    "summary": "肉末、黄酱炒出的酱香浓郁，搭配黄瓜丝与豆芽，清爽又满足。",
+    "ingredients": [
+      { "id": "mian", "amount": "2 份", "role": "main" },
+      { "id": "wuhuarou", "amount": "150 克（肉末）", "role": "main" },
+      { "id": "tianmianjiang", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "huanggua", "amount": "1 根", "role": "seasoning" },
+      { "id": "douya", "amount": "100 克", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 根（葱）", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "猪五花肉剁成末，葱切末，黄瓜切丝，豆芽焯水。",
+      "热锅下油，小火炒香肉末，直至出油变焦。",
+      "加入葱末炒香，倒入甜面酱和少许水，小火熬至浓稠。",
+      "面条煮熟过凉，盛入碗中。",
+      "浇上炸酱，配上黄瓜丝和豆芽即可。"
+    ],
+    "tips": ["炸酱要小火慢熬，香味更深。", "面条过凉水口感更爽滑。"]
+  },
+  {
+    "id": "congyou-banmian",
+    "name": "葱油拌面",
+    "category": "staple",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 1,
+    "taste": "咸香葱香",
+    "summary": "一把葱加热油，香气扑鼻，拌匀后的面条油亮入味，是懒人的快手面。",
+    "ingredients": [
+      { "id": "mian", "amount": "1 份", "role": "main" },
+      { "id": "dacong", "amount": "2 根（葱白葱绿）", "role": "main" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "haoyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "半小勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "3 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "葱切成段，放入碗中。",
+      "热油浇在葱段上，激出香味。",
+      "加入生抽、蚝油、白糖和香油，调成葱油汁。",
+      "面条煮熟过凉水，沥干后加入葱油汁拌匀即可。"
+    ],
+    "tips": ["热油浇葱时要小心溅油。"]
+  },
+  {
+    "id": "baicai-rou-jianjiao",
+    "name": "猪肉白菜煎饺",
+    "category": "staple",
+    "difficulty": "medium",
+    "time": 35,
+    "servings": 3,
+    "taste": "咸鲜",
+    "summary": "底部煎得金黄酥脆，皮薄馅鲜，一口咬下汁水满溢。",
+    "ingredients": [
+      { "id": "jiaozipi", "amount": "30 张", "role": "main" },
+      { "id": "wuhuarou", "amount": "250 克（肉馅）", "role": "main" },
+      { "id": "baicai", "amount": "150 克", "role": "main" },
+      { "id": "dacong", "amount": "1 根（葱末）", "role": "seasoning" },
+      { "id": "jiang", "amount": "2 片（姜末）", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "heihujiao", "amount": "少许", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "白菜切碎，撒盐腌 10 分钟，挤干水分。",
+      "肉馅中加生抽、姜末、葱末、黑胡椒、香油和少许水，顺一个方向搅打上劲。",
+      "将白菜碎拌入肉馅中，搅匀成馅。",
+      "饺子皮包入馅料，捏成月牙形。",
+      "平底锅中放少许油，把饺子摆入，加半碗水，加盖中火煎至水干，底部金黄即可。"
+    ],
+    "tips": ["馅料要顺着一个方向搅打，口感更弹。", "煎饺加盖焖到水干，底部会更脆。"]
+  },
+  {
+    "id": "niangao-chao-rou",
+    "name": "年糕炒肉",
+    "category": "staple",
+    "difficulty": "easy",
+    "time": 20,
+    "servings": 2,
+    "taste": "咸鲜微甜",
+    "summary": "软糯的年糕裹上酱汁，与肉片、青椒一起炒，入口软糯、回味十足。",
+    "ingredients": [
+      { "id": "niangao", "amount": "300 克", "role": "main" },
+      { "id": "zhulijian", "amount": "150 克", "role": "main" },
+      { "id": "qingjiao", "amount": "1 个", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "laochou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "年糕切片，用温水泡软。",
+      "猪里脊切片，用生抽和淀粉腌 5 分钟。",
+      "热锅热油，炒肉片至变色盛出。",
+      "原锅炒香蒜末，放入年糕和青椒片炒软。",
+      "倒回肉片，加生抽、老抽和盐炒匀即可。"
+    ],
+    "tips": ["年糕泡软后再炒，不容易粘锅。"]
+  },
+  {
+    "id": "niurou-chao-mifen",
+    "name": "牛肉炒米粉",
+    "category": "staple",
+    "difficulty": "medium",
+    "time": 25,
+    "servings": 2,
+    "taste": "咸鲜微辣",
+    "summary": "米粉吸饱了酱汁与牛肉的鲜香，口感软滑，是南方小吃的一道经典炒品。",
+    "ingredients": [
+      { "id": "mifen", "amount": "200 克", "role": "main" },
+      { "id": "niurou", "amount": "150 克", "role": "main" },
+      { "id": "yangcong", "amount": "半个", "role": "seasoning" },
+      { "id": "douya", "amount": "100 克", "role": "seasoning" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "laochou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "haoyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "米粉用温水泡软，沥干备用。",
+      "牛肉切片，加生抽、淀粉腌 10 分钟。",
+      "大火炒牛肉至变色盛出，再炒洋葱和豆芽至断生。",
+      "放入米粉，加生抽、老抽、蚝油和白糖翻炒。",
+      "倒回牛肉，加盐炒匀即可。"
+    ],
+    "tips": ["米粉泡软后再炒，不会断条。"]
+  },
+  {
+    "id": "qiezi-gai-fan",
+    "name": "肉末茄子盖饭",
+    "category": "staple",
+    "difficulty": "easy",
+    "time": 25,
+    "servings": 1,
+    "taste": "咸鲜",
+    "summary": "软嫩的茄子吸饱肉末与酱汁，盖在热饭上，一碗就能让人满足。",
+    "ingredients": [
+      { "id": "qiezi", "amount": "1 根", "role": "main" },
+      { "id": "zhulijian", "amount": "80 克（肉末）", "role": "main" },
+      { "id": "dami", "amount": "1 碗（米饭）", "role": "main" },
+      { "id": "doubanjiang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "suan", "amount": "2 瓣", "role": "seasoning" },
+      { "id": "baitang", "amount": "半小勺", "role": "seasoning" },
+      { "id": "dianfen", "amount": "半小勺（水淀粉）", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "茄子切条，过油炸至软。",
+      "锅中留底油，炒香肉末和蒜末。",
+      "加入豆瓣、生抽和白糖炒香。",
+      "放入茄子翻炒，加少量水焖 2 分钟。",
+      "用水淀粉勾薄芡，浇在米饭上即可。"
+    ],
+    "tips": ["茄子先过油，成品颜色亮，口感更软滑。"]
+  }
+]

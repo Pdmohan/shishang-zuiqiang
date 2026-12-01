@@ -1,0 +1,291 @@
+[
+  {
+    "id": "luobo-dun-niunan",
+    "name": "萝卜炖牛腩",
+    "category": "meat",
+    "difficulty": "hard",
+    "time": 120,
+    "servings": 4,
+    "taste": "咸鲜软糯",
+    "summary": "牛腩慢炖至软烂入味，白萝卜吸饱汤汁，冬天一锅就能暖透整个宿舍。",
+    "ingredients": [
+      { "id": "niunan", "amount": "500 克", "role": "main" },
+      { "id": "luobo", "amount": "1 根", "role": "main" },
+      { "id": "bajiao", "amount": "2 颗", "role": "seasoning" },
+      { "id": "guipi", "amount": "1 小段", "role": "seasoning" },
+      { "id": "xiangye", "amount": "2 片", "role": "seasoning" },
+      { "id": "jiang", "amount": "4 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "bingtang", "amount": "1 小块", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "牛腩切块，冷水下锅焯去血沫，捞出洗净。",
+      "锅中少油炒香姜片、葱段和香料，放入牛腩翻炒至表面上色。",
+      "加入料酒、生抽和冰糖，倒入热水没过牛腩，大火烧开后转小火炖 60 分钟。",
+      "白萝卜切块，放入锅中，继续小火炖 30 分钟。",
+      "萝卜变透明、牛腩软烂时加盐调味，大火收汁即可。"
+    ],
+    "tips": ["炖煮时保持微沸，火太大牛腩会变柴。", "萝卜最后放，能保持形状且吸足汤汁。"]
+  },
+  {
+    "id": "hongshao-paigu",
+    "name": "红烧排骨",
+    "category": "meat",
+    "difficulty": "medium",
+    "time": 60,
+    "servings": 3,
+    "taste": "咸甜浓郁",
+    "summary": "排骨先煎后炖，色泽红亮，收汁后裹满酱香，是家宴必备的硬菜。",
+    "ingredients": [
+      { "id": "paigu", "amount": "500 克", "role": "main" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "laochou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "bingtang", "amount": "1 小块", "role": "seasoning" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "bajiao", "amount": "1 颗", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "排骨冷水焯去血沫，捞出沥干。",
+      "锅中少油，把排骨煎至两面金黄。",
+      "加葱姜、八角、料酒、生抽、老抽，炒出香味。",
+      "加入没过排骨的热水和冰糖，大火烧开后转小火炖 40 分钟。",
+      "大火收汁至浓稠，表面挂上光泽即可出锅。"
+    ],
+    "tips": ["煎排骨时别急着翻动，等表面定型后会更好看。", "老抽只用少许，主要为了上色。"]
+  },
+  {
+    "id": "kele-jichi",
+    "name": "可乐鸡翅",
+    "category": "meat",
+    "difficulty": "easy",
+    "time": 30,
+    "servings": 2,
+    "taste": "甜咸",
+    "summary": "鸡翅煎至金黄后用可乐收汁，甜香入味，老少皆宜。",
+    "ingredients": [
+      { "id": "jichi", "amount": "8 只", "role": "main" },
+      { "id": "kele", "amount": "1 罐（330 毫升）", "role": "main" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "鸡翅两面各划两刀，冷水下锅焯 2 分钟，捞出沥干。",
+      "热锅少油，中小火把鸡翅煎至两面金黄。",
+      "加入姜片和料酒炒香，倒入可乐没过鸡翅。",
+      "加入生抽，大火烧开后转中小火煮约 15 分钟。",
+      "开大火收汁，让酱汁裹住鸡翅即可。"
+    ],
+    "tips": ["选用原味可乐，甜度更好控制。", "收汁时一直翻动，避免糊锅。"]
+  },
+  {
+    "id": "huangmen-ji",
+    "name": "黄焖鸡",
+    "category": "meat",
+    "difficulty": "medium",
+    "time": 40,
+    "servings": 2,
+    "taste": "咸鲜微甜",
+    "summary": "鸡腿块与香菇、土豆一起焖煮，汤汁浓稠，是很多人心中的校门口经典。",
+    "ingredients": [
+      { "id": "jitui", "amount": "2 只", "role": "main" },
+      { "id": "xianggu", "amount": "4 朵", "role": "main" },
+      { "id": "tudou", "amount": "1 个", "role": "main" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "laochou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "bingtang", "amount": "1 小块", "role": "seasoning" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "鸡腿剁成块，冷水焯去血沫；香菇泡软切块，土豆切滚刀块。",
+      "锅中少油，炒香姜葱，放鸡块煸至表面微黄。",
+      "加入料酒、生抽、老抽、冰糖和香菇炒匀。",
+      "加热水没过食材，放入土豆，中小火焖 20 分钟。",
+      "大火收汁，让汤汁浓稠挂在鸡块上即可。"
+    ],
+    "tips": ["焖的时候盖上锅盖，汤汁更容易浓稠。", "土豆最好用面一点的品种，焖后口感绵软。"]
+  },
+  {
+    "id": "sanbei-ji",
+    "name": "三杯鸡",
+    "category": "meat",
+    "difficulty": "medium",
+    "time": 30,
+    "servings": 2,
+    "taste": "咸香回甜",
+    "summary": "一杯酱油、一杯米酒、一杯香油，小火慢收，香气扑鼻。",
+    "ingredients": [
+      { "id": "jitui", "amount": "2 只", "role": "main" },
+      { "id": "jiang", "amount": "6 片", "role": "seasoning" },
+      { "id": "suan", "amount": "6 瓣", "role": "seasoning" },
+      { "id": "ganlajiao", "amount": "4 个", "role": "seasoning" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "bingtang", "amount": "1 小块", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "鸡腿切块，姜切片，蒜去皮，干辣椒剪段。",
+      "热锅下油，小火把鸡块煎至金黄。",
+      "加入姜片、蒜瓣、干辣椒炒香。",
+      "加入生抽、料酒、冰糖，盖锅小火焖 10 分钟。",
+      "开盖收汁，最后淋入香油翻匀即可。"
+    ],
+    "tips": ["传统做法用米酒，用料酒也可以，但建议少放盐。", "香油最后淋，香味最足。"]
+  },
+  {
+    "id": "baiqie-ji",
+    "name": "白切鸡",
+    "category": "meat",
+    "difficulty": "medium",
+    "time": 60,
+    "servings": 3,
+    "taste": "清鲜",
+    "summary": "保留鸡肉本味的一道粤式经典，皮滑肉嫩，配姜葱蘸汁最能吃出原味。",
+    "ingredients": [
+      { "id": "jitui", "amount": "3 只（或整鸡 1 只）", "role": "main" },
+      { "id": "jiang", "amount": "1 大块", "role": "seasoning" },
+      { "id": "dacong", "amount": "2 根", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "鸡洗净，冷水下锅，加入姜片、葱段和料酒。",
+      "大火烧开后转小火煮 10 分钟，关火焖 20 分钟。",
+      "捞出过冰水，让鸡皮更有弹性。",
+      "蘸汁：姜末、葱末加少许盐，淋热油，再加生抽和香油调匀。",
+      "鸡肉斩块摆盘，配姜葱蘸汁食用。"
+    ],
+    "tips": ["焖鸡的时间要足，鸡肉才能熟透又保持嫩滑。", "过冰水是关键步骤，能让鸡皮紧实有光泽。"]
+  },
+  {
+    "id": "qingjiao-chao-zhugan",
+    "name": "青椒炒猪肝",
+    "category": "meat",
+    "difficulty": "easy",
+    "time": 20,
+    "servings": 2,
+    "taste": "咸鲜",
+    "summary": "猪肝处理干净、快炒断生，既补血又下饭，是最适合学生党的小炒。",
+    "ingredients": [
+      { "id": "zhugan", "amount": "200 克", "role": "main" },
+      { "id": "qingjiao", "amount": "1 个", "role": "main" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "dianfen", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "猪肝切薄片，用清水泡 20 分钟，中途换水两次去除腥味。",
+      "猪肝沥干，加料酒、淀粉抓匀腌 5 分钟。",
+      "青椒切片，姜切丝，葱切段。",
+      "热锅热油，猪肝大火快炒至变色盛出。",
+      "原锅炒青椒和姜葱，倒回猪肝，加盐快速翻炒即可。"
+    ],
+    "tips": ["猪肝炒到刚熟就好，过老会发柴。", "泡猪肝时加少许醋或姜，去腥效果更好。"]
+  },
+  {
+    "id": "lu-zhuti",
+    "name": "卤猪蹄",
+    "category": "meat",
+    "difficulty": "hard",
+    "time": 150,
+    "servings": 4,
+    "taste": "咸香软糯",
+    "summary": "猪蹄用卤汤慢卤至胶质丰满，香料与酱油的味道层层渗透。",
+    "ingredients": [
+      { "id": "zhuti", "amount": "2 只", "role": "main" },
+      { "id": "bajiao", "amount": "2 颗", "role": "seasoning" },
+      { "id": "guipi", "amount": "1 小段", "role": "seasoning" },
+      { "id": "xiangye", "amount": "2 片", "role": "seasoning" },
+      { "id": "chenpi", "amount": "半片", "role": "seasoning" },
+      { "id": "jiang", "amount": "4 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "shengchou", "amount": "3 大勺", "role": "seasoning" },
+      { "id": "laochou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "bingtang", "amount": "2 小块", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "猪蹄刮洗干净，冷水下锅焯 5 分钟，捞出洗去浮沫。",
+      "锅中加水，放入八角、桂皮、香叶、陈皮、姜片、葱段。",
+      "加入生抽、老抽、冰糖和料酒，烧开成卤汤。",
+      "放入猪蹄，小火卤 90 分钟，中途翻动一次。",
+      "关火浸泡 30 分钟入味，切块装盘，淋少许卤汁。"
+    ],
+    "tips": ["卤汤可以冷藏后重复使用，味道会越来越醇厚。", "猪蹄卤好后用冷水浸泡，口感会更劲道。"]
+  },
+  {
+    "id": "ziran-yangrou",
+    "name": "孜然羊肉",
+    "category": "meat",
+    "difficulty": "easy",
+    "time": 25,
+    "servings": 2,
+    "taste": "咸香微辣",
+    "summary": "孜然与辣椒粉在大火中炒出香气，羊肉嫩、洋葱甜，适合当下酒菜。",
+    "ingredients": [
+      { "id": "yangrou", "amount": "250 克", "role": "main" },
+      { "id": "yangcong", "amount": "半个", "role": "main" },
+      { "id": "qingjiao", "amount": "1 个", "role": "main" },
+      { "id": "ziran", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "lajiaofen", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "dianfen", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "羊肉切薄片，加生抽、料酒、淀粉抓匀腌 10 分钟。",
+      "洋葱切丝，青椒切块。",
+      "热锅热油，羊肉大火快炒至变色盛出。",
+      "原锅炒洋葱和青椒至微软。",
+      "倒回羊肉，撒孜然和辣椒粉，加盐快速翻炒出香味即可。"
+    ],
+    "tips": ["孜然和辣椒粉最后下，香味更足，不容易焦。", "羊肉大火快炒，锅要烧热。"]
+  },
+  {
+    "id": "gali-jitui",
+    "name": "咖喱鸡腿",
+    "category": "meat",
+    "difficulty": "easy",
+    "time": 40,
+    "servings": 3,
+    "taste": "咸香浓郁",
+    "summary": "一块咖喱，一锅浓香。鸡腿、土豆、胡萝卜慢煮至汤汁浓稠，米饭的最佳拍档。",
+    "ingredients": [
+      { "id": "jitui", "amount": "3 只", "role": "main" },
+      { "id": "tudou", "amount": "2 个", "role": "main" },
+      { "id": "huluobo", "amount": "1 根", "role": "main" },
+      { "id": "yangcong", "amount": "1 个", "role": "main" },
+      { "id": "gali", "amount": "2 块", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "鸡腿切块，土豆、胡萝卜切滚刀块，洋葱切块。",
+      "锅中少油，把鸡块煎至两面微黄，盛出。",
+      "炒香洋葱，加入土豆和胡萝卜翻炒 2 分钟。",
+      "放回鸡块，加热水没过食材，中火煮 15 分钟。",
+      "关火放入咖喱块搅化，小火再煮 5 分钟，加生抽和盐调味。"
+    ],
+    "tips": ["咖喱块要关火后放，避免煳底。", "想要更浓稠，可以多煮几分钟，让土豆释放淀粉。"]
+  }
+]

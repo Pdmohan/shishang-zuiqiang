@@ -1,0 +1,257 @@
+[
+  {
+    "id": "qingzheng-luyu",
+    "name": "清蒸鲈鱼",
+    "category": "seafood",
+    "difficulty": "easy",
+    "time": 25,
+    "servings": 2,
+    "taste": "清鲜",
+    "summary": "最能吃出鱼肉本味的做法，蒸锅出鲜，淋上热油和豉油就是宴客的门面。",
+    "ingredients": [
+      { "id": "luyu", "amount": "1 条（约 600 克）", "role": "main" },
+      { "id": "jiang", "amount": "4 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "2 根", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" }
+    ],
+    "steps": [
+      "鱼去鳞去内脏洗净，两面各划几刀，抹少许盐和料酒腌 10 分钟。",
+      "盘底铺姜片、葱段，把鱼放在上面。",
+      "水开后上锅，大火蒸 8 分钟，关火焖 2 分钟。",
+      "倒掉盘中腥水，撒上葱丝、姜丝。",
+      "烧热油淋在鱼身上，再浇生抽即可。"
+    ],
+    "tips": ["蒸的时间依鱼的大小调整，以筷子能轻松插入为准。", "倒掉蒸出的腥水再调味，鱼肉更鲜。"]
+  },
+  {
+    "id": "shuizhu-caoyu",
+    "name": "水煮草鱼",
+    "category": "seafood",
+    "difficulty": "medium",
+    "time": 40,
+    "servings": 3,
+    "taste": "麻辣鲜香",
+    "summary": "鱼片嫩滑，汤底红亮，豆芽垫底，花椒和辣椒的香麻让人停不下筷子。",
+    "ingredients": [
+      { "id": "caoyu", "amount": "1 条（约 800 克）", "role": "main" },
+      { "id": "douya", "amount": "200 克", "role": "main" },
+      { "id": "ganlajiao", "amount": "15 个", "role": "seasoning" },
+      { "id": "huajiao", "amount": "1 大把", "role": "seasoning" },
+      { "id": "doubanjiang", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "dianfen", "amount": "1 小勺（腌鱼用）", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "3 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "草鱼取两片净肉，切薄片，加盐、料酒、淀粉和蛋清抓匀腌 15 分钟。",
+      "鱼骨和剩余部分用于熬汤，豆芽铺入碗底。",
+      "锅中热油，小火炒香豆瓣、姜蒜，加水煮开后去渣。",
+      "汤汁煮开后，放入鱼片滑熟，倒在豆芽上。",
+      "另起油锅，炒香干辣椒和花椒，淋在鱼片上即可。"
+    ],
+    "tips": ["鱼片要用薄片，烫的时间短才能嫩。", "油要够多，才能让麻辣香味均匀。"]
+  },
+  {
+    "id": "suancai-yu",
+    "name": "酸菜鱼",
+    "category": "seafood",
+    "difficulty": "medium",
+    "time": 40,
+    "servings": 3,
+    "taste": "酸辣鲜嫩",
+    "summary": "酸菜的爽口与鱼片的嫩滑相得益彰，汤色乳白，是川味家常的代表。",
+    "ingredients": [
+      { "id": "caoyu", "amount": "1 条（约 800 克）", "role": "main" },
+      { "id": "suancai", "amount": "200 克", "role": "main" },
+      { "id": "ganlajiao", "amount": "10 个", "role": "seasoning" },
+      { "id": "huajiao", "amount": "1 小把", "role": "seasoning" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "baicu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "dianfen", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "3 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "鱼片取肉切片，加盐、料酒、淀粉和蛋清腌 15 分钟。",
+      "酸菜切丝，冲洗去掉多余盐分，挤干水分。",
+      "锅中热油，爆香姜蒜、酸菜和干辣椒，加水煮开。",
+      "加白醋调味，放入鱼片滑熟。",
+      "撒花椒，淋热油即可。"
+    ],
+    "tips": ["酸菜要先炒香，汤汁才会更醇厚。", "鱼片在汤中不要久煮，断生即可。"]
+  },
+  {
+    "id": "suan-fensi-xia",
+    "name": "蒜蓉粉丝蒸虾",
+    "category": "seafood",
+    "difficulty": "easy",
+    "time": 20,
+    "servings": 2,
+    "taste": "鲜咸",
+    "summary": "粉丝吸饱虾汁和蒜香，蒸好直接端上桌，适合懒人版的海鲜。",
+    "ingredients": [
+      { "id": "xia", "amount": "300 克", "role": "main" },
+      { "id": "fensi", "amount": "1 小把", "role": "main" },
+      { "id": "suan", "amount": "5 瓣", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" }
+    ],
+    "steps": [
+      "粉丝泡软，铺在盘底。",
+      "虾剪去虾须和虾枪，挑去虾线，摆在粉丝上。",
+      "蒜末爆香后淋在虾身上，撒少许盐。",
+      "水开后上锅，大火蒸 5–6 分钟，至虾身变红。",
+      "撒葱花，淋热油和生抽即可。"
+    ],
+    "tips": ["蒸虾时间不宜过长，否则肉质会发柴。", "蒜末用热油炝香，香味会更浓。"]
+  },
+  {
+    "id": "jiaoyan-xia",
+    "name": "椒盐虾",
+    "category": "seafood",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "咸香微辣",
+    "summary": "外壳酥脆、肉质鲜嫩，椒盐的咸香配上干辣椒，是街边小吃的家里版。",
+    "ingredients": [
+      { "id": "xia", "amount": "300 克", "role": "main" },
+      { "id": "dianfen", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "huajiao", "amount": "1 小把", "role": "seasoning" },
+      { "id": "ganlajiao", "amount": "5 个", "role": "seasoning" },
+      { "id": "yan", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "适量（炸用）", "role": "seasoning" }
+    ],
+    "steps": [
+      "虾去虾线，剪去虾须和虾脚，用料酒和少许盐腌 5 分钟。",
+      "虾裹上薄薄一层淀粉，沥去多余粉。",
+      "油温六成热，炸虾至外壳金黄酥脆，捞出沥油。",
+      "锅中留少许油，炒香花椒和干辣椒，放入少许盐。",
+      "倒入炸好的虾翻炒，让椒盐均匀裹上即可。"
+    ],
+    "tips": ["虾要先沥干水分，油炸时才不会溅油。", "炒椒盐时火不要太大，避免焦糊。"]
+  },
+  {
+    "id": "ganbian-youyu",
+    "name": "干煸鱿鱼",
+    "category": "seafood",
+    "difficulty": "medium",
+    "time": 25,
+    "servings": 2,
+    "taste": "麻辣香脆",
+    "summary": "鱿鱼干煸到边缘微卷，香脆有嚼劲，配上青椒与花椒，越嚼越香。",
+    "ingredients": [
+      { "id": "youyu", "amount": "300 克", "role": "main" },
+      { "id": "qingjiao", "amount": "1 个", "role": "main" },
+      { "id": "ganlajiao", "amount": "6 个", "role": "seasoning" },
+      { "id": "huajiao", "amount": "1 小把", "role": "seasoning" },
+      { "id": "suan", "amount": "4 瓣", "role": "seasoning" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "3 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "鱿鱼清洗干净，剞上斜纹刀花，切成条。",
+      "开水中焯烫 30 秒，捞出沥干水分。",
+      "锅中热油，小火慢煸鱿鱼至水分收干、表面卷曲。",
+      "加入姜蒜、干辣椒和花椒炒香，放青椒丝。",
+      "加入生抽、白糖、盐和料酒，大火翻炒出香味即可。"
+    ],
+    "tips": ["焯水要快，否则鱿鱼会变韧。", "煸的过程要有耐心，水分收干才香脆。"]
+  },
+  {
+    "id": "suan-kao-shanbei",
+    "name": "蒜蓉烤扇贝",
+    "category": "seafood",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "鲜香蒜味",
+    "summary": "扇贝铺满蒜蓉与葱花，烤至冒泡，是最适合夜宵的一道海鲜。",
+    "ingredients": [
+      { "id": "shanbei", "amount": "8 只", "role": "main" },
+      { "id": "suan", "amount": "6 瓣", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" }
+    ],
+    "steps": [
+      "扇贝洗净，撬开壳，去掉内脏和腮，保留贝肉和贝壳。",
+      "蒜剁成蓉，加少许油、盐和生抽调成蒜蓉。",
+      "把蒜蓉均匀铺在扇贝肉上，撒葱花。",
+      "烤箱预热 200 摄氏度，烤 8–10 分钟，直到蒜蓉微焦冒泡。",
+      "出炉趁热食用。"
+    ],
+    "tips": ["扇贝要选壳闭合紧的，新鲜度更好。", "蒜蓉要铺得均匀，避免烤焦。"]
+  },
+  {
+    "id": "geli-chao-niangao",
+    "name": "蛤蜊炒年糕",
+    "category": "seafood",
+    "difficulty": "easy",
+    "time": 20,
+    "servings": 2,
+    "taste": "鲜咸",
+    "summary": "年糕吸饱了蛤蜊的鲜汁，口感软糯，是上海人最爱的家常小炒。",
+    "ingredients": [
+      { "id": "geli", "amount": "300 克", "role": "main" },
+      { "id": "niangao", "amount": "200 克", "role": "main" },
+      { "id": "qingjiao", "amount": "1 个", "role": "seasoning" },
+      { "id": "suan", "amount": "4 瓣", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "蛤蜊用盐水浸泡 2 小时吐沙，冲洗干净。",
+      "年糕切片，用冷水泡软；青椒切丝，蒜切末。",
+      "热油爆香蒜末，放入年糕小火炒至软化。",
+      "放入蛤蜊，加少量水，盖锅煮至蛤蜊全部张开。",
+      "加入青椒丝、生抽和料酒，翻匀后即可出锅。"
+    ],
+    "tips": ["不开口的蛤蜊要丢掉，以免影响口感。", "年糕要泡软再炒，避免粘锅。"]
+  },
+  {
+    "id": "hongshao-daiyu",
+    "name": "红烧带鱼",
+    "category": "seafood",
+    "difficulty": "medium",
+    "time": 35,
+    "servings": 2,
+    "taste": "咸甜微酸",
+    "summary": "带鱼煎至金黄后红烧入味，骨刺少、肉质嫩，是食堂与家庭的常青菜。",
+    "ingredients": [
+      { "id": "daiyu", "amount": "2 段（约 400 克）", "role": "main" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "laochou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "baicu", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "带鱼去除头尾和内脏，切成段，抹少许盐和料酒腌 10 分钟。",
+      "平底锅热油，小火把带鱼煎至两面金黄。",
+      "加入姜片、蒜末炒香，倒入生抽、老抽、白糖和少量水。",
+      "中小火焖煮 8 分钟，让汤汁渗入鱼肉。",
+      "大火收汁，淋少许白醋提味即可。"
+    ],
+    "tips": ["煎带鱼时火候要小，否则容易粘锅碎皮。", "白醋出锅前放，能去腥并提鲜。"]
+  }
+]

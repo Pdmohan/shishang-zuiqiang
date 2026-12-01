@@ -1,0 +1,287 @@
+[
+  {
+    "id": "xihongshi-chao-jidan",
+    "name": "西红柿炒鸡蛋",
+    "category": "home",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "酸甜",
+    "summary": "最家常也最百搭的一道菜，番茄的酸甜裹着滑嫩的鸡蛋，拌饭一绝。",
+    "ingredients": [
+      { "id": "fanqie", "amount": "2 个", "role": "main" },
+      { "id": "jidan", "amount": "3 个", "role": "main" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "鸡蛋打散，加一小撮盐搅匀。",
+      "热锅冷油，倒入蛋液，炒至凝固但仍嫩滑，盛出备用。",
+      "番茄切块，葱切段。锅中留底油，放葱段炒香。",
+      "放入番茄翻炒，出汁后加白糖和少许盐调味。",
+      "倒回鸡蛋，快速翻匀即可出锅。"
+    ],
+    "tips": ["番茄先炒出汁，颜色更红、口感更沙。", "鸡蛋不要炒过老，离火后余温会继续凝固。"]
+  },
+  {
+    "id": "qingjiao-rousi",
+    "name": "青椒肉丝",
+    "category": "home",
+    "difficulty": "easy",
+    "time": 20,
+    "servings": 2,
+    "taste": "咸鲜微辣",
+    "summary": "肉丝滑嫩，青椒脆爽，是食堂窗口和家里饭桌都常见的快手菜。",
+    "ingredients": [
+      { "id": "zhulijian", "amount": "200 克", "role": "main" },
+      { "id": "qingjiao", "amount": "2 个", "role": "main" },
+      { "id": "dianfen", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "猪里脊切细丝，加生抽、料酒、淀粉和少许油抓匀，腌 10 分钟。",
+      "青椒切丝，姜切丝。",
+      "热锅下油，肉丝滑炒至变色盛出。",
+      "原锅爆香姜丝，放入青椒丝炒至断生。",
+      "倒回肉丝，加盐和少许生抽，翻炒均匀即可。"
+    ],
+    "tips": ["肉丝用淀粉上浆后再下锅，口感更嫩。", "青椒要大火快炒，保持脆感。"]
+  },
+  {
+    "id": "yuxiang-rousi",
+    "name": "鱼香肉丝",
+    "category": "home",
+    "difficulty": "medium",
+    "time": 30,
+    "servings": 2,
+    "taste": "酸甜咸辣",
+    "summary": "没有鱼的鱼香味，靠豆瓣、葱姜蒜与醋糖平衡出的复合滋味。",
+    "ingredients": [
+      { "id": "zhulijian", "amount": "200 克", "role": "main" },
+      { "id": "muer", "amount": "10 克（泡发）", "role": "main" },
+      { "id": "huluobo", "amount": "半根", "role": "main" },
+      { "id": "doubanjiang", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "baicu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "dianfen", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "jiang", "amount": "1 小块", "role": "seasoning" },
+      { "id": "suan", "amount": "2 瓣", "role": "seasoning" }
+    ],
+    "steps": [
+      "猪里脊切丝，用生抽、淀粉、少许油腌 10 分钟。",
+      "胡萝卜、木耳切丝，葱姜蒜切末。",
+      "把生抽、白糖、白醋、淀粉和少许水调成料汁。",
+      "热油滑炒肉丝至七成熟盛出，锅中爆香豆瓣、葱姜蒜末。",
+      "放入木耳和胡萝卜丝翻炒，倒入肉丝，淋入料汁快速翻匀。"
+    ],
+    "tips": ["豆瓣要小火炒出红油，香味才够。", "醋和糖的比例决定鱼香感，可以先少放再尝味。"]
+  },
+  {
+    "id": "gongbao-jiding",
+    "name": "宫保鸡丁",
+    "category": "home",
+    "difficulty": "medium",
+    "time": 30,
+    "servings": 2,
+    "taste": "咸甜微辣",
+    "summary": "干辣椒与花椒的香麻，配上脆香的花生，是经典川菜里最受欢迎的一道。",
+    "ingredients": [
+      { "id": "jixiong", "amount": "250 克", "role": "main" },
+      { "id": "huasheng", "amount": "50 克", "role": "main" },
+      { "id": "ganlajiao", "amount": "8 个", "role": "seasoning" },
+      { "id": "huajiao", "amount": "1 小把", "role": "seasoning" },
+      { "id": "doubanjiang", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "baicu", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "dianfen", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "suan", "amount": "2 瓣", "role": "seasoning" }
+    ],
+    "steps": [
+      "鸡胸肉切丁，加生抽、料酒、淀粉抓匀。",
+      "碗中调好糖、醋、生抽和淀粉的料汁。",
+      "花生米放入冷油中小火炸至金黄，捞出沥油。",
+      "锅内留底油，小火炒香花椒和干辣椒，再放入豆瓣、葱姜蒜末。",
+      "下鸡丁大火炒至变色，淋入料汁，最后放花生米翻匀。"
+    ],
+    "tips": ["干辣椒要用小火炒，避免发苦。", "花生最后下锅，才能保持脆感。"]
+  },
+  {
+    "id": "huiguo-rou",
+    "name": "回锅肉",
+    "category": "home",
+    "difficulty": "medium",
+    "time": 45,
+    "servings": 3,
+    "taste": "香辣回甜",
+    "summary": "先煮后炒的五花肉，肥而不腻，甜面酱与豆瓣的香气让它成为川菜里的“国民菜”。",
+    "ingredients": [
+      { "id": "wuhuarou", "amount": "300 克", "role": "main" },
+      { "id": "qingjiao", "amount": "2 个", "role": "main" },
+      { "id": "doubanjiang", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "tianmianjiang", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "半小勺", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "suan", "amount": "2 瓣", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "五花肉冷水下锅，加葱姜和料酒煮至七成熟，捞出晾凉。",
+      "切成约 3 毫米厚的薄片，青椒切片，葱切段，蒜切片。",
+      "锅中少油，小火慢煸肉片，直到出油、边缘微卷。",
+      "推到一边，下豆瓣和甜面酱炒出红油。",
+      "放入青椒和葱段快炒，加少许生抽、白糖调味即可。"
+    ],
+    "tips": ["肉片要先煸出油，之后再下酱料，避免糊锅。", "煮肉时加少许葱姜和料酒能去腥。"]
+  },
+  {
+    "id": "tangcu-lijiang",
+    "name": "糖醋里脊",
+    "category": "home",
+    "difficulty": "medium",
+    "time": 35,
+    "servings": 2,
+    "taste": "酸甜",
+    "summary": "外酥里嫩、酸甜挂汁，适合当作家宴中的一道“开胃主菜”。",
+    "ingredients": [
+      { "id": "zhulijian", "amount": "300 克", "role": "main" },
+      { "id": "jidan", "amount": "1 个", "role": "seasoning" },
+      { "id": "dianfen", "amount": "4 大勺", "role": "seasoning" },
+      { "id": "fanqiejiang", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "3 大勺", "role": "seasoning" },
+      { "id": "baicu", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "适量（炸用）", "role": "seasoning" }
+    ],
+    "steps": [
+      "猪里脊切条，加盐、蛋液和淀粉拌匀，形成挂糊。",
+      "油温六成热，下肉条炸至金黄，捞出。",
+      "锅中留少许底油，加水、白糖、白醋、番茄酱煮成浓稠的糖醋汁。",
+      "放入炸好的里脊快速翻炒，让每一块都裹上酱汁。"
+    ],
+    "tips": ["复炸一遍会更酥脆，出锅后再裹汁。", "酱汁收得太干会发黏，可以少量加水调整。"]
+  },
+  {
+    "id": "suanla-tudousi",
+    "name": "酸辣土豆丝",
+    "category": "home",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "酸辣爽脆",
+    "summary": "土豆丝切得细、炒得快，醋的酸味和干辣椒的香辣让人一口接一口。",
+    "ingredients": [
+      { "id": "tudou", "amount": "2 个", "role": "main" },
+      { "id": "qingjiao", "amount": "1 个", "role": "main" },
+      { "id": "ganlajiao", "amount": "4 个", "role": "seasoning" },
+      { "id": "baicu", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "土豆切细丝，用清水漂洗两遍去淀粉，沥干。",
+      "青椒切丝，干辣椒剪成段。",
+      "热锅热油，放入干辣椒炒出香味。",
+      "下土豆丝大火翻炒约 1 分钟，加入青椒丝。",
+      "淋入白醋、加盐，快速翻匀即可出锅。"
+    ],
+    "tips": ["土豆丝必须漂洗去淀粉，否则会粘成一团。", "醋最后下，才能保持酸香。"]
+  },
+  {
+    "id": "difan-xian",
+    "name": "地三鲜",
+    "category": "home",
+    "difficulty": "medium",
+    "time": 30,
+    "servings": 2,
+    "taste": "咸鲜软糯",
+    "summary": "土豆、茄子、青椒三样食材一起炸与炒，是东北家常菜的代表。",
+    "ingredients": [
+      { "id": "tudou", "amount": "1 个", "role": "main" },
+      { "id": "qiezi", "amount": "1 根", "role": "main" },
+      { "id": "qingjiao", "amount": "1 个", "role": "main" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "laochou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "dianfen", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "土豆、茄子切滚刀块，青椒切块。",
+      "土豆块和茄子块分别用油炸或煎至表面金黄。",
+      "锅中留底油，爆香蒜末，放入青椒块炒至断生。",
+      "加入炸好的土豆和茄子，倒入生抽、老抽和白糖。",
+      "加少量水焖煮 2 分钟，用水淀粉勾薄芡即可。"
+    ],
+    "tips": ["茄子吸油多，可以先过一遍油再炒，颜色更亮。", "芡汁要薄，才能把食材的软糯感保留下来。"]
+  },
+  {
+    "id": "mapo-doufu",
+    "name": "麻婆豆腐",
+    "category": "home",
+    "difficulty": "easy",
+    "time": 20,
+    "servings": 2,
+    "taste": "麻辣鲜香",
+    "summary": "嫩滑的豆腐包裹着肉末与红油，麻、辣、烫、香、鲜一次尝够。",
+    "ingredients": [
+      { "id": "doufu", "amount": "1 盒（约 400 克）", "role": "main" },
+      { "id": "zhulijian", "amount": "80 克（肉末）", "role": "main" },
+      { "id": "doubanjiang", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "huajiao", "amount": "1 小把（研碎）", "role": "seasoning" },
+      { "id": "ganlajiao", "amount": "2 个", "role": "seasoning" },
+      { "id": "suan", "amount": "2 瓣", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 根", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "dianfen", "amount": "1 小勺（水淀粉）", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "豆腐切 2 厘米方块，放入加了少许盐的开水中焯 1 分钟，沥干。",
+      "锅中下油，炒香肉末至出油变色。",
+      "加入豆瓣、干辣椒、蒜末炒出红油。",
+      "加水煮开，放豆腐小火煮 3 分钟，让味道入味。",
+      "用水淀粉勾芡，撒花椒粉和葱花即可。"
+    ],
+    "tips": ["豆腐焯水后更不易碎，也能去掉豆腥味。", "花椒粉最后撒，麻味更鲜明。"]
+  },
+  {
+    "id": "mu-xu-rou",
+    "name": "木须肉",
+    "category": "home",
+    "difficulty": "easy",
+    "time": 25,
+    "servings": 2,
+    "taste": "咸鲜",
+    "summary": "鸡蛋、木耳、胡萝卜和肉丝炒在一起，颜色鲜亮，营养均衡。",
+    "ingredients": [
+      { "id": "zhulijian", "amount": "150 克", "role": "main" },
+      { "id": "jidan", "amount": "3 个", "role": "main" },
+      { "id": "muer", "amount": "15 克（泡发）", "role": "main" },
+      { "id": "huluobo", "amount": "半根", "role": "main" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "猪里脊切丝，用生抽和料酒腌 10 分钟。",
+      "鸡蛋打散，热油炒成块盛出。",
+      "胡萝卜、木耳切丝，葱切段。",
+      "锅中炒肉丝至变色，加入木耳和胡萝卜丝翻炒。",
+      "倒入炒好的鸡蛋，加盐和葱段翻匀即可。"
+    ],
+    "tips": ["鸡蛋要炒成小块，才有“木须”的口感。", "木耳泡发后要充分清洗。"]
+  }
+]

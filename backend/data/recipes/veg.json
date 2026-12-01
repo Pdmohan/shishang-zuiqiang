@@ -1,0 +1,254 @@
+[
+  {
+    "id": "suan-chao-xilanhua",
+    "name": "蒜蓉西兰花",
+    "category": "veg",
+    "difficulty": "easy",
+    "time": 10,
+    "servings": 2,
+    "taste": "清爽咸鲜",
+    "summary": "焯水后快炒，颜色翠绿、口感脆嫩，是最好做又最百搭的一道素菜。",
+    "ingredients": [
+      { "id": "xilanhua", "amount": "1 个", "role": "main" },
+      { "id": "suan", "amount": "4 瓣", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "haoyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "西兰花掰成小朵，用清水冲洗。",
+      "水中加盐和少许油，西兰花焯水 1 分钟，捞出沥干。",
+      "热锅热油，爆香蒜末。",
+      "放入西兰花大火翻炒 1 分钟。",
+      "加入盐和蚝油调味，炒匀即可。"
+    ],
+    "tips": ["焯水时加少许油，西兰花颜色更亮。", "蒜末不要炒焦，否则会发苦。"]
+  },
+  {
+    "id": "cu-liu-baicai",
+    "name": "醋溜白菜",
+    "category": "veg",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "酸甜",
+    "summary": "白菜炒至软嫩，醋香扑鼻，是北方餐桌上最家常的一道素菜。",
+    "ingredients": [
+      { "id": "baicai", "amount": "半颗", "role": "main" },
+      { "id": "baicu", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "ganlajiao", "amount": "2 个", "role": "seasoning" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "白菜梗和叶分开，梗切条，叶切片。",
+      "热锅热油，放干辣椒和蒜末炒香。",
+      "先下白菜梗大火翻炒 1 分钟，再放菜叶。",
+      "加入白醋、白糖和盐，中火翻炒至菜叶软化。",
+      "大火收干多余汤汁，出锅即可。"
+    ],
+    "tips": ["醋最好在菜快熟时下，酸香更明显。", "白菜梗先下锅，口感更有层次。"]
+  },
+  {
+    "id": "qingchao-bocai",
+    "name": "清炒菠菜",
+    "category": "veg",
+    "difficulty": "easy",
+    "time": 8,
+    "servings": 2,
+    "taste": "清鲜",
+    "summary": "大火快炒保住菠菜的翠绿与清甜，三五分钟就能出锅。",
+    "ingredients": [
+      { "id": "bocai", "amount": "300 克", "role": "main" },
+      { "id": "suan", "amount": "2 瓣", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "菠菜去根，择洗干净，切成段。",
+      "热锅热油，爆香蒜末。",
+      "放入菠菜大火快速翻炒。",
+      "菠菜变软后加盐调味，炒匀出锅。"
+    ],
+    "tips": ["菠菜不宜久炒，颜色会变暗、口感发烂。", "焯水可以去掉草酸，口感更好。"]
+  },
+  {
+    "id": "ganbian-sijidou",
+    "name": "干煸四季豆",
+    "category": "veg",
+    "difficulty": "medium",
+    "time": 25,
+    "servings": 2,
+    "taste": "咸香微辣",
+    "summary": "四季豆煸至表皮起皱、略带焦香，配上肉末，香而不油。",
+    "ingredients": [
+      { "id": "sijidou", "amount": "300 克", "role": "main" },
+      { "id": "zhulijian", "amount": "50 克（肉末）", "role": "main" },
+      { "id": "ganlajiao", "amount": "5 个", "role": "seasoning" },
+      { "id": "huajiao", "amount": "1 小把", "role": "seasoning" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "3 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "四季豆去筋，掰成段，洗净沥干。",
+      "锅中多放油，小火慢煸四季豆至表皮起皱、颜色发暗。",
+      "盛出多余油，留底油炒香肉末。",
+      "加入干辣椒、花椒和蒜末炒香。",
+      "倒回四季豆，加生抽和盐翻炒均匀即可。"
+    ],
+    "tips": ["四季豆必须充分煸熟，生豆角含有皂素，不可食用。", "煸的时候要耐心，表面起皱才香。"]
+  },
+  {
+    "id": "suanla-oupian",
+    "name": "酸辣藕片",
+    "category": "veg",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "酸辣爽脆",
+    "summary": "藕片脆嫩爽口，花椒与干辣椒的香辣搭配白醋的酸，开胃又解馋。",
+    "ingredients": [
+      { "id": "lianou", "amount": "1 节（约 300 克）", "role": "main" },
+      { "id": "ganlajiao", "amount": "4 个", "role": "seasoning" },
+      { "id": "huajiao", "amount": "1 小把", "role": "seasoning" },
+      { "id": "baicu", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "莲藕去皮切薄片，立即放入加了少许白醋的清水中浸泡防氧化。",
+      "开水中加少许醋和盐，藕片焯水 1 分钟，捞出过凉。",
+      "热锅热油，炒香花椒和干辣椒。",
+      "放入藕片快速翻炒 1 分钟。",
+      "加白醋、白糖和盐调味，炒匀即可。"
+    ],
+    "tips": ["藕片切好后泡醋水，颜色不会发黑。", "焯水时间不要太长，保持脆感。"]
+  },
+  {
+    "id": "chao-shengcai-haoyou",
+    "name": "蚝油生菜",
+    "category": "veg",
+    "difficulty": "easy",
+    "time": 8,
+    "servings": 2,
+    "taste": "鲜咸",
+    "summary": "生菜大火炒至刚断生，蚝油的鲜味包裹着脆嫩的菜叶，快速又清爽。",
+    "ingredients": [
+      { "id": "shengcai", "amount": "1 颗", "role": "main" },
+      { "id": "haoyou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "生菜撕成大片，洗净沥干。",
+      "热锅热油，爆香蒜末。",
+      "放入生菜大火快炒 30 秒。",
+      "加入蚝油和少许盐，迅速翻匀出锅。"
+    ],
+    "tips": ["生菜容易出水，要用大火快炒，保持脆感。"]
+  },
+  {
+    "id": "xianggu-chao-baicai",
+    "name": "香菇炒白菜",
+    "category": "veg",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "鲜咸",
+    "summary": "香菇的鲜香渗进白菜里，简单几步就能做出一盘有滋味的素菜。",
+    "ingredients": [
+      { "id": "baicai", "amount": "半颗", "role": "main" },
+      { "id": "xianggu", "amount": "4 朵", "role": "main" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "haoyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "香菇泡发后去蒂切片，泡香菇的水留用。",
+      "白菜切块，蒜切末。",
+      "热锅热油，炒香蒜末和香菇片。",
+      "加入白菜翻炒，倒入少许香菇水焖 2 分钟。",
+      "加盐和蚝油调味，大火收汁即可。"
+    ],
+    "tips": ["香菇水很鲜，比清水更能提味。"]
+  },
+  {
+    "id": "chao-sigua",
+    "name": "蒜蓉炒丝瓜",
+    "category": "veg",
+    "difficulty": "easy",
+    "time": 10,
+    "servings": 2,
+    "taste": "清鲜",
+    "summary": "丝瓜炒至翠绿软嫩，蒜香清爽，夏天吃一盘很解暑。",
+    "ingredients": [
+      { "id": "sigua", "amount": "2 根", "role": "main" },
+      { "id": "suan", "amount": "4 瓣", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "丝瓜去皮切滚刀块或片。",
+      "热锅热油，爆香蒜末。",
+      "放入丝瓜大火快炒 2 分钟，至颜色变得翠绿。",
+      "加入盐和生抽调味，炒匀出锅。"
+    ],
+    "tips": ["丝瓜出汁快，可以用大火快炒，减少出水。"]
+  },
+  {
+    "id": "xihulu-chao-jidan",
+    "name": "西葫芦炒鸡蛋",
+    "category": "veg",
+    "difficulty": "easy",
+    "time": 12,
+    "servings": 2,
+    "taste": "咸鲜",
+    "summary": "西葫芦的清甜与鸡蛋的香滑搭配得很好，清淡又有营养。",
+    "ingredients": [
+      { "id": "xihulu", "amount": "1 根", "role": "main" },
+      { "id": "jidan", "amount": "3 个", "role": "main" },
+      { "id": "suan", "amount": "2 瓣", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "西葫芦切片或切丁，撒少许盐腌 5 分钟，挤去水分。",
+      "鸡蛋打散，热油炒成块盛出。",
+      "原锅爆香蒜末，放入西葫芦炒至断生。",
+      "倒回鸡蛋，加盐翻匀即可。"
+    ],
+    "tips": ["西葫芦要挤干水分，才不会炒出汤汁。"]
+  },
+  {
+    "id": "qingchao-douya",
+    "name": "韭黄炒豆芽",
+    "category": "veg",
+    "difficulty": "easy",
+    "time": 8,
+    "servings": 2,
+    "taste": "咸鲜",
+    "summary": "豆芽脆爽、韭菜香气足，十分钟就能出锅的素炒小菜。",
+    "ingredients": [
+      { "id": "douya", "amount": "300 克", "role": "main" },
+      { "id": "jiucai", "amount": "50 克", "role": "main" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "shiyongyou", "amount": "2 大勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "豆芽洗净，去掉头尾（可选）。",
+      "韭菜切段。",
+      "热锅热油，大火炒豆芽 1 分钟。",
+      "加入韭菜段翻炒 30 秒。",
+      "加盐调味，快速出锅。"
+    ],
+    "tips": ["豆芽要大火快炒，保持脆感，避免出水。"]
+  }
+]

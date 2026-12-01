@@ -1,0 +1,190 @@
+[
+  {
+    "id": "lengban-huanggua",
+    "name": "拍黄瓜",
+    "category": "cold",
+    "difficulty": "easy",
+    "time": 10,
+    "servings": 2,
+    "taste": "酸甜微辣",
+    "summary": "拍裂的黄瓜更入味，蒜香与醋香一拌即食，是夏天的开胃第一名。",
+    "ingredients": [
+      { "id": "huanggua", "amount": "2 根", "role": "main" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "baicu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "lajiaojiang", "amount": "1 小勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "黄瓜洗净，用刀背拍裂，切成段。",
+      "蒜拍碎成蓉。",
+      "碗中加入蒜蓉、白醋、生抽、白糖、辣椒酱和香油调匀。",
+      "把调好的汁淋在黄瓜上，拌匀腌 5 分钟即可。"
+    ],
+    "tips": ["拍裂的黄瓜断面多，更容易入味。"]
+  },
+  {
+    "id": "liangban-tudousi",
+    "name": "凉拌土豆丝",
+    "category": "cold",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "酸辣爽口",
+    "summary": "土豆丝焯至刚好断生，过凉后脆爽，醋与香油一拌就是一道经典小凉菜。",
+    "ingredients": [
+      { "id": "tudou", "amount": "2 个", "role": "main" },
+      { "id": "qingjiao", "amount": "半个", "role": "seasoning" },
+      { "id": "baicu", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" },
+      { "id": "ganlajiao", "amount": "2 个", "role": "seasoning" }
+    ],
+    "steps": [
+      "土豆切细丝，清水漂洗去淀粉。",
+      "沸水中焯 1 分钟，捞出过凉水，沥干。",
+      "青椒切丝，干辣椒剪段，在热油中炸香。",
+      "土豆丝中加入青椒丝、白醋、盐和香油拌匀。",
+      "淋上辣椒油即可。"
+    ],
+    "tips": ["焯的时间要短，过凉水后口感才脆。"]
+  },
+  {
+    "id": "koushui-ji",
+    "name": "口水鸡",
+    "category": "cold",
+    "difficulty": "medium",
+    "time": 60,
+    "servings": 3,
+    "taste": "麻辣鲜香",
+    "summary": "鸡肉煮至嫩滑，淋上红油、花椒与芝麻调成的酱汁，麻辣过瘾。",
+    "ingredients": [
+      { "id": "jitui", "amount": "3 只", "role": "main" },
+      { "id": "jiang", "amount": "3 片", "role": "seasoning" },
+      { "id": "dacong", "amount": "1 段", "role": "seasoning" },
+      { "id": "liaojiu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "lajiaofen", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "huajiao", "amount": "1 小把", "role": "seasoning" },
+      { "id": "zhima", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "鸡腿冷水下锅，加姜、葱和料酒，大火烧开后转小火煮 15 分钟，关火焖 10 分钟。",
+      "捞出过冰水，切块摆盘。",
+      "辣椒粉中淋入热油，激出香味，加入花椒和芝麻。",
+      "加入生抽、白糖、香油和少许鸡汤，调成酱汁。",
+      "将酱汁淋在鸡块上即可。"
+    ],
+    "tips": ["鸡肉过冰水能保持弹性，口感更佳。", "红油要热油淋，香味才能被激出来。"]
+  },
+  {
+    "id": "pidan-doufu",
+    "name": "皮蛋豆腐",
+    "category": "cold",
+    "difficulty": "easy",
+    "time": 10,
+    "servings": 2,
+    "taste": "咸鲜微辣",
+    "summary": "嫩豆腐配皮蛋，淋上酱油醋与香油，清爽开胃，几分钟就能完成。",
+    "ingredients": [
+      { "id": "doufu", "amount": "1 盒（嫩豆腐）", "role": "main" },
+      { "id": "pidan", "amount": "2 个", "role": "main" },
+      { "id": "dacong", "amount": "1 根（葱花）", "role": "seasoning" },
+      { "id": "jiang", "amount": "1 小块（姜末）", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "xiangcu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "豆腐切块，摆在盘中。",
+      "皮蛋去壳，切成小块，铺在豆腐上。",
+      "撒上葱花和姜末。",
+      "淋入生抽、香醋和香油即可。"
+    ],
+    "tips": ["选用嫩豆腐，口感更滑。"]
+  },
+  {
+    "id": "liangban-haidai",
+    "name": "凉拌海带丝",
+    "category": "cold",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "酸甜爽口",
+    "summary": "海带丝焯水后爽脆有嚼劲，白醋与蒜香调和，是清爽的凉拌小菜。",
+    "ingredients": [
+      { "id": "haidai", "amount": "1 把（泡发）", "role": "main" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "baicu", "amount": "2 大勺", "role": "seasoning" },
+      { "id": "baitang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "zhima", "amount": "少许", "role": "seasoning" },
+      { "id": "lajiaojiang", "amount": "1 小勺", "role": "seasoning" }
+    ],
+    "steps": [
+      "海带泡发后切丝，冷水下锅煮 3 分钟，捞出过凉。",
+      "蒜剁成蓉，与白醋、白糖、生抽和辣椒酱调匀。",
+      "海带丝沥干后放入碗中，淋入调好的汁。",
+      "撒芝麻、淋香油，拌匀即可。"
+    ],
+    "tips": ["海带要煮透再过凉，口感才脆嫩。"]
+  },
+  {
+    "id": "liangban-muer",
+    "name": "凉拌木耳",
+    "category": "cold",
+    "difficulty": "easy",
+    "time": 15,
+    "servings": 2,
+    "taste": "咸鲜爽脆",
+    "summary": "木耳焯烫后脆嫩爽口，配上彩椒与胡萝卜，颜色清爽，也很下饭。",
+    "ingredients": [
+      { "id": "muer", "amount": "15 克（干品）", "role": "main" },
+      { "id": "qingjiao", "amount": "半个", "role": "seasoning" },
+      { "id": "huluobo", "amount": "半根", "role": "seasoning" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "baicu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "适量", "role": "seasoning" }
+    ],
+    "steps": [
+      "木耳泡发，去根，撕成小朵。",
+      "胡萝卜、青椒切丝，蒜剁成蓉。",
+      "沸水中焯木耳、胡萝卜和青椒各 1 分钟，捞出过凉水。",
+      "沥干水分，加入蒜蓉、白醋、生抽、盐和香油拌匀。"
+    ],
+    "tips": ["木耳焯水后立刻过凉，口感会更脆。"]
+  },
+  {
+    "id": "liangban-jinzhengu",
+    "name": "凉拌金针菇",
+    "category": "cold",
+    "difficulty": "easy",
+    "time": 10,
+    "servings": 2,
+    "taste": "鲜咸微酸",
+    "summary": "金针菇焯熟后蘸上蒜香醋汁，清淡鲜爽，几乎不需要厨艺。",
+    "ingredients": [
+      { "id": "jinzhengu", "amount": "200 克", "role": "main" },
+      { "id": "suan", "amount": "3 瓣", "role": "seasoning" },
+      { "id": "lajiaojiang", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "xiangcu", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "shengchou", "amount": "1 大勺", "role": "seasoning" },
+      { "id": "xiangyou", "amount": "1 小勺", "role": "seasoning" },
+      { "id": "yan", "amount": "少许", "role": "seasoning" }
+    ],
+    "steps": [
+      "金针菇去根，分成小把。",
+      "沸水中加少许盐，焯 1 分钟，捞出过凉水。",
+      "蒜剁成蓉，与香醋、生抽、辣椒酱和香油调匀。",
+      "金针菇沥干后淋入调料，拌匀即可。"
+    ],
+    "tips": ["金针菇焯水不宜太久，断生即可。"]
+  }
+]

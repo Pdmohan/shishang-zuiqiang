@@ -2,19 +2,196 @@
 @import "@nuxt/ui";
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: #f8f7f4;
+  background: #0b0c0a;
 }
 
 body {
   min-width: 320px;
   margin: 0;
-  background: #f8f7f4;
-  color: #252720;
+  background: #0b0c0a;
+  color: #f2efe7;
 }
 
 ::selection {
   background: #d5ed8b;
-  color: #252720;
+  color: #0b0c0a;
+}
+
+/* 子页面（菜谱、食材）共用的外壳与组件 */
+.site {
+  --bg: #0b0c0a;
+  --text: #f2efe7;
+  --muted: rgba(242, 239, 231, 0.62);
+  --line: rgba(242, 239, 231, 0.09);
+  --accent: #d5ed8b;
+  --accent-deep: #a9c964;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.site-shell {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .site-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.site-brand {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+.site-eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-title {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.site-lead {
+  max-width: 640px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.site-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.site-chip:hover {
+  border-color: rgba(213, 237, 139, 0.5);
+  color: var(--text);
+}
+
+.site-chip[aria-pressed="true"],
+.site-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.site-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(242, 239, 231, 0.025);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.site-card:hover {
+  border-color: rgba(213, 237, 139, 0.45);
+  background: rgba(242, 239, 231, 0.05);
+  transform: translateY(-2px);
+}
+
+.site-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.site-muted {
+  color: var(--muted);
+}
+
+.site-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-link:hover {
+  text-decoration: underline;
+}
+
+.site-state {
+  padding: 48px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .site-shell {
+    padding: 0 20px;
+  }
+
+  .site-nav {
+    gap: 16px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-card {
+    transition: none;
+  }
 }

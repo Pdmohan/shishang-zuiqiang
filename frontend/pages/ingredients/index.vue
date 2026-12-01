@@ -222,11 +222,11 @@ useHead({ title: '食材 · 食上最强' })
 }
 
 .search:focus {
-  border-color: rgba(213, 237, 139, 0.6);
+  border-color: var(--accent);
 }
 
 .search::placeholder {
-  color: rgba(242, 239, 231, 0.4);
+  color: var(--placeholder);
 }
 
 .layout {
@@ -258,12 +258,12 @@ useHead({ title: '食材 · 食上最强' })
 }
 
 .item:hover {
-  border-color: rgba(213, 237, 139, 0.45);
+  border-color: var(--accent);
 }
 
 .item[aria-current="true"] {
   border-color: var(--accent);
-  background: rgba(213, 237, 139, 0.08);
+  background: var(--surface);
 }
 
 .item-name {
@@ -281,7 +281,7 @@ useHead({ title: '食材 · 食上最强' })
   padding: 36px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(242, 239, 231, 0.025);
+  background: var(--surface-soft);
 }
 
 .detail-title {

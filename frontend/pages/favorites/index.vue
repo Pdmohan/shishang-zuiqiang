@@ -111,7 +111,7 @@ useHead({ title: '我的收藏 · 食上最强' })
   padding: 44px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(242, 239, 231, 0.025);
+  background: var(--surface-soft);
 }
 
 .empty p {

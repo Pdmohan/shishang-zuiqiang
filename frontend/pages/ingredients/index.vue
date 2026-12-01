@@ -167,10 +167,10 @@ const { data: detailData, pending: detailPending } = await useAsyncData(
   { watch: [selectedId] },
 )
 
-const categories = computed(() => list.value?.categories ?? [])
-const categoryName = (id: string) => categories.value.find(item => item.id === id)?.name ?? id
+const categories = computed<Category[]>(() => list.value?.categories ?? [])
+const categoryName = (id: string) => categories.value.find((item: Category) => item.id === id)?.name ?? id
 
-const filtered = computed(() => {
+const filtered = computed<IngredientItem[]>(() => {
   const items = list.value?.data ?? []
   const word = keyword.value.toLowerCase()
 
@@ -180,9 +180,9 @@ const filtered = computed(() => {
   )
 })
 
-const detail = computed(() => detailData.value)
-const mainRecipes = computed(() => detail.value?.recipes.filter(item => item.role === 'main') ?? [])
-const seasoningRecipes = computed(() => detail.value?.recipes.filter(item => item.role !== 'main') ?? [])
+const detail = computed<IngredientDetail | null>(() => detailData.value ?? null)
+const mainRecipes = computed(() => detail.value?.recipes.filter((item: IngredientRecipe) => item.role === 'main') ?? [])
+const seasoningRecipes = computed(() => detail.value?.recipes.filter((item: IngredientRecipe) => item.role !== 'main') ?? [])
 
 useHead({ title: '食材 · 食上最强' })
 </script>

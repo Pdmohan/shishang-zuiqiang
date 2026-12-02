@@ -9,8 +9,9 @@
 
       <div v-if="!ready" class="site-state">正在读取账号状态…</div>
 
-      <section v-else-if="user" class="profile reveal">
-        <div class="profile-card">
+      <template v-else-if="user">
+        <section class="profile reveal">
+          <div class="profile-card">
           <UserAvatar :emoji="user.avatarEmoji" :color="user.avatarColor" :size="76" />
           <p class="profile-kicker">Signed in</p>
           <h2>{{ user.displayName }}</h2>
@@ -54,8 +55,11 @@
           <p v-if="error" class="form-message is-error">{{ error }}</p>
         </div>
 
-        <ProfileSettings :user="user" />
-      </section>
+          <ProfileSettings :user="user" />
+        </section>
+
+        <AccountProfilePulse :user="user" :favorites="favorites" />
+      </template>
 
       <section v-else class="profile reveal">
         <div class="guest-card">

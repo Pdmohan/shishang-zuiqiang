@@ -23,6 +23,8 @@
         </template>
       </PageHero>
 
+      <MealPlanner :recipes="plannerRecipes" />
+
       <div class="catalog-layout">
         <aside class="filter-panel reveal" aria-label="搜索和筛选菜谱">
           <div class="filter-panel-head">
@@ -210,6 +212,15 @@ const categories = computed<Category[]>(() => data.value?.categories ?? [])
 const recipes = computed<RecipeSummary[]>(() => data.value?.data ?? [])
 
 const categoryName = (id: string) => categories.value.find((item: Category) => item.id === id)?.name ?? id
+
+const plannerRecipes = computed(() => recipes.value.map((recipe: RecipeSummary) => ({
+  id: recipe.id,
+  name: recipe.name,
+  category: recipe.category,
+  categoryName: categoryName(recipe.category),
+  time: recipe.time,
+  taste: recipe.taste,
+})))
 
 const favoritePayload = (recipe: RecipeSummary): FavoriteRecipe => ({
   id: recipe.id,

@@ -31,6 +31,7 @@
       </div>
 
       <template v-else>
+        <FavoriteInsights :favorites="favorites" />
         <div class="collection-bar">
           <div>
             <p class="panel-kicker">Your shortlist</p>

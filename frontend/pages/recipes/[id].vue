@@ -248,6 +248,12 @@
             </template>
           </section>
         </div>
+
+        <RelatedRecipes
+          :category="recipe.category"
+          :category-name="categoryName"
+          :current-id="recipe.id"
+        />
       </article>
     </main>
   </div>

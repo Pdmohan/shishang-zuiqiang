@@ -30,6 +30,11 @@ frontend/
 ├── components/AuthModal.vue     # 左图右表单登录弹窗
 ├── components/ProfileSettings.vue # 头像、签名与偏好设置
 ├── components/UserAvatar.vue      # 通用账号头像
+├── components/MealPlanner.vue      # 菜谱页配餐助手
+├── components/IngredientSpotlight.vue # 食材页当季灵感
+├── components/FavoriteInsights.vue # 收藏页画像
+├── components/AccountProfilePulse.vue # 账号页资料完整度
+├── components/RelatedRecipes.vue   # 菜谱详情同菜系推荐
 ├── components/PageHero.vue      # 子页面视觉页头与照片拼贴
 ├── components/ThemeToggle.vue  # 导航栏主题切换菜单
 ├── components/BackToTop.vue    # 全站回到顶部按钮

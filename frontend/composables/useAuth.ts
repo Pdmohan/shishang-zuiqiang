@@ -3,6 +3,24 @@ export interface AuthUser {
   username: string
   displayName: string
   createdAt: string
+  avatarEmoji: string
+  avatarColor: string
+  bio: string
+  preferences: {
+    taste: string
+    maxTime: number | null
+  }
+}
+
+export interface ProfileUpdate {
+  displayName: string
+  bio: string
+  avatarEmoji: string
+  avatarColor: string
+  preferences: {
+    taste: string
+    maxTime: number | null
+  }
 }
 
 interface AuthResponse {
@@ -30,6 +48,8 @@ export function useAuth() {
   const ready = useState('auth-ready', () => false)
   const pending = useState('auth-pending', () => false)
   const error = useState<string | null>('auth-error', () => null)
+  const profilePending = useState('auth-profile-pending', () => false)
+  const profileError = useState<string | null>('auth-profile-error', () => null)
 
   async function refresh() {
     if (ready.value || pending.value) return
@@ -113,8 +133,32 @@ export function useAuth() {
     }
   }
 
+  async function updateProfile(profile: ProfileUpdate): Promise<boolean> {
+    profilePending.value = true
+    profileError.value = null
+
+    try {
+      const response = await $fetch<AuthResponse>(`${apiBase}/profile.php`, {
+        method: 'POST',
+        body: profile,
+        credentials: 'include',
+      })
+      user.value = response.data.user
+      return true
+    } catch (cause) {
+      profileError.value = apiMessage(cause, '个人设置保存失败，请稍后再试。')
+      return false
+    } finally {
+      profilePending.value = false
+    }
+  }
+
   function clearError() {
     error.value = null
+  }
+
+  function clearProfileError() {
+    profileError.value = null
   }
 
   return {
@@ -122,11 +166,15 @@ export function useAuth() {
     ready,
     pending,
     error,
+    profilePending,
+    profileError,
     isLoggedIn: computed(() => user.value !== null),
     login,
     register,
     logout,
+    updateProfile,
     refresh,
     clearError,
+    clearProfileError,
   }
 }

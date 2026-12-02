@@ -94,24 +94,67 @@ final class UserStore
                 'displayName' => $displayName,
                 'passwordHash' => password_hash($password, PASSWORD_DEFAULT),
                 'createdAt' => gmdate(DATE_ATOM),
+                'avatarEmoji' => '食',
+                'avatarColor' => 'sage',
+                'bio' => '',
+                'preferences' => [
+                    'taste' => '',
+                    'maxTime' => null,
+                ],
             ];
             $users[] = $record;
 
-            $json = json_encode(
-                array_values($users),
-                JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR,
-            );
-
-            rewind($handle);
-            ftruncate($handle, 0);
-
-            if (fwrite($handle, $json . PHP_EOL) === false || !fflush($handle)) {
-                throw new RuntimeException('Unable to write the user storage file.');
-            }
-
-            @chmod($this->file, 0600);
+            $this->writeHandle($handle, $users);
 
             return $this->publicUser($record);
+        } finally {
+            flock($handle, LOCK_UN);
+            fclose($handle);
+        }
+    }
+
+    /**
+     * @param array{displayName: string, bio: string, avatarEmoji: string, avatarColor: string, preferences: array{taste: string, maxTime: int|null}} $profile
+     */
+    public function updateProfile(string $id, array $profile): ?array
+    {
+        $this->ensureDirectory();
+        $handle = fopen($this->file, 'c+b');
+
+        if ($handle === false) {
+            throw new RuntimeException('Unable to open the user storage file.');
+        }
+
+        try {
+            if (!flock($handle, LOCK_EX)) {
+                throw new RuntimeException('Unable to lock the user storage file.');
+            }
+
+            $users = $this->readHandle($handle);
+            $index = null;
+
+            foreach ($users as $userIndex => $user) {
+                if (($user['id'] ?? null) === $id) {
+                    $index = $userIndex;
+                    break;
+                }
+            }
+
+            if ($index === null) {
+                return null;
+            }
+
+            $users[$index] = array_merge($users[$index], [
+                'displayName' => $profile['displayName'],
+                'bio' => $profile['bio'],
+                'avatarEmoji' => $profile['avatarEmoji'],
+                'avatarColor' => $profile['avatarColor'],
+                'preferences' => $profile['preferences'],
+            ]);
+
+            $this->writeHandle($handle, $users);
+
+            return $this->publicUser($users[$index]);
         } finally {
             flock($handle, LOCK_UN);
             fclose($handle);
@@ -168,16 +211,48 @@ final class UserStore
     }
 
     /**
+     * @param resource $handle
+     * @param list<array<string, mixed>> $users
+     */
+    private function writeHandle($handle, array $users): void
+    {
+        $json = json_encode(
+            array_values($users),
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR,
+        );
+
+        rewind($handle);
+        ftruncate($handle, 0);
+
+        if (fwrite($handle, $json . PHP_EOL) === false || !fflush($handle)) {
+            throw new RuntimeException('Unable to write the user storage file.');
+        }
+
+        @chmod($this->file, 0600);
+    }
+
+    /**
      * @param array<string, mixed> $user
-     * @return array{id: string, username: string, displayName: string, createdAt: string}
+     * @return array{id: string, username: string, displayName: string, createdAt: string, avatarEmoji: string, avatarColor: string, bio: string, preferences: array{taste: string, maxTime: int|null}}
      */
     private function publicUser(array $user): array
     {
+        $preferences = is_array($user['preferences'] ?? null) ? $user['preferences'] : [];
+
         return [
             'id' => (string) ($user['id'] ?? ''),
             'username' => (string) ($user['username'] ?? ''),
             'displayName' => (string) ($user['displayName'] ?? ''),
             'createdAt' => (string) ($user['createdAt'] ?? ''),
+            'avatarEmoji' => (string) ($user['avatarEmoji'] ?? '食'),
+            'avatarColor' => (string) ($user['avatarColor'] ?? 'sage'),
+            'bio' => (string) ($user['bio'] ?? ''),
+            'preferences' => [
+                'taste' => (string) ($preferences['taste'] ?? ''),
+                'maxTime' => isset($preferences['maxTime']) && is_numeric($preferences['maxTime'])
+                    ? (int) $preferences['maxTime']
+                    : null,
+            ],
         ];
     }
 

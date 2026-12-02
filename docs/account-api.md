@@ -43,11 +43,40 @@
       "id": "用户 ID",
       "username": "xiaoming",
       "displayName": "小明",
-      "createdAt": "2026-12-01T12:00:00+00:00"
+      "createdAt": "2026-12-01T12:00:00+00:00",
+      "avatarEmoji": "🍜",
+      "avatarColor": "amber",
+      "bio": "今天也要认真吃饭。",
+      "preferences": {
+        "taste": "香辣",
+        "maxTime": 30
+      }
     }
   }
 }
 ```
+
+### `POST /api/auth/profile.php`
+
+登录后可更新个人资料与偏好：
+
+```json
+{
+  "displayName": "小明",
+  "bio": "今天也要认真吃饭。",
+  "avatarEmoji": "🍜",
+  "avatarColor": "amber",
+  "preferences": {
+    "taste": "香辣",
+    "maxTime": 30
+  }
+}
+```
+
+- 头像表情和配色由前端预设选项提供，后端使用白名单校验。
+- `taste` 支持：空字符串、酸甜、香辣、清爽、鲜香。
+- `maxTime` 支持：`null`、20、30、45。
+- 更新成功后返回最新 `user`；未登录返回 `401`，字段不合法返回 `422`。
 
 ### `POST /api/auth/logout.php`
 

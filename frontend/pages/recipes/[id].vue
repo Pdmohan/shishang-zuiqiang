@@ -3,25 +3,56 @@
     <SiteHeader />
 
     <main class="site-shell detail-main">
-      <NuxtLink to="/recipes" class="site-link back">← 返回菜谱</NuxtLink>
+      <NuxtLink v-if="!recipe" to="/recipes" class="site-link back">← 返回菜谱</NuxtLink>
 
       <div v-if="pending" class="site-state">加载中…</div>
       <div v-else-if="!recipe" class="site-state">没有找到这道菜谱。</div>
 
       <article v-else class="reveal">
-        <p class="site-eyebrow">{{ categoryName }}</p>
-        <div class="title-row">
-          <h1 class="site-title">{{ recipe.name }}</h1>
-          <FavoriteButton v-if="favoriteRecipe" :recipe="favoriteRecipe" show-label />
-        </div>
-        <p class="site-lead">{{ recipe.summary }}</p>
+        <section class="recipe-hero" :style="heroThemeVars">
+          <span class="hero-orb hero-orb-one" aria-hidden="true" />
+          <span class="hero-orb hero-orb-two" aria-hidden="true" />
+          <span class="recipe-hero-shade" />
+          <span class="hero-watermark" aria-hidden="true">{{ categoryName }}</span>
 
-        <div class="site-meta facts">
-          <span>{{ difficultyText[recipe.difficulty] || recipe.difficulty }}</span>
-          <span>{{ recipe.time }} 分钟</span>
-          <span>{{ recipe.servings }} 人份</span>
-          <span>{{ recipe.taste }}</span>
-        </div>
+          <div class="recipe-hero-content">
+            <NuxtLink to="/recipes" class="hero-back">
+              <UIcon name="i-ri-arrow-left-line" size="16" />
+              返回菜谱
+            </NuxtLink>
+
+            <div class="hero-kicker-row">
+              <span class="hero-category">{{ categoryName }}</span>
+              <span class="hero-archive">Campus recipe archive</span>
+            </div>
+
+            <div class="hero-title-row">
+              <h1 class="hero-title">{{ recipe.name }}</h1>
+              <FavoriteButton v-if="favoriteRecipe" :recipe="favoriteRecipe" show-label />
+            </div>
+
+            <p class="hero-lead">{{ recipe.summary }}</p>
+
+            <div class="hero-meta">
+              <span>
+                <UIcon name="i-ri-restaurant-line" size="15" />
+                {{ difficultyText[recipe.difficulty] || recipe.difficulty }}
+              </span>
+              <span>
+                <UIcon name="i-ri-time-line" size="15" />
+                {{ recipe.time }} 分钟
+              </span>
+              <span>
+                <UIcon name="i-ri-user-3-line" size="15" />
+                {{ recipe.servings }} 人份
+              </span>
+              <span>
+                <UIcon name="i-ri-sparkling-line" size="15" />
+                {{ recipe.taste }}
+              </span>
+            </div>
+          </div>
+        </section>
 
         <div class="layout">
           <section class="panel ingredient-panel">
@@ -345,6 +376,35 @@ watch(id, () => {
 })
 
 const categoryName = computed(() => recipe.value?.categoryName ?? '')
+
+const categoryHeroThemes: Record<string, { start: string, middle: string, end: string, glow: string }> = {
+  home: { start: '#2b160f', middle: '#7f3d22', end: '#c07a38', glow: '#f0b467' },
+  meat: { start: '#2b120f', middle: '#762d22', end: '#a55a35', glow: '#df9560' },
+  seafood: { start: '#0e242b', middle: '#225c69', end: '#4f8b91', glow: '#8ed4d2' },
+  veg: { start: '#152416', middle: '#3e642d', end: '#7f9b44', glow: '#b8da77' },
+  soup: { start: '#2a2013', middle: '#6f542a', end: '#ad8446', glow: '#e6c17e' },
+  cold: { start: '#10251f', middle: '#2f5e50', end: '#5f9279', glow: '#9ed6bb' },
+  staple: { start: '#2b1d11', middle: '#6d502c', end: '#aa7d43', glow: '#e0b875' },
+  breakfast: { start: '#2f1d0c', middle: '#8a5821', end: '#cf963b', glow: '#f6cf75' },
+  dessert: { start: '#311720', middle: '#813f50', end: '#ba7584', glow: '#efb2bd' },
+}
+
+const heroThemeVars = computed<Record<string, string>>(() => {
+  const theme = categoryHeroThemes[recipe.value?.category ?? ''] ?? {
+    start: '#1b2118',
+    middle: '#465d35',
+    end: '#7e9650',
+    glow: '#bedf81',
+  }
+
+  return {
+    '--hero-start': theme.start,
+    '--hero-middle': theme.middle,
+    '--hero-end': theme.end,
+    '--hero-glow': theme.glow,
+  }
+})
+
 const favoriteRecipe = computed<FavoriteRecipe | null>(() => recipe.value
   ? {
       id: recipe.value.id,
@@ -370,7 +430,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 
 <style scoped>
 .detail-main {
-  padding-top: 40px;
+  padding-top: 24px;
   padding-bottom: 120px;
 }
 
@@ -379,18 +439,213 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   font-size: 14px;
 }
 
-.title-row {
+.recipe-hero {
+  --hero-start: #1b2118;
+  --hero-middle: #465d35;
+  --hero-end: #7e9650;
+  --hero-glow: #bedf81;
+  position: relative;
+  display: flex;
+  min-height: 440px;
+  overflow: hidden;
+  align-items: flex-end;
+  padding: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  background:
+    radial-gradient(640px 420px at 82% 16%, color-mix(in srgb, var(--hero-glow) 46%, transparent), transparent 70%),
+    radial-gradient(560px 360px at 6% 88%, color-mix(in srgb, var(--hero-end) 28%, transparent), transparent 70%),
+    linear-gradient(125deg, var(--hero-start) 0%, var(--hero-middle) 52%, var(--hero-end) 100%);
+  background-size: 145% 145%;
+  box-shadow: 0 30px 80px var(--shadow);
+  isolation: isolate;
+  animation: hero-gradient-flow 14s ease-in-out infinite alternate;
+}
+
+.recipe-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(90deg, transparent 12%, #000 68%, #000 100%);
+  pointer-events: none;
+}
+
+.recipe-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  pointer-events: none;
+}
+
+.hero-orb {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.hero-orb-one {
+  top: -22%;
+  right: -7%;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--hero-glow) 32%, transparent), transparent 64%);
+  animation: hero-orb-float 11s ease-in-out infinite alternate;
+}
+
+.hero-orb-two {
+  right: 17%;
+  bottom: -38%;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.11), transparent 66%);
+  animation: hero-orb-float 9s ease-in-out -3s infinite alternate-reverse;
+}
+
+.recipe-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(5, 6, 4, 0.5) 0%, rgba(5, 6, 4, 0.2) 52%, transparent 100%),
+    linear-gradient(0deg, rgba(5, 6, 4, 0.58) 0%, transparent 70%);
+}
+
+.recipe-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 820px);
+}
+
+.hero-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 34px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-back:hover {
+  color: #fff;
+  transform: translateX(-2px);
+}
+
+.hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.hero-category {
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(11, 12, 10, 0.36);
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(10px);
+}
+
+.hero-archive {
+  color: rgba(255, 255, 255, 0.45);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-title-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
+  margin: 16px 0 16px;
 }
 
-.facts {
-  margin-top: 28px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--line);
+.hero-title {
+  max-width: 680px;
+  margin: 0;
+  color: #f7f4ec;
+  font-size: clamp(42px, 6vw, 74px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-shadow: 0 3px 30px rgba(0, 0, 0, 0.36);
+}
+
+.hero-lead {
+  max-width: 660px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(11, 12, 10, 0.34);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  backdrop-filter: blur(10px);
+}
+
+.hero-watermark {
+  position: absolute;
+  right: 2.5%;
+  bottom: -0.12em;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.065);
+  font-size: clamp(100px, 15vw, 220px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.recipe-hero :deep(.favorite-button) {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(11, 12, 10, 0.38);
+  color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+.recipe-hero :deep(.favorite-button.is-favorite) {
+  border-color: rgba(232, 201, 138, 0.5);
+  background: rgba(232, 201, 138, 0.12);
+  color: var(--gold);
 }
 
 .layout {
@@ -928,6 +1183,24 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   }
 }
 
+@keyframes hero-gradient-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes hero-orb-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-22px, 16px, 0) scale(1.04);
+  }
+}
+
 @keyframes step-row-in {
   from {
     opacity: 0;
@@ -951,6 +1224,15 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 }
 
 @media (max-width: 900px) {
+  .recipe-hero {
+    min-height: 380px;
+    padding: 28px;
+  }
+
+  .hero-watermark {
+    font-size: 120px;
+  }
+
   .layout {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -964,6 +1246,33 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 }
 
 @media (max-width: 560px) {
+  .recipe-hero {
+    min-height: 350px;
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .hero-back {
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+  }
+
+  .hero-title-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero-lead {
+    font-size: 13px;
+  }
+
+  .hero-watermark {
+    font-size: 82px;
+  }
+
   .panel {
     padding: 20px;
   }
@@ -988,6 +1297,8 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .recipe-hero,
+  .hero-orb,
   .ingredient-row,
   .prep-progress span,
   .method-progress span,

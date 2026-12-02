@@ -18,6 +18,18 @@
 ADMIN_USERNAMES=admin01,teacher php -S 127.0.0.1:8000 -t public
 ```
 
+### 本地首次进入
+
+账号数据存在 `backend/storage/users/users.json`，属于本地运行产物（已被 `.gitignore` 忽略）。首次验证时先注册一个账号，再登录进后台：
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/auth/register.php \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin01","password":"admin123456","displayName":"管理员"}'
+```
+
+注册后打开 http://localhost:3000/admin ，用同一账号登录即可。清空 `users.json` 相当于重置所有账号。
+
 ## 功能模块
 
 | 模块 | 路由参数 | 能做什么 |

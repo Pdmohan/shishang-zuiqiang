@@ -1,5 +1,5 @@
 <template>
-  <aside class="settings-card">
+  <aside id="profile-settings" class="settings-card">
     <div class="settings-head">
       <div>
         <p class="panel-kicker">Customize</p>

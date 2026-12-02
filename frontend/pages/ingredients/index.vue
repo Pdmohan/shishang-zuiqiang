@@ -14,6 +14,8 @@
 
       <IngredientSpotlight :items="filtered" :categories="categories" />
 
+      <SeasonalHarvest :items="ingredientPool" :categories="categories" />
+
       <section class="browser-shell reveal">
         <div class="browse-head">
           <div>
@@ -22,6 +24,12 @@
           </div>
           <span class="result-note">{{ filtered.length }} 种食材</span>
         </div>
+
+        <PantryOverview
+          :categories="categoryStats"
+          :active-category="category"
+          @select="selectCategory"
+        />
 
         <div class="toolbar">
           <div class="chips" role="group" aria-label="食材分类">
@@ -133,6 +141,12 @@
                 </NuxtLink>
               </div>
             </template>
+
+            <IngredientPairingLab
+              :ingredient="detail"
+              :pool="ingredientPool"
+              :categories="categories"
+            />
           </template>
         </section>
         </div>
@@ -202,7 +216,22 @@ const { data: detailData, pending: detailPending } = await useAsyncData(
 )
 
 const categories = computed<Category[]>(() => list.value?.categories ?? [])
+const ingredientPool = computed<IngredientItem[]>(() => list.value?.data ?? [])
 const categoryName = (id: string) => categories.value.find((item: Category) => item.id === id)?.name ?? id
+
+const categoryStats = computed(() => {
+  const counts = new Map<string, number>()
+
+  list.value?.data.forEach((item) => {
+    counts.set(item.category, (counts.get(item.category) ?? 0) + 1)
+  })
+
+  return categories.value.map((category: Category) => ({
+    id: category.id,
+    name: category.name,
+    count: counts.get(category.id) ?? 0,
+  }))
+})
 
 const filtered = computed<IngredientItem[]>(() => {
   const items = list.value?.data ?? []
@@ -223,6 +252,10 @@ const heroStats = computed(() => [
 const detail = computed<IngredientDetail | null>(() => detailData.value ?? null)
 const mainRecipes = computed(() => detail.value?.recipes.filter((item: IngredientRecipe) => item.role === 'main') ?? [])
 const seasoningRecipes = computed(() => detail.value?.recipes.filter((item: IngredientRecipe) => item.role !== 'main') ?? [])
+
+function selectCategory(value: string) {
+  category.value = value
+}
 
 useHead({ title: '食材 · 食上最强' })
 </script>

@@ -549,6 +549,10 @@ switch ($action) {
                 'username' => $account['username'],
                 'displayName' => $account['displayName'],
                 'createdAt' => $account['createdAt'],
+                'avatarEmoji' => $account['avatarEmoji'] ?? '食',
+                'avatarColor' => $account['avatarColor'] ?? 'sage',
+                'bio' => $account['bio'] ?? '',
+                'preferences' => $account['preferences'] ?? ['taste' => '', 'maxTime' => null],
                 'online' => $isOnline,
                 'lastSeenAt' => $lastSeen,
                 'isSelf' => $account['id'] === $user['id'],
@@ -606,7 +610,7 @@ switch ($action) {
                 JsonApi::send(201, ['status' => 'ok', 'data' => $created, 'message' => '账号已创建。']);
             }
 
-            $updated = $store->updateProfile($id, $displayName, $username);
+            $updated = $store->updateAccount($id, $displayName, $username);
 
             $logger->info('admin_user_update', ['id' => $id, 'operator' => $user['username']]);
 

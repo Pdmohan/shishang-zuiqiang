@@ -108,22 +108,17 @@ final class UserStore
                 'displayName' => $displayName,
                 'passwordHash' => password_hash($password, PASSWORD_DEFAULT),
                 'createdAt' => gmdate(DATE_ATOM),
+                'avatarEmoji' => '食',
+                'avatarColor' => 'sage',
+                'bio' => '',
+                'preferences' => [
+                    'taste' => '',
+                    'maxTime' => null,
+                ],
             ];
             $users[] = $record;
 
-            $json = json_encode(
-                array_values($users),
-                JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR,
-            );
-
-            rewind($handle);
-            ftruncate($handle, 0);
-
-            if (fwrite($handle, $json . PHP_EOL) === false || !fflush($handle)) {
-                throw new RuntimeException('Unable to write the user storage file.');
-            }
-
-            @chmod($this->file, 0600);
+            $this->writeHandle($handle, $users);
 
             return $this->publicUser($record);
         } finally {
@@ -135,7 +130,7 @@ final class UserStore
     /**
      * 后台用户管理用：列出全部账号（不含密码哈希）。
      *
-     * @return list<array{id: string, username: string, displayName: string, createdAt: string}>
+     * @return list<array<string, mixed>>
      */
     public function listAll(): array
     {
@@ -165,12 +160,13 @@ final class UserStore
     }
 
     /**
-     * 修改昵称与用户名；不会改动密码哈希与创建时间。
+     * 后台管理用：修改昵称与用户名；不会改动密码哈希与创建时间。
+     * 与前台 profile.php 使用的 updateProfile（个人资料/偏好）区分开。
      *
-     * @return array{id: string, username: string, displayName: string, createdAt: string}
+     * @return array<string, mixed>
      * @throws UserNameTaken 用户名被其他账号占用
      */
-    public function updateProfile(string $id, string $displayName, string $username): array
+    public function updateAccount(string $id, string $displayName, string $username): array
     {
         return $this->mutate(static function (array $users) use ($id, $displayName, $username): array {
             $normalized = strtolower($username);
@@ -250,6 +246,34 @@ final class UserStore
     }
 
     /**
+     * 前台个人资料：更新昵称、签名、头像与口味偏好（由 profile.php 调用）。
+     *
+     * @param array{displayName: string, bio: string, avatarEmoji: string, avatarColor: string, preferences: array{taste: string, maxTime: int|null}} $profile
+     */
+    public function updateProfile(string $id, array $profile): ?array
+    {
+        $result = $this->mutate(static function (array $users) use ($id, $profile): array {
+            foreach ($users as $index => $user) {
+                if ((string) ($user['id'] ?? '') === $id) {
+                    $users[$index] = array_merge($users[$index], [
+                        'displayName' => $profile['displayName'],
+                        'bio' => $profile['bio'],
+                        'avatarEmoji' => $profile['avatarEmoji'],
+                        'avatarColor' => $profile['avatarColor'],
+                        'preferences' => $profile['preferences'],
+                    ]);
+
+                    return [$users, self::toPublic($users[$index])];
+                }
+            }
+
+            return [$users, null];
+        });
+
+        return $result;
+    }
+
+    /**
      * 加锁读改写。回调返回 [新用户列表, 返回值]，返回值会原样透出。
      *
      * @template T
@@ -272,19 +296,7 @@ final class UserStore
 
             [$users, $result] = $callback($this->readHandle($handle));
 
-            $json = json_encode(
-                array_values($users),
-                JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR,
-            );
-
-            rewind($handle);
-            ftruncate($handle, 0);
-
-            if (fwrite($handle, $json . PHP_EOL) === false || !fflush($handle)) {
-                throw new RuntimeException('Unable to write the user storage file.');
-            }
-
-            @chmod($this->file, 0600);
+            $this->writeHandle($handle, $users);
 
             return $result;
         } finally {
@@ -343,8 +355,29 @@ final class UserStore
     }
 
     /**
+     * @param resource $handle
+     * @param list<array<string, mixed>> $users
+     */
+    private function writeHandle($handle, array $users): void
+    {
+        $json = json_encode(
+            array_values($users),
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR,
+        );
+
+        rewind($handle);
+        ftruncate($handle, 0);
+
+        if (fwrite($handle, $json . PHP_EOL) === false || !fflush($handle)) {
+            throw new RuntimeException('Unable to write the user storage file.');
+        }
+
+        @chmod($this->file, 0600);
+    }
+
+    /**
      * @param array<string, mixed> $user
-     * @return array{id: string, username: string, displayName: string, createdAt: string}
+     * @return array{id: string, username: string, displayName: string, createdAt: string, avatarEmoji: string, avatarColor: string, bio: string, preferences: array{taste: string, maxTime: int|null}}
      */
     private function publicUser(array $user): array
     {
@@ -355,15 +388,26 @@ final class UserStore
      * 只暴露给前端的字段，务必不包含 passwordHash。
      *
      * @param array<string, mixed> $user
-     * @return array{id: string, username: string, displayName: string, createdAt: string}
+     * @return array{id: string, username: string, displayName: string, createdAt: string, avatarEmoji: string, avatarColor: string, bio: string, preferences: array{taste: string, maxTime: int|null}}
      */
     private static function toPublic(array $user): array
     {
+        $preferences = is_array($user['preferences'] ?? null) ? $user['preferences'] : [];
+
         return [
             'id' => (string) ($user['id'] ?? ''),
             'username' => (string) ($user['username'] ?? ''),
             'displayName' => (string) ($user['displayName'] ?? ''),
             'createdAt' => (string) ($user['createdAt'] ?? ''),
+            'avatarEmoji' => (string) ($user['avatarEmoji'] ?? '食'),
+            'avatarColor' => (string) ($user['avatarColor'] ?? 'sage'),
+            'bio' => (string) ($user['bio'] ?? ''),
+            'preferences' => [
+                'taste' => (string) ($preferences['taste'] ?? ''),
+                'maxTime' => isset($preferences['maxTime']) && is_numeric($preferences['maxTime'])
+                    ? (int) $preferences['maxTime']
+                    : null,
+            ],
         ];
     }
 

@@ -66,6 +66,13 @@ export interface AdminUser {
   username: string
   displayName: string
   createdAt: string
+  avatarEmoji: string
+  avatarColor: string
+  bio: string
+  preferences: {
+    taste: string
+    maxTime: number | null
+  }
   online: boolean
   lastSeenAt: string | null
   isSelf: boolean

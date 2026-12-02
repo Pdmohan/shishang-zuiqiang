@@ -357,24 +357,37 @@
                 <tbody>
                   <tr v-for="item in users" :key="item.id">
                     <td>
-                      <strong>
-                        {{ item.displayName }}
-                        <span v-if="item.isSelf" class="admin-badge self">本人</span>
-                      </strong>
-                      <span class="admin-id">{{ item.id }}</span>
+                      <div class="admin-user-cell">
+                        <UserAvatar :emoji="item.avatarEmoji" :color="item.avatarColor" :size="30" />
+                        <div class="admin-user-meta">
+                          <strong>
+                            {{ item.displayName }}
+                            <span v-if="item.isSelf" class="admin-badge self">本人</span>
+                          </strong>
+                          <span class="admin-id">{{ item.id }}</span>
+                        </div>
+                      </div>
                     </td>
-                    <td>@{{ item.username }}</td>
+                    <td>
+                      <span class="admin-user-name-cell">@{{ item.username }}</span>
+                      <span v-if="item.bio" class="admin-user-bio">{{ item.bio }}</span>
+                    </td>
                     <td>
                       <span class="admin-badge" :class="item.online ? 'online' : ''">
                         {{ userState(item) }}
                       </span>
                     </td>
                     <td>{{ lastSeenText(item.lastSeenAt) }}</td>
-                    <td>{{ joinedText(item.createdAt) }}</td>
+                    <td>
+                      {{ joinedText(item.createdAt) }}
+                      <span v-if="preferenceText(item)" class="admin-user-pref">{{ preferenceText(item) }}</span>
+                    </td>
                     <td class="num">
-                      <div class="admin-row-actions">
+                      <div class="admin-row-actions admin-row-actions-wide">
                         <button type="button" class="admin-link" @click="editUser(item)">编辑</button>
+                        <span class="admin-row-sep" aria-hidden="true" />
                         <button type="button" class="admin-link neutral" @click="resetUserPassword(item)">重置密码</button>
+                        <span class="admin-row-sep" aria-hidden="true" />
                         <button
                           type="button"
                           class="admin-link danger"
@@ -1118,6 +1131,17 @@ function joinedText(value: string): string {
     : new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium' }).format(date)
 }
 
+// 偏好由前台 profile.php 维护，这里只读展示。
+function preferenceText(item: AdminUser): string {
+  const parts: string[] = []
+
+  if (item.preferences?.taste) parts.push(item.preferences.taste)
+
+  if (item.preferences?.maxTime) parts.push(`${item.preferences.maxTime} 分钟内`)
+
+  return parts.join(' · ')
+}
+
 async function loadUsers() {
   usersLoading.value = true
 
@@ -1670,11 +1694,39 @@ useHead({ title: '内容管理后台 · 食上最强' })
 
 .admin-users-note { margin-top: 20px; }
 
+.admin-user-cell { display: flex; align-items: center; gap: 10px; }
+.admin-user-meta { display: flex; flex-direction: column; min-width: 0; }
+.admin-user-meta strong { display: flex; align-items: center; }
+.admin-user-name-cell { display: block; }
+.admin-user-bio {
+  display: block;
+  max-width: 220px;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-user-pref {
+  display: block;
+  margin-top: 3px;
+  color: var(--accent);
+  font-size: 11px;
+}
+
 .admin-link:disabled { opacity: 0.4; cursor: not-allowed; }
 .admin-link.neutral { color: var(--muted); }
 .admin-link.neutral:hover { background: var(--surface); color: var(--text); }
 
 .admin-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.admin-row-actions-wide { gap: 2px; }
+.admin-row-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--line-strong);
+  opacity: 0.5;
+}
 
 .admin-link {
   padding: 4px 8px;

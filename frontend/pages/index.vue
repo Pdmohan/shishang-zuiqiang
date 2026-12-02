@@ -26,7 +26,7 @@
         <span class="account-button-label">登录 / 注册</span>
       </button>
       <NuxtLink v-else to="/account" class="ghost-btn">
-        <UIcon name="i-ri-user-3-line" size="16" />
+        <UserAvatar :emoji="currentUser.avatarEmoji" :color="currentUser.avatarColor" :size="20" />
         <span class="account-button-label">{{ currentUser.displayName }}</span>
       </NuxtLink>
     </header>

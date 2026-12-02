@@ -42,7 +42,7 @@
           class="header-account"
           :aria-current="isActive('/account') ? 'page' : undefined"
         >
-          <UIcon name="i-ri-user-3-line" size="16" />
+          <UserAvatar :emoji="user.avatarEmoji" :color="user.avatarColor" :size="21" />
           <span class="account-label">{{ user.displayName }}</span>
         </NuxtLink>
       </div>

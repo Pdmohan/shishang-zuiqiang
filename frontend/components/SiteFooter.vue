@@ -48,9 +48,17 @@
       <span>用一顿饭，认真生活。</span>
     </div>
 
-    <div class="footer-banner" aria-hidden="true">
-      <div class="banner-word">食上最强</div>
-      <span class="banner-spark">✦</span>
+    <div
+      class="footer-banner"
+      :class="{ 'is-glitching': glitching }"
+      aria-hidden="true"
+      @pointerenter="triggerGlitch"
+      @pointermove="triggerGlitch"
+    >
+      <div class="banner-word" data-text="食上最强">食上最强</div>
+      <span class="banner-symbol">
+        <i class="banner-diamond" />
+      </span>
     </div>
   </footer>
 </template>
@@ -99,10 +107,27 @@ const groups: Array<{ title: string, links: FooterLink[] }> = [
   },
 ]
 
+const glitching = ref(false)
+let glitchTimer: ReturnType<typeof setTimeout> | undefined
+
+function triggerGlitch() {
+  if (glitching.value) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  glitching.value = true
+  glitchTimer = setTimeout(() => {
+    glitching.value = false
+  }, 420)
+}
+
 function scrollToTop() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
 }
+
+onBeforeUnmount(() => {
+  if (glitchTimer) clearTimeout(glitchTimer)
+})
 </script>
 
 <style scoped>
@@ -297,22 +322,105 @@ function scrollToTop() {
   white-space: nowrap;
   animation: banner-float 8s ease-in-out infinite;
   will-change: transform;
+  transition: letter-spacing 0.35s ease;
+  user-select: none;
 }
 
-.banner-spark {
+.banner-word::before,
+.banner-word::after {
+  content: attr(data-text);
   position: absolute;
-  top: 22%;
-  right: 4%;
+  inset: 0;
+  padding: inherit;
   color: var(--banner-ink);
-  font-size: clamp(28px, 4vw, 62px);
-  line-height: 1;
-  opacity: 0.82;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.banner-word::before {
+  clip-path: inset(10% 0 63% 0);
+}
+
+.banner-word::after {
+  color: var(--banner-bg);
+  clip-path: inset(48% 0 21% 0);
+}
+
+.footer-banner:hover .banner-word {
+  letter-spacing: -0.04em;
+}
+
+.footer-banner.is-glitching .banner-word {
+  animation: banner-glitch 0.4s steps(2, end) both;
+}
+
+.footer-banner.is-glitching .banner-word::before {
+  opacity: 0.95;
+  animation: glitch-slice-a 0.4s steps(2, end) both;
+}
+
+.footer-banner.is-glitching .banner-word::after {
+  opacity: 1;
+  animation: glitch-slice-b 0.4s steps(2, end) both;
+}
+
+.banner-symbol {
+  position: absolute;
+  top: 24%;
+  right: 4%;
+  display: grid;
+  width: clamp(38px, 4vw, 58px);
+  height: clamp(38px, 4vw, 58px);
+  place-items: center;
+  border: 2px solid var(--banner-ink);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.banner-diamond {
+  display: block;
+  width: 34%;
+  height: 34%;
+  background: var(--banner-ink);
   transform: rotate(45deg);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.footer-banner:hover .banner-symbol {
+  transform: rotate(90deg) scale(1.08);
+}
+
+.footer-banner:hover .banner-diamond {
+  transform: rotate(45deg) scale(0.78);
 }
 
 @keyframes banner-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
+}
+
+@keyframes banner-glitch {
+  0%, 100% { transform: translate3d(0, 0, 0) skewX(0); }
+  18% { transform: translate3d(-9px, 1px, 0) skewX(-2deg); }
+  38% { transform: translate3d(10px, -2px, 0) skewX(2deg); }
+  58% { transform: translate3d(-5px, 1px, 0) skewX(-1deg); }
+  78% { transform: translate3d(4px, 0, 0) skewX(1deg); }
+}
+
+@keyframes glitch-slice-a {
+  0%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(10% 0 63% 0); }
+  20% { opacity: 0.95; transform: translateX(-18px); clip-path: inset(8% 0 67% 0); }
+  45% { opacity: 0.92; transform: translateX(13px); clip-path: inset(37% 0 43% 0); }
+  70% { opacity: 0.88; transform: translateX(-8px); clip-path: inset(66% 0 12% 0); }
+}
+
+@keyframes glitch-slice-b {
+  0%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(48% 0 21% 0); }
+  20% { opacity: 1; transform: translateX(16px); clip-path: inset(52% 0 18% 0); }
+  45% { opacity: 1; transform: translateX(-12px); clip-path: inset(22% 0 60% 0); }
+  70% { opacity: 1; transform: translateX(8px); clip-path: inset(74% 0 4% 0); }
 }
 
 @media (max-width: 960px) {
@@ -354,6 +462,11 @@ function scrollToTop() {
 @media (prefers-reduced-motion: reduce) {
   .banner-word {
     animation: none;
+  }
+
+  .banner-symbol,
+  .banner-diamond {
+    transition: none;
   }
 }
 </style>

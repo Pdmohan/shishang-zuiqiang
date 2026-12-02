@@ -13,13 +13,24 @@
           </NuxtLink>
         </nav>
         <ThemeToggle />
+        <button
+          v-if="!user"
+          type="button"
+          class="header-account"
+          aria-label="打开登录或注册弹窗"
+          @click="openAuthModal('login')"
+        >
+          <UIcon name="i-ri-user-3-line" size="16" />
+          <span class="account-label">登录 / 注册</span>
+        </button>
         <NuxtLink
+          v-else
           to="/account"
           class="header-account"
           :aria-current="isActive('/account') ? 'page' : undefined"
         >
           <UIcon name="i-ri-user-3-line" size="16" />
-          <span class="account-label">{{ user ? user.displayName : '登录' }}</span>
+          <span class="account-label">{{ user.displayName }}</span>
         </NuxtLink>
       </div>
     </div>
@@ -30,6 +41,7 @@
 const route = useRoute()
 const { favorites } = useFavorites()
 const { user } = useAuth()
+const { openAuthModal } = useAuthModal()
 
 const isActive = (prefix: string) => route.path === prefix || route.path.startsWith(`${prefix}/`)
 </script>
@@ -73,9 +85,12 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
   padding: 0 13px;
   border: 1px solid var(--line);
   border-radius: 999px;
+  background: transparent;
   color: var(--muted);
+  font: inherit;
   font-size: 13px;
   text-decoration: none;
+  cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 

@@ -76,6 +76,35 @@ body {
   color: var(--on-accent);
 }
 
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
 /* 子页面（菜谱、食材）共用的外壳与组件 */
 .site {
   min-height: 100vh;
@@ -243,7 +272,22 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-card {
+  .site-card,
+  .reveal,
+  .page-enter-active,
+  .page-leave-active {
     transition: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

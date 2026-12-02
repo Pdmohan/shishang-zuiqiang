@@ -8,6 +8,7 @@
       <nav class="main-nav" aria-label="主导航">
         <a class="active" href="#推荐">发现美食</a>
         <a href="#场景">一日三餐</a>
+        <a href="#口味">口味坐标</a>
         <a href="#附近">附近食堂</a>
         <a href="#拼饭">一起拼饭</a>
         <a href="/recipes">菜谱</a>
@@ -73,7 +74,7 @@
         </section>
       </div>
 
-      <section id="推荐" class="page-shell recommendations">
+      <section id="推荐" class="page-shell recommendations reveal">
         <div id="附近" class="section-heading">
           <div>
             <p class="section-kicker"><span class="section-no">01</span> Made for your campus</p>
@@ -82,7 +83,12 @@
           <a class="view-all" href="#附近">看看附近 <span aria-hidden="true">→</span></a>
         </div>
         <div class="food-grid">
-          <article v-for="food in featuredFoods" :key="food.name" class="food-card">
+          <article
+            v-for="(food, index) in featuredFoods"
+            :key="food.name"
+            class="food-card reveal"
+            :style="{ '--reveal-delay': `${index * 80}ms` }"
+          >
             <div class="food-photo">
               <img :src="food.image" :alt="food.name" loading="lazy">
               <span class="food-tag">{{ food.tag }}</span>
@@ -100,22 +106,37 @@
         </div>
       </section>
 
-      <section id="场景" class="page-shell moments">
+      <section id="口味" class="page-shell taste-section reveal">
         <div class="section-heading">
           <div>
-            <p class="section-kicker"><span class="section-no">02</span> From morning to midnight</p>
+            <p class="section-kicker"><span class="section-no">02</span> Taste compass</p>
+            <h2>从一种口味开始</h2>
+            <p class="section-description">不用先想好菜名，想想今天想吃酸、辣、清爽还是鲜。</p>
+          </div>
+          <NuxtLink to="/recipes" class="view-all">随便看看 <span aria-hidden="true">→</span></NuxtLink>
+        </div>
+
+        <TasteExplorer :tastes="tasteTiles" :available="recipePool.length > 0" />
+      </section>
+
+      <section id="场景" class="page-shell moments reveal">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker"><span class="section-no">03</span> From morning to midnight</p>
             <h2>一日三餐，都有答案</h2>
+            <p class="section-description">按饭点挑菜，少一点纠结，多一点期待。</p>
           </div>
           <NuxtLink to="/recipes" class="view-all">全部菜谱 <span aria-hidden="true">→</span></NuxtLink>
         </div>
 
         <div class="moment-grid">
           <NuxtLink
-            v-for="moment in moments"
+            v-for="(moment, index) in moments"
             :key="moment.id"
             :to="{ path: '/recipes', query: { category: moment.category } }"
-            class="moment-card"
+            class="moment-card reveal"
             :class="`moment-${moment.id}`"
+            :style="{ '--reveal-delay': `${index * 80}ms` }"
           >
             <div class="moment-head">
               <span class="moment-time">{{ moment.time }}</span>
@@ -134,7 +155,7 @@
           </NuxtLink>
         </div>
 
-        <div class="stats-band">
+        <div class="stats-band reveal">
           <div class="stat-list">
             <div class="stat">
               <strong>{{ stats.recipes || '—' }}</strong>
@@ -159,9 +180,25 @@
         </div>
       </section>
 
-      <section id="拼饭" class="page-shell community">
+      <section id="食材雷达" class="page-shell pantry-section reveal">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker"><span class="section-no">04</span> From your pantry</p>
+            <h2>冰箱里有什么，就从什么开始</h2>
+            <p class="section-description">按食材分类逛一逛，先看看手头的东西能变成哪顿饭。</p>
+          </div>
+          <NuxtLink to="/ingredients" class="view-all">浏览食材 <span aria-hidden="true">→</span></NuxtLink>
+        </div>
+
+        <div class="pantry-layout">
+          <IngredientRadar :categories="ingredientCategories" />
+          <DailyNote />
+        </div>
+      </section>
+
+      <section id="拼饭" class="page-shell community reveal">
         <div class="community-text">
-          <p class="section-kicker"><span class="section-no">03</span> Good food, better company</p>
+          <p class="section-kicker"><span class="section-no">05</span> Good food, better company</p>
           <h2>一个人吃饭？不如找个饭搭子。</h2>
           <p>发布拼饭邀请，和同校同学一起发现新口味。</p>
         </div>
@@ -211,7 +248,8 @@ interface RecipeList {
 
 interface IngredientList {
   status: string
-  data: Array<Record<string, unknown>>
+  categories: Array<{ id: string, name: string }>
+  data: Array<{ category: string }>
 }
 
 interface MenuRecipe {
@@ -241,6 +279,58 @@ const fallbackMenu: MenuRecipe[] = [
 const recipePool = ref<MenuRecipe[]>([])
 const menuRecipes = ref<MenuRecipe[]>(fallbackMenu)
 const stats = ref({ recipes: 0, ingredients: 0, categories: 0 })
+const ingredientCategories = ref<Array<{ id: string, name: string, count: number }>>([])
+
+const tasteConfigs = [
+  {
+    id: 'sweet-sour',
+    label: '酸甜',
+    description: '开胃、下饭，番茄和糖醋永远不会出错。',
+    query: '酸甜',
+    keywords: ['酸甜'],
+    icon: 'i-ri-heart-3-line',
+    tone: '#c58f3f',
+  },
+  {
+    id: 'spicy',
+    label: '香辣',
+    description: '想来点刺激的，让米饭和心情一起醒过来。',
+    query: '辣',
+    keywords: ['辣'],
+    icon: 'i-ri-fire-line',
+    tone: '#c46445',
+  },
+  {
+    id: 'fresh',
+    label: '清爽',
+    description: '少一点负担，多一点食材本身的清甜。',
+    query: '清',
+    keywords: ['清', '爽'],
+    icon: 'i-ri-leaf-line',
+    tone: '#5f8b55',
+  },
+  {
+    id: 'umami',
+    label: '鲜香',
+    description: '不靠重口，只用一口鲜味把饭桌撑起来。',
+    query: '鲜',
+    keywords: ['鲜', '香'],
+    icon: 'i-ri-sparkling-line',
+    tone: '#7b7d4c',
+  },
+]
+
+const tasteTiles = computed(() => tasteConfigs.map((taste) => {
+  const matches = recipePool.value.filter((recipe: MenuRecipe) =>
+    taste.keywords.some(keyword => recipe.taste.includes(keyword)),
+  )
+
+  return {
+    ...taste,
+    count: matches.length,
+    examples: matches.slice(0, 2).map((recipe: MenuRecipe) => recipe.name),
+  }
+}))
 
 const moments = [
   {
@@ -326,7 +416,19 @@ onMounted(async () => {
   }
 
   if (ingredientResult.status === 'fulfilled') {
-    stats.value.ingredients = ingredientResult.value.data.length
+    const result = ingredientResult.value
+    const counts = new Map<string, number>()
+
+    result.data.forEach((item) => {
+      counts.set(item.category, (counts.get(item.category) ?? 0) + 1)
+    })
+
+    ingredientCategories.value = result.categories.map(category => ({
+      id: category.id,
+      name: category.name,
+      count: counts.get(category.id) ?? 0,
+    }))
+    stats.value.ingredients = result.data.length
   }
 })
 </script>
@@ -462,6 +564,7 @@ onMounted(async () => {
 .section-no { display: inline-flex; align-items: center; gap: 14px; color: var(--gold); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; }
 .section-no::after { content: ""; width: 36px; height: 1px; background: var(--gold); opacity: .55; }
 .section-heading h2 { margin: 16px 0 0; font-size: clamp(32px, 3.6vw, 44px); font-weight: 600; letter-spacing: -0.035em; }
+.section-description { max-width: 560px; margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
 .view-all { padding-bottom: 6px; }
 .view-all span { margin-left: 6px; }
 
@@ -488,6 +591,9 @@ onMounted(async () => {
 .food-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 24px 28px 0; padding: 20px 0 28px; border-top: 1px solid var(--line); }
 .food-foot span { color: var(--faint); font-size: 13px; }
 .food-foot strong { color: var(--accent); font-size: 26px; font-weight: 600; }
+
+/* Taste compass */
+.taste-section { padding: 0 40px 120px; }
 
 /* Meal moments */
 .moments { padding: 0 40px 120px; }
@@ -644,6 +750,15 @@ onMounted(async () => {
   text-decoration: none;
 }
 
+/* Pantry */
+.pantry-section { padding: 0 40px 120px; }
+.pantry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
 /* Community */
 .community {
   display: flex; align-items: center; justify-content: space-between; gap: 40px; max-width: 1120px; margin-bottom: 120px; padding: 56px 60px; border-radius: 32px;
@@ -719,6 +834,7 @@ onMounted(async () => {
   .main-nav { display: none; }
   .stats-band { grid-template-columns: 1fr; }
   .stats-copy { padding: 22px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+  .pantry-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .topbar { height: 68px; padding: 0 20px; }
@@ -726,6 +842,8 @@ onMounted(async () => {
   .hero { padding: 64px 20px 80px; }
   .recommendations { padding: 80px 20px; }
   .moments { padding: 0 20px 80px; }
+  .taste-section,
+  .pantry-section { padding: 0 20px 80px; }
   .community { margin: 0 20px 80px; padding: 36px 28px; }
   .hero-actions { flex-wrap: wrap; gap: 22px; }
   .pillars { gap: 18px; flex-wrap: wrap; }

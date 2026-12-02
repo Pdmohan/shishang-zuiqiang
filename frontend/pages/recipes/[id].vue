@@ -8,7 +8,7 @@
       <div v-if="pending" class="site-state">加载中…</div>
       <div v-else-if="!recipe" class="site-state">没有找到这道菜谱。</div>
 
-      <article v-else>
+      <article v-else class="reveal">
         <p class="site-eyebrow">{{ categoryName }}</p>
         <div class="title-row">
           <h1 class="site-title">{{ recipe.name }}</h1>

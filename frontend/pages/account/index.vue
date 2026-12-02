@@ -9,7 +9,7 @@
 
       <div v-if="!ready" class="site-state">正在读取账号状态…</div>
 
-      <section v-else-if="user" class="profile">
+      <section v-else-if="user" class="profile reveal">
         <div class="profile-card">
           <div class="avatar" aria-hidden="true">{{ initial }}</div>
           <p class="profile-kicker">Signed in</p>
@@ -53,7 +53,7 @@
         </aside>
       </section>
 
-      <section v-else class="auth-layout">
+      <section v-else class="auth-layout reveal">
         <aside class="auth-intro">
           <div class="intro-icon">
             <UIcon :name="mode === 'login' ? 'i-ri-login-box-line' : 'i-ri-user-add-line'" size="30" />

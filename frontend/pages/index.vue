@@ -1,35 +1,6 @@
 <template>
   <div class="page">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="食上最强首页">
-        <span class="brand-mark">食</span>
-        <span>食上最强</span>
-      </a>
-      <nav class="main-nav" aria-label="主导航">
-        <a class="active" href="#推荐">发现美食</a>
-        <a href="#场景">一日三餐</a>
-        <a href="#口味">口味坐标</a>
-        <a href="#附近">附近食堂</a>
-        <a href="#拼饭">一起拼饭</a>
-        <a href="/recipes">菜谱</a>
-        <a href="/ingredients">食材</a>
-        <a href="/favorites">我的收藏</a>
-      </nav>
-      <ThemeToggle />
-      <button
-        v-if="!currentUser"
-        type="button"
-        class="ghost-btn"
-        @click="openAuthModal('login')"
-      >
-        <UIcon name="i-ri-user-3-line" size="16" />
-        <span class="account-button-label">登录 / 注册</span>
-      </button>
-      <NuxtLink v-else to="/account" class="ghost-btn">
-        <UserAvatar :emoji="currentUser.avatarEmoji" :color="currentUser.avatarColor" :size="20" />
-        <span class="account-button-label">{{ currentUser.displayName }}</span>
-      </NuxtLink>
-    </header>
+    <SiteHeader />
 
     <main>
       <div id="top" class="hero-wrap">
@@ -271,8 +242,6 @@ interface MenuRecipe {
 }
 
 const config = useRuntimeConfig()
-const { user: currentUser } = useAuth()
-const { openAuthModal } = useAuthModal()
 const apiState = ref<'checking' | 'online' | 'offline'>('checking')
 const apiMessage = computed(() => {
   if (apiState.value === 'online') return '后端 API 已连接'
@@ -463,28 +432,8 @@ onMounted(async () => {
   .rise, .food-card { animation: none !important; transition: none !important; }
 }
 
-/* Header */
-.topbar {
-  position: sticky; top: 0; z-index: 10;
-  padding: 0 max(40px, calc(50% - 560px));
-  height: 84px; display: flex; align-items: center; justify-content: space-between;
-  background: var(--overlay); backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
-}
-.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); font-weight: 600; font-size: 17px; letter-spacing: 0.02em; text-decoration: none; }
-.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 700; }
-.main-nav { display: flex; align-items: center; gap: 40px; }
-.main-nav a, .text-link, .view-all { color: var(--muted); text-decoration: none; font-size: 14px; letter-spacing: 0.02em; transition: color .2s ease; }
-.main-nav a:hover, .main-nav a.active, .text-link:hover, .view-all:hover { color: var(--text); }
-.ghost-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 40px; padding: 0 20px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--line-strong); background: transparent; color: var(--text);
-  font: inherit; font-size: 13px; letter-spacing: 0.02em; text-decoration: none;
-  transition: border-color .2s ease, background .2s ease;
-}
-.ghost-btn:hover { border-color: var(--accent); background: var(--surface); }
-.account-button-label { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-link, .view-all { color: var(--muted); text-decoration: none; font-size: 14px; letter-spacing: 0.02em; transition: color .2s ease; }
+.text-link:hover, .view-all:hover { color: var(--text); }
 
 /* Hero: full-bleed photo with dark gradient overlay */
 .hero-wrap {
@@ -841,14 +790,11 @@ onMounted(async () => {
   .menu-card { justify-self: start; max-width: none; }
   .food-grid { grid-template-columns: 1fr 1fr; }
   .community { flex-direction: column; align-items: flex-start; padding: 44px 40px; }
-  .main-nav { display: none; }
   .stats-band { grid-template-columns: 1fr; }
   .stats-copy { padding: 22px 0 0; border-top: 1px solid var(--line); border-left: 0; }
   .pantry-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .topbar { height: 68px; padding: 0 20px; }
-  .account-button-label { max-width: 86px; }
   .hero { padding: 64px 20px 80px; }
   .recommendations { padding: 80px 20px; }
   .moments { padding: 0 20px 80px; }

@@ -27,6 +27,7 @@ frontend/
 ├── composables/useAuthModal.ts # 登录/注册弹窗状态
 ├── composables/useTheme.ts     # 主题模式与自动切换
 ├── components/AuthModal.vue     # 左图右表单登录弹窗
+├── components/PageHero.vue      # 子页面视觉页头与照片拼贴
 ├── components/ThemeToggle.vue  # 导航栏主题切换菜单
 ├── components/BackToTop.vue    # 全站回到顶部按钮
 ├── components/TasteExplorer.vue    # 首页口味坐标

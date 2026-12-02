@@ -71,8 +71,8 @@ onBeforeUnmount(() => {
 .back-to-top {
   position: fixed;
   z-index: 20;
-  right: max(20px, calc((100vw - 1280px) / 2));
-  bottom: 26px;
+  right: clamp(18px, 1.8vw, 30px);
+  bottom: 24px;
   display: grid;
   width: 50px;
   height: 50px;
@@ -131,8 +131,8 @@ onBeforeUnmount(() => {
 
 @media (max-width: 640px) {
   .back-to-top {
-    right: 16px;
-    bottom: 18px;
+    right: 14px;
+    bottom: 16px;
     width: 46px;
     height: 46px;
   }

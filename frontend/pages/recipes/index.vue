@@ -3,122 +3,165 @@
     <SiteHeader />
 
     <main class="site-shell recipes-main">
-      <p class="site-eyebrow">Recipes</p>
-      <h1 class="site-title">菜谱</h1>
-      <p class="site-lead">按家常、荤菜、海鲜、素菜、汤羹等分类收录，每道菜都标注了用到的食材，可以从食材反查能做的菜。</p>
-
-      <div class="chips" role="group" aria-label="菜谱分类">
-        <button
-          type="button"
-          class="site-chip"
-          :aria-pressed="category === ''"
-          @click="category = ''"
-        >
-          全部
-        </button>
-        <button
-          v-for="item in categories"
-          :key="item.id"
-          type="button"
-          class="site-chip"
-          :aria-pressed="category === item.id"
-          @click="category = item.id"
-        >
-          {{ item.name }}
-        </button>
-      </div>
-
-      <section class="browse-tools" aria-label="搜索和筛选菜谱">
-        <label class="search-field">
-          <UIcon name="i-ri-search-line" size="17" class="search-icon" />
-          <input
-            v-model.trim="keyword"
-            type="search"
-            placeholder="搜索菜名、口味或关键词"
-            aria-label="搜索菜谱"
-          >
-          <button
-            v-if="keyword"
-            type="button"
-            class="clear-search"
-            aria-label="清空搜索"
-            @click="keyword = ''"
-          >
-            <UIcon name="i-ri-close-line" size="16" />
+      <PageHero
+        eyebrow="Recipes"
+        title="菜谱"
+        lead="按家常、荤菜、海鲜、素菜、汤羹等分类收录，每道菜都标注了用到的食材，可以从食材反查能做的菜。"
+        icon="i-ri-book-open-line"
+        :images="['/images/food-noodle.jpg', '/images/food-dessert.jpg', '/images/food-chicken.jpg']"
+        :stats="heroStats"
+      >
+        <template #actions>
+          <button type="button" class="hero-action" :disabled="!recipes.length" @click="openRandomRecipe">
+            <UIcon name="i-ri-shuffle-line" size="17" />
+            随便来一道
           </button>
-        </label>
-
-        <div class="filter-bar">
-          <div class="filter-group" role="group" aria-label="按难度筛选">
-            <span class="filter-label">难度</span>
-            <button
-              v-for="item in difficultyOptions"
-              :key="item.value"
-              type="button"
-              class="site-chip filter-chip"
-              :aria-pressed="difficulty === item.value"
-              @click="difficulty = difficulty === item.value ? '' : item.value"
-            >
-              {{ item.label }}
-            </button>
-          </div>
-
-          <div class="filter-group" role="group" aria-label="按耗时筛选">
-            <span class="filter-label">耗时</span>
-            <button
-              v-for="item in timeOptions"
-              :key="item.value"
-              type="button"
-              class="site-chip filter-chip"
-              :aria-pressed="maxTime === item.value"
-              @click="maxTime = maxTime === item.value ? null : item.value"
-            >
-              {{ item.label }}
-            </button>
-          </div>
-
-          <button
-            v-if="hasActiveFilters"
-            type="button"
-            class="reset-filters"
-            @click="resetFilters"
-          >
-            重置筛选
-          </button>
-        </div>
-      </section>
-
-      <div v-if="pending" class="site-state">加载中…</div>
-      <div v-else-if="error" class="site-state">菜谱暂时无法加载，请确认后端服务已启动。</div>
-      <div v-else-if="!filteredRecipes.length" class="site-state empty-state">
-        <p>没有找到符合条件的菜谱。</p>
-        <button type="button" class="site-chip" @click="resetFilters">清除全部筛选</button>
-      </div>
-
-      <div v-else class="grid">
-        <p class="result-count">共 {{ filteredRecipes.length }} 道菜谱</p>
-        <article
-          v-for="(recipe, index) in filteredRecipes"
-          :key="recipe.id"
-          class="recipe-card reveal"
-          :style="{ '--reveal-delay': `${Math.min(index * 45, 315)}ms` }"
-        >
-          <NuxtLink
-            :to="`/recipes/${recipe.id}`"
-            class="site-card"
-          >
-            <span class="card-category">{{ categoryName(recipe.category) }}</span>
-            <h2 class="card-title">{{ recipe.name }}</h2>
-            <p class="card-summary">{{ recipe.summary }}</p>
-            <div class="site-meta">
-              <span>{{ difficultyText[recipe.difficulty] || recipe.difficulty }}</span>
-              <span>{{ recipe.time }} 分钟</span>
-              <span>{{ recipe.servings }} 人份</span>
-              <span>{{ recipe.taste }}</span>
-            </div>
+          <NuxtLink to="/favorites" class="hero-action secondary">
+            <UIcon name="i-ri-heart-3-line" size="17" />
+            我的收藏
           </NuxtLink>
-          <FavoriteButton :recipe="favoritePayload(recipe)" floating />
-        </article>
+        </template>
+      </PageHero>
+
+      <div class="catalog-layout">
+        <aside class="filter-panel reveal" aria-label="搜索和筛选菜谱">
+          <div class="filter-panel-head">
+            <div>
+              <p class="panel-kicker">Filter the pantry</p>
+              <h2>找到想吃的</h2>
+            </div>
+            <button
+              v-if="hasActiveFilters"
+              type="button"
+              class="reset-filters"
+              @click="resetFilters"
+            >
+              重置
+            </button>
+          </div>
+
+          <label class="search-field">
+            <UIcon name="i-ri-search-line" size="17" class="search-icon" />
+            <input
+              v-model.trim="keyword"
+              type="search"
+              placeholder="搜索菜名、口味或关键词"
+              aria-label="搜索菜谱"
+            >
+            <button
+              v-if="keyword"
+              type="button"
+              class="clear-search"
+              aria-label="清空搜索"
+              @click="keyword = ''"
+            >
+              <UIcon name="i-ri-close-line" size="16" />
+            </button>
+          </label>
+
+          <div class="filter-section">
+            <span class="filter-label">分类</span>
+            <div class="chips" role="group" aria-label="菜谱分类">
+              <button
+                type="button"
+                class="site-chip filter-chip"
+                :aria-pressed="category === ''"
+                @click="category = ''"
+              >
+                全部
+              </button>
+              <button
+                v-for="item in categories"
+                :key="item.id"
+                type="button"
+                class="site-chip filter-chip"
+                :aria-pressed="category === item.id"
+                @click="category = item.id"
+              >
+                {{ item.name }}
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <span class="filter-label">难度</span>
+            <div class="chips" role="group" aria-label="按难度筛选">
+              <button
+                v-for="item in difficultyOptions"
+                :key="item.value"
+                type="button"
+                class="site-chip filter-chip"
+                :aria-pressed="difficulty === item.value"
+                @click="difficulty = difficulty === item.value ? '' : item.value"
+              >
+                {{ item.label }}
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <span class="filter-label">耗时</span>
+            <div class="chips" role="group" aria-label="按耗时筛选">
+              <button
+                v-for="item in timeOptions"
+                :key="item.value"
+                type="button"
+                class="site-chip filter-chip"
+                :aria-pressed="maxTime === item.value"
+                @click="maxTime = maxTime === item.value ? null : item.value"
+              >
+                {{ item.label }}
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-summary">
+            <span>当前 {{ filteredRecipes.length }} 道</span>
+            <span>共 {{ recipes.length }} 道</span>
+          </div>
+        </aside>
+
+        <section class="results-panel" aria-live="polite">
+          <div class="results-heading">
+            <div>
+              <p class="panel-kicker">Recipe index</p>
+              <h2>{{ category ? categoryName(category) : '全部菜谱' }}</h2>
+            </div>
+            <span class="result-count">共 {{ filteredRecipes.length }} 道菜谱</span>
+          </div>
+
+          <div v-if="pending" class="site-state">加载中…</div>
+          <div v-else-if="error" class="site-state">菜谱暂时无法加载，请确认后端服务已启动。</div>
+          <div v-else-if="!filteredRecipes.length" class="site-state empty-state">
+            <p>没有找到符合条件的菜谱。</p>
+            <button type="button" class="site-chip" @click="resetFilters">清除全部筛选</button>
+          </div>
+
+          <div v-else class="grid">
+            <article
+              v-for="(recipe, index) in filteredRecipes"
+              :key="recipe.id"
+              class="recipe-card reveal"
+              :style="{ '--reveal-delay': `${Math.min(index * 45, 315)}ms` }"
+            >
+              <NuxtLink
+                :to="`/recipes/${recipe.id}`"
+                class="site-card"
+              >
+                <span class="card-category">{{ categoryName(recipe.category) }}</span>
+                <h2 class="card-title">{{ recipe.name }}</h2>
+                <p class="card-summary">{{ recipe.summary }}</p>
+                <div class="site-meta">
+                  <span>{{ difficultyText[recipe.difficulty] || recipe.difficulty }}</span>
+                  <span>{{ recipe.time }} 分钟</span>
+                  <span>{{ recipe.servings }} 人份</span>
+                  <span>{{ recipe.taste }}</span>
+                </div>
+              </NuxtLink>
+              <FavoriteButton :recipe="favoritePayload(recipe)" floating />
+            </article>
+          </div>
+        </section>
       </div>
     </main>
   </div>
@@ -152,6 +195,7 @@ interface RecipeList {
 
 const config = useRuntimeConfig()
 const route = useRoute()
+const router = useRouter()
 const category = ref(typeof route.query.category === 'string' ? route.query.category : '')
 const keyword = ref(typeof route.query.q === 'string' ? route.query.q : '')
 const difficulty = ref('')
@@ -206,6 +250,15 @@ const filteredRecipes = computed<RecipeSummary[]>(() => {
   })
 })
 
+const heroStats = computed(() => [
+  { value: recipes.value.length || '—', label: '道菜谱' },
+  { value: categories.value.length || '—', label: '个分类' },
+  {
+    value: recipes.value.length ? Math.min(...recipes.value.map((recipe: RecipeSummary) => recipe.time)) : '—',
+    label: '分钟快手',
+  },
+])
+
 const hasActiveFilters = computed(() =>
   category.value !== ''
   || keyword.value !== ''
@@ -220,6 +273,13 @@ function resetFilters() {
   maxTime.value = null
 }
 
+function openRandomRecipe() {
+  if (!recipes.value.length) return
+
+  const recipe = recipes.value[Math.floor(Math.random() * recipes.value.length)]
+  if (recipe) router.push(`/recipes/${recipe.id}`)
+}
+
 const difficultyText: Record<string, string> = {
   easy: '新手友好',
   medium: '需要些功夫',
@@ -231,34 +291,104 @@ useHead({ title: '菜谱 · 食上最强' })
 
 <style scoped>
 .recipes-main {
-  padding-top: 72px;
+  padding-top: 0;
   padding-bottom: 120px;
+}
+
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-action:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.hero-action.secondary {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.hero-action.secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 286px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.filter-panel {
+  position: sticky;
+  top: 96px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(300px 180px at 0% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 75%),
+    var(--surface-soft);
+}
+
+.filter-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.panel-kicker {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.filter-panel-head h2,
+.results-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.025em;
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 40px 0 20px;
-}
-
-.browse-tools {
-  display: grid;
-  gap: 20px;
-  margin-bottom: 36px;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface-soft);
+  gap: 7px;
 }
 
 .search-field {
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: 460px;
-  height: 44px;
-  padding: 0 16px;
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface-strong);
@@ -312,22 +442,15 @@ useHead({ title: '菜谱 · 食上最强' })
   color: var(--text);
 }
 
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px 28px;
-}
-
-.filter-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+.filter-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 
 .filter-label {
-  margin-right: 2px;
+  display: block;
+  margin-bottom: 10px;
   color: var(--muted);
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -335,12 +458,11 @@ useHead({ title: '菜谱 · 食上最强' })
 
 .filter-chip {
   height: 30px;
-  padding: 0 12px;
+  padding: 0 11px;
   font-size: 13px;
 }
 
 .reset-filters {
-  margin-left: auto;
   padding: 0;
   border: 0;
   background: transparent;
@@ -354,18 +476,45 @@ useHead({ title: '菜谱 · 食上最强' })
   text-decoration: underline;
 }
 
+.filter-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.results-panel {
+  min-width: 0;
+}
+
+.results-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
 .result-count {
-  grid-column: 1 / -1;
   margin: 0 0 4px;
   color: var(--muted);
   font-size: 13px;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .empty-state {
   display: grid;
   justify-items: center;
   gap: 16px;
+  padding: 64px 0;
 }
 
 .empty-state p {
@@ -374,8 +523,8 @@ useHead({ title: '菜谱 · 食上最强' })
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .recipe-card {
@@ -409,8 +558,12 @@ useHead({ title: '菜谱 · 食上最强' })
 }
 
 @media (max-width: 960px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-panel {
+    position: static;
   }
 }
 
@@ -419,16 +572,18 @@ useHead({ title: '菜谱 · 食上最强' })
     grid-template-columns: 1fr;
   }
 
-  .browse-tools {
+  .filter-panel {
     padding: 18px;
   }
 
-  .search-field {
-    max-width: none;
+  .results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 
-  .reset-filters {
-    margin-left: 0;
+  .result-count {
+    margin: 0;
   }
 }
 </style>

@@ -27,6 +27,9 @@ frontend/
 ├── composables/useTheme.ts     # 主题模式与自动切换
 ├── components/ThemeToggle.vue  # 导航栏主题切换菜单
 ├── components/BackToTop.vue    # 全站回到顶部按钮
+├── components/TasteExplorer.vue    # 首页口味坐标
+├── components/IngredientRadar.vue  # 首页食材分类
+├── components/DailyNote.vue        # 首页轮播小贴士
 ├── pages/account/index.vue     # 登录、注册与账号资料
 ├── pages/index.vue             # 校园美食首页
 ├── app.vue
@@ -69,6 +72,13 @@ php -S 127.0.0.1:8000 -t public
 - 自动模式按客户端本地时间切换：20:00–07:59 深色，08:00–19:59 浅色，每分钟重新检查一次。
 - `nuxt.config.ts` 会在页面绘制前注入一段主题初始化脚本，避免刷新时先闪深色再切浅色。
 - 图标使用 [Remix Icon](https://remixicon.com/) 的 Iconify 集合 `@iconify-json/ri`，通过 Nuxt UI 的 `UIcon` 以本地 SVG 渲染。
+
+### 动效
+
+- `app.vue` 为页面切换提供 `page` 过渡，减少页面跳转时的生硬感。
+- 带 `.reveal` 类的内容由根组件统一使用 `IntersectionObserver` 在进入视口时显示，并通过 `--reveal-delay` 做卡片错峰。
+- 首页口味卡、食材卡、三餐卡和小纸条均有独立悬停/轮播动画。
+- `prefers-reduced-motion: reduce` 下会关闭入场与轮播动画。
 
 ### 本地缓存与日志
 

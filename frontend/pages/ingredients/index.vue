@@ -12,6 +12,8 @@
         :stats="heroStats"
       />
 
+      <IngredientSpotlight :items="filtered" :categories="categories" />
+
       <section class="browser-shell reveal">
         <div class="browse-head">
           <div>

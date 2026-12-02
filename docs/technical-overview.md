@@ -27,6 +27,7 @@ frontend/
 ├── composables/useTheme.ts     # 主题模式与自动切换
 ├── components/ThemeToggle.vue  # 导航栏主题切换菜单
 ├── components/BackToTop.vue    # 全站回到顶部按钮
+├── components/SiteFooter.vue       # 首页页脚与品牌 banner
 ├── components/TasteExplorer.vue    # 首页口味坐标
 ├── components/IngredientRadar.vue  # 首页食材分类
 ├── components/DailyNote.vue        # 首页轮播小贴士

@@ -26,8 +26,6 @@
   --danger-bg: rgba(232, 133, 95, 0.08);
   --danger-border: rgba(232, 133, 95, 0.28);
   --placeholder: rgba(242, 239, 231, 0.34);
-  --wordmark-start: rgba(242, 239, 231, 0.14);
-  --wordmark-end: rgba(242, 239, 231, 0.01);
   --shadow: rgba(0, 0, 0, 0.28);
   font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
   background: var(--bg);
@@ -58,8 +56,6 @@ html[data-theme="light"] {
   --danger-bg: rgba(168, 67, 34, 0.08);
   --danger-border: rgba(168, 67, 34, 0.22);
   --placeholder: rgba(27, 29, 23, 0.38);
-  --wordmark-start: rgba(27, 29, 23, 0.12);
-  --wordmark-end: rgba(27, 29, 23, 0.01);
   --shadow: rgba(27, 29, 23, 0.12);
 }
 

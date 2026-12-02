@@ -206,18 +206,7 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="page-shell">
-        <div class="footer-row">
-          <span>食上最强 · 把校园每一餐都变成好心情</span>
-          <span class="api-status" :class="`api-${apiState}`"><i />{{ apiMessage }}</span>
-        </div>
-      </div>
-      <div class="wordmark-stage" aria-hidden="true">
-        <span class="wordmark-halo" />
-        <div class="wordmark">食上最强</div>
-      </div>
-    </footer>
+    <SiteFooter :api-state="apiState" />
   </div>
 </template>
 
@@ -774,50 +763,6 @@ onMounted(async () => {
   border: 1px solid rgba(232, 201, 138, 0.4); color: var(--gold); font-size: 14px; letter-spacing: 0.02em;
 }
 
-/* Footer */
-.site-footer { position: relative; overflow: hidden; padding-top: 40px; border-top: 1px solid var(--line); background: var(--footer-bg); transition: background-color .25s ease; }
-.footer-row { display: flex; justify-content: space-between; align-items: center; color: var(--faint); font-size: 13px; }
-.api-status { display: inline-flex; align-items: center; gap: 10px; }
-.api-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
-.api-online i { background: var(--accent); box-shadow: 0 0 0 4px rgba(213, 237, 139, 0.15); }
-.api-offline i { background: #e8a85f; }
-.wordmark-stage { position: relative; padding-top: 18px; }
-.wordmark-halo {
-  position: absolute;
-  left: 50%;
-  bottom: -6%;
-  width: min(72vw, 760px);
-  height: 58%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 20%, transparent), transparent 68%);
-  filter: blur(32px);
-  transform: translateX(-50%);
-  animation: halo-pulse 8s ease-in-out infinite;
-  pointer-events: none;
-}
-.wordmark {
-  position: relative;
-  margin: 36px 0 -0.16em; text-align: center; white-space: nowrap; user-select: none;
-  font-size: clamp(72px, 17vw, 240px); font-weight: 700; line-height: 0.9; letter-spacing: -0.05em;
-  background: linear-gradient(100deg, var(--wordmark-start), color-mix(in srgb, var(--accent) 28%, transparent) 48%, var(--wordmark-end));
-  background-size: 220% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: wordmark-float 8s ease-in-out infinite, wordmark-shimmer 14s ease-in-out infinite;
-  will-change: transform, background-position;
-}
-@keyframes wordmark-float {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(0, -10px, 0) scale(1.006); }
-}
-@keyframes wordmark-shimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-@keyframes halo-pulse {
-  0%, 100% { opacity: .55; transform: translateX(-50%) scale(.96); }
-  50% { opacity: .9; transform: translateX(-50%) scale(1.04); }
-}
-
 /* Responsive */
 @media (max-width: 960px) {
   .hero-wrap {
@@ -853,11 +798,8 @@ onMounted(async () => {
   .stat-list { gap: 18px 30px; }
   .stat strong { font-size: 32px; }
   .stats-band { padding: 22px; }
-  .site-footer .page-shell { padding: 0 20px; }
-  .footer-row { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wordmark, .wordmark-halo { animation: none !important; }
   .moment-card, .moment-cta :deep(svg) { transition: none; }
 }
 </style>

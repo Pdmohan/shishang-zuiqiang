@@ -1,0 +1,123 @@
+export interface AdminCategory {
+  id: string
+  name: string
+  description?: string
+}
+
+export interface AdminRecipeSummary {
+  id: string
+  name: string
+  category: string
+  categoryName: string
+  difficulty: string
+  time: number
+  servings: number
+  taste: string
+  summary: string
+  ingredientCount: number
+  stepCount: number
+}
+
+export interface AdminRecipeIngredient {
+  id: string
+  amount: string
+  role: 'main' | 'seasoning'
+}
+
+export interface AdminRecipe {
+  id: string
+  name: string
+  category: string
+  difficulty: string
+  time: number
+  servings: number
+  taste: string
+  summary: string
+  ingredients: AdminRecipeIngredient[]
+  steps: string[]
+  tips: string[]
+  image?: string | null
+}
+
+export interface AdminIngredient {
+  id: string
+  name: string
+  category: string
+  season: string
+  storage: string
+  pick: string
+  usedBy?: number
+}
+
+export interface AdminOverview {
+  recipes: number
+  ingredients: number
+  categories: number
+  ingredientCategories: number
+  issues: number
+  auditOk: boolean
+  recipesPerCategory: Array<{ id: string, name: string, count: number }>
+  ingredientsPerCategory: Array<{ id: string, name: string, count: number }>
+  adminRestricted: boolean
+}
+
+interface ApiEnvelope<T> {
+  status: string
+  data: T
+  message?: string
+  errors?: Record<string, string>
+}
+
+/**
+ * 后台管理的数据访问层。
+ * 统一走同源 /api 代理，复用前台登录态（Cookie）。
+ */
+export function useAdminApi() {
+  const config = useRuntimeConfig()
+  const base = `${config.public.apiBase}/api/admin.php`
+
+  function endpoint(action: string, query: Record<string, string> = {}) {
+    const search = new URLSearchParams({ action, ...query })
+    return `${base}?${search.toString()}`
+  }
+
+  async function get<T>(action: string, query: Record<string, string> = {}): Promise<T> {
+    const response = await $fetch<ApiEnvelope<T>>(endpoint(action, query), {
+      credentials: 'include',
+    })
+    return response.data
+  }
+
+  async function post<T>(action: string, body: Record<string, unknown>): Promise<ApiEnvelope<T>> {
+    return await $fetch<ApiEnvelope<T>>(endpoint(action), {
+      method: 'POST',
+      body,
+      credentials: 'include',
+    })
+  }
+
+  return {
+    overview: () => get<AdminOverview>('overview'),
+    recipes: (query: Record<string, string> = {}) => $fetch<ApiEnvelope<AdminRecipeSummary[]> & { categories: AdminCategory[] }>(
+      endpoint('recipes', query),
+      { credentials: 'include' },
+    ),
+    recipe: (id: string) => $fetch<ApiEnvelope<AdminRecipe> & { categories: AdminCategory[], ingredients: Array<{ id: string, name: string, category: string }> }>(
+      endpoint('recipe', { id }),
+      { credentials: 'include' },
+    ),
+    ingredients: (query: Record<string, string> = {}) => $fetch<ApiEnvelope<AdminIngredient[]> & { categories: AdminCategory[] }>(
+      endpoint('ingredients', query),
+      { credentials: 'include' },
+    ),
+    ingredient: (id: string) => $fetch<ApiEnvelope<AdminIngredient> & { categories: AdminCategory[], usedBy: Array<{ id: string, name: string, amount: string, role: string }> }>(
+      endpoint('ingredient', { id }),
+      { credentials: 'include' },
+    ),
+    audit: () => get<{ ok: boolean, issues: Array<{ level: string, message: string, target: string }> }>('audit'),
+    saveRecipe: (body: Record<string, unknown>) => post<{ id: string }>('recipe-save', body),
+    deleteRecipe: (id: string) => post<null>('recipe-delete', { id }),
+    saveIngredient: (body: Record<string, unknown>) => post<{ id: string }>('ingredient-save', body),
+    deleteIngredient: (id: string, force = false) => post<null>('ingredient-delete', { id, force }),
+  }
+}

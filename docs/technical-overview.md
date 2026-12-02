@@ -88,3 +88,41 @@ php -S 127.0.0.1:8000 -t public
 `App\Support\LocalFileCache` 将 JSON 缓存写入 `backend/storage/cache/`，通过过期时间控制 TTL，并使用哈希文件名避免把缓存键直接作为路径。`App\Support\LocalLogger` 将 JSON Lines 写入 `backend/storage/logs/`。健康检查请求会写入一条不包含个人信息或请求正文的日志。
 
 部署环境应为 `backend/storage/` 配置可写权限，并在部署方案确定后替换或扩展本地文件存储。
+
+## 后端环境要求与自检
+
+### PHP 扩展
+
+项目按「无第三方依赖」运行，除 `json`（默认内置）外，只强烈建议启用 `mbstring`：
+
+- 启用 `mbstring` 时，昵称等中文字段的长度按字符计算。
+- 未启用 `mbstring` 时，`JsonApi::textLength()` 会依次回退到 `iconv_strlen()` 和手写 UTF-8 计数，因此**中文昵称不会因字节数被误判超长**。
+- 注意：phpStudy 等集成环境常默认注释掉 `mbstring`，需在 `php.ini` 中取消 `extension=mbstring` 的注释，并确认 `extension_dir` 指向真实 `ext` 目录。
+
+### 接口自检清单
+
+后端启动后（`php -S 127.0.0.1:8000 -t public`），可用下列检查确认环境正常：
+
+| 检查项 | 期望 |
+| --- | --- |
+| `GET /api/health.php` | `200`，返回 `status: ok` |
+| `GET /api/recipes.php` | `200`，返回 `categories` 与 83 条菜谱 |
+| `GET /api/recipe.php?id=<id>` | `200`；不存在 id 返回 `404`；缺 id 返回 `400` |
+| `GET /api/ingredients.php` | `200`，返回 135 条食材 |
+| `GET /api/ingredient.php?id=<id>` | `200`，`recipes` 字段含主料/辅料角色 |
+| `POST /api/auth/register.php` | 成功 `201`；重复用户名 `409`；非法字段 `422` |
+| `POST /api/auth/login.php` | 正确 `200` 并种 `sszq_session`；错误 `401` |
+| `GET /api/auth/me.php` | 已登录返回用户；未登录 `data.user` 为 `null` |
+| `POST /api/auth/logout.php` | `200`，之后 `me.php` 返回 `null` |
+| 方法不匹配 | `405` 且带 `Allow` 头 |
+| 非法 JSON / 超长 body | `400` / `413` |
+| 经 Nuxt 代理 `GET /api/recipes.php` | `200`，中文正常（同源 Cookie 可用） |
+
+### 已验证的边界行为
+
+- 并发注册同名用户时，`flock()` 生效，只会写入一条记录，其余返回 `409`。
+- 密码只保存 `password_hash()` 结果，`backend/storage/users/users.json` 中检索不到明文。
+- 日志只记录事件名与方法，不记录密码、用户名、Cookie。
+- 中文昵称边界：2 字符通过、21 字符拒绝。
+- CORS 不反射未授权 Origin；`auth/*` 响应额外带 `Access-Control-Allow-Credentials: true`。
+- 本地文件存储为演示级方案，正式上线前仍需替换为数据库并补充限流、CSRF 与审计日志。

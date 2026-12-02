@@ -114,6 +114,7 @@ npm run preview
 - [产品需求草案](docs/product-brief.md)
 - [技术结构与本地开发](docs/technical-overview.md)
 - [账号 API](docs/account-api.md)
+- [后台数据管理](docs/admin-console.md)
 - [团队协作规范](CONTRIBUTING.md)
 
 ## 参赛信息

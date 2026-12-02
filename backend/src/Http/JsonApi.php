@@ -73,6 +73,43 @@ final class JsonApi
         return is_array($payload) ? $payload : [];
     }
 
+    /**
+     * 以字符（而非字节）统计长度，且不依赖 mbstring 扩展。
+     *
+     * 未启用 mbstring 时 strlen() 会按 UTF-8 字节数计算，
+     * 导致「3 个汉字 = 9 字节」被误判为超长。这里始终按 Unicode 字符计数。
+     */
+    public static function textLength(string $value): int
+    {
+        if ($value === '') {
+            return 0;
+        }
+
+        if (function_exists('mb_strlen')) {
+            return mb_strlen($value, 'UTF-8');
+        }
+
+        if (function_exists('iconv_strlen')) {
+            $length = iconv_strlen($value, 'UTF-8');
+
+            if ($length !== false) {
+                return $length;
+            }
+        }
+
+        // 兜底：统计非续接字节（UTF-8 续接字节形如 10xxxxxx）
+        $length = 0;
+        $bytes = strlen($value);
+
+        for ($index = 0; $index < $bytes; $index++) {
+            if ((ord($value[$index]) & 0xC0) !== 0x80) {
+                $length++;
+            }
+        }
+
+        return $length;
+    }
+
     public static function send(int $status, array $payload): never
     {
         http_response_code($status);

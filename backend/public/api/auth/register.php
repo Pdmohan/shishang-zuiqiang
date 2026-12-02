@@ -17,7 +17,7 @@ $input = JsonApi::readJsonBody();
 $username = trim((string) ($input['username'] ?? ''));
 $displayName = trim((string) ($input['displayName'] ?? ''));
 $password = (string) ($input['password'] ?? '');
-$displayNameLength = function_exists('mb_strlen') ? mb_strlen($displayName) : strlen($displayName);
+$displayNameLength = JsonApi::textLength($displayName);
 
 $errors = [];
 

@@ -8,11 +8,16 @@ require_once dirname(__DIR__, 2) . '/src/Services/UserStore.php';
 require_once dirname(__DIR__, 2) . '/src/Support/AuthSession.php';
 require_once dirname(__DIR__, 2) . '/src/Support/LocalLogger.php';
 require_once dirname(__DIR__, 2) . '/src/Support/AdminAuth.php';
+require_once dirname(__DIR__, 2) . '/src/Support/SessionInspector.php';
 
 use App\Http\JsonApi;
 use App\Services\FoodRepository;
+use App\Services\UserNameTaken;
+use App\Services\UserNotFound;
+use App\Services\UserStore;
 use App\Support\AdminAuth;
 use App\Support\LocalLogger;
+use App\Support\SessionInspector;
 
 JsonApi::bootstrap(['GET', 'POST']);
 
@@ -22,7 +27,11 @@ $logger = new LocalLogger(dirname(__DIR__, 2) . '/storage');
 $action = isset($_GET['action']) ? trim((string) $_GET['action']) : '';
 
 // 写操作只接受 POST，避免用 GET 触发数据修改。
-$writeActions = ['recipe-save', 'recipe-delete', 'ingredient-save', 'ingredient-delete'];
+$writeActions = [
+    'recipe-save', 'recipe-delete',
+    'ingredient-save', 'ingredient-delete',
+    'user-save', 'user-password', 'user-delete',
+];
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if (in_array($action, $writeActions, true) && $method !== 'POST') {
@@ -509,6 +518,165 @@ switch ($action) {
 
     case 'audit':
         JsonApi::send(200, ['status' => 'ok', 'data' => $repository->audit()]);
+
+    // ---------- 用户管理 ----------
+
+    case 'users':
+        $store = new UserStore();
+        $sessionsDirectory = dirname(__DIR__, 2) . '/storage/sessions';
+        $summary = SessionInspector::summary($sessionsDirectory, 30);
+        $onlineIds = $summary['onlineUserIds'];
+        $keyword = trim((string) ($_GET['keyword'] ?? ''));
+        $list = [];
+
+        foreach ($store->listAll() as $account) {
+            $isOnline = in_array($account['id'], $onlineIds, true);
+
+            if ($keyword !== '') {
+                $haystack = $account['username'] . ' ' . $account['displayName'];
+                $matched = stripos($haystack, $keyword) !== false;
+                $byState = ($keyword === '在线' && $isOnline) || ($keyword === '离线' && !$isOnline);
+
+                if (!$matched && !$byState) {
+                    continue;
+                }
+            }
+
+            $lastSeen = SessionInspector::lastSeen($sessionsDirectory, $account['id']);
+
+            $list[] = [
+                'id' => $account['id'],
+                'username' => $account['username'],
+                'displayName' => $account['displayName'],
+                'createdAt' => $account['createdAt'],
+                'online' => $isOnline,
+                'lastSeenAt' => $lastSeen,
+                'isSelf' => $account['id'] === $user['id'],
+            ];
+        }
+
+        JsonApi::send(200, [
+            'status' => 'ok',
+            'data' => $list,
+            'summary' => [
+                'total' => count($store->listAll()),
+                'online' => $summary['activeUsers'],
+                'sessions' => $summary['sessions'],
+            ],
+        ]);
+
+    case 'user-save':
+        $input = JsonApi::readJsonBody();
+        $id = trim((string) ($input['id'] ?? ''));
+        $username = trim((string) ($input['username'] ?? ''));
+        $displayName = trim((string) ($input['displayName'] ?? ''));
+        $password = isset($input['password']) ? (string) $input['password'] : '';
+        $errors = [];
+
+        if ($id === '') {
+            if (!preg_match('/^[A-Za-z0-9_]{3,24}$/', $username)) {
+                $errors['username'] = '用户名需为 3–24 位字母、数字或下划线。';
+            }
+
+            if (strlen($password) < 8 || strlen($password) > 72) {
+                $errors['password'] = '密码需为 8–72 个字符。';
+            }
+        }
+
+        if (JsonApi::textLength($displayName) < 2 || JsonApi::textLength($displayName) > 20) {
+            $errors['displayName'] = '昵称需为 2–20 个字符。';
+        }
+
+        if ($errors !== []) {
+            JsonApi::send(422, ['status' => 'error', 'message' => '请检查账号信息。', 'errors' => $errors]);
+        }
+
+        $store = new UserStore();
+
+        try {
+            if ($id === '') {
+                $created = $store->create($username, $displayName, $password);
+
+                if ($created === null) {
+                    JsonApi::send(409, ['status' => 'error', 'message' => '这个用户名已经被使用。']);
+                }
+
+                $logger->info('admin_user_create', ['id' => $created['id'], 'operator' => $user['username']]);
+
+                JsonApi::send(201, ['status' => 'ok', 'data' => $created, 'message' => '账号已创建。']);
+            }
+
+            $updated = $store->updateProfile($id, $displayName, $username);
+
+            $logger->info('admin_user_update', ['id' => $id, 'operator' => $user['username']]);
+
+            JsonApi::send(200, ['status' => 'ok', 'data' => $updated, 'message' => '账号已更新。']);
+        } catch (UserNameTaken $exception) {
+            JsonApi::send(409, ['status' => 'error', 'message' => $exception->getMessage()]);
+        } catch (UserNotFound $exception) {
+            JsonApi::send(404, ['status' => 'error', 'message' => $exception->getMessage()]);
+        } catch (\Throwable) {
+            JsonApi::send(500, ['status' => 'error', 'message' => '账号服务暂时不可用。']);
+        }
+
+    case 'user-password':
+        $input = JsonApi::readJsonBody();
+        $id = trim((string) ($input['id'] ?? ''));
+        $password = (string) ($input['password'] ?? '');
+
+        if ($id === '') {
+            JsonApi::send(400, ['status' => 'error', 'message' => '缺少账号 id。']);
+        }
+
+        if (strlen($password) < 8 || strlen($password) > 72) {
+            JsonApi::send(422, [
+                'status' => 'error',
+                'message' => '密码需为 8–72 个字符。',
+                'errors' => ['password' => '密码需为 8–72 个字符。'],
+            ]);
+        }
+
+        try {
+            if (!(new UserStore())->updatePassword($id, $password)) {
+                JsonApi::send(404, ['status' => 'error', 'message' => '账号不存在。']);
+            }
+        } catch (UserNotFound $exception) {
+            JsonApi::send(404, ['status' => 'error', 'message' => $exception->getMessage()]);
+        } catch (\Throwable) {
+            JsonApi::send(500, ['status' => 'error', 'message' => '账号服务暂时不可用。']);
+        }
+
+        $logger->info('admin_user_password', ['id' => $id, 'operator' => $user['username']]);
+
+        JsonApi::send(200, ['status' => 'ok', 'message' => '密码已重置。']);
+
+    case 'user-delete':
+        $input = JsonApi::readJsonBody();
+        $id = trim((string) ($input['id'] ?? ''));
+
+        if ($id === '') {
+            JsonApi::send(400, ['status' => 'error', 'message' => '缺少账号 id。']);
+        }
+
+        if ($id === $user['id']) {
+            JsonApi::send(409, ['status' => 'error', 'message' => '不能删除当前登录的账号。']);
+        }
+
+        try {
+            if (!(new UserStore())->remove($id)) {
+                JsonApi::send(404, ['status' => 'error', 'message' => '账号不存在。']);
+            }
+        } catch (UserNotFound $exception) {
+            JsonApi::send(404, ['status' => 'error', 'message' => $exception->getMessage()]);
+        } catch (\Throwable) {
+            JsonApi::send(500, ['status' => 'error', 'message' => '账号服务暂时不可用。']);
+        }
+
+        // 账号没了，残留的登录会话要一并清掉。
+        $killed = SessionInspector::destroyForUser(dirname(__DIR__, 2) . '/storage/sessions', $id);
+        $logger->info('admin_user_delete', ['id' => $id, 'sessions' => $killed, 'operator' => $user['username']]);
+
+        JsonApi::send(200, ['status' => 'ok', 'message' => '账号已删除。']);
 
     default:
         JsonApi::send(400, ['status' => 'error', 'message' => '未知的后台操作。']);

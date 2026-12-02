@@ -7,6 +7,20 @@ namespace App\Services;
 use RuntimeException;
 
 /**
+ * 账号不存在时抛出，供后台接口映射成 404。
+ */
+final class UserNotFound extends RuntimeException
+{
+}
+
+/**
+ * 用户名被其他账号占用时抛出，供后台接口映射成 409。
+ */
+final class UserNameTaken extends RuntimeException
+{
+}
+
+/**
  * 基于本地 JSON 文件的用户存储，适合当前无数据库的演示阶段。
  */
 final class UserStore
@@ -119,6 +133,167 @@ final class UserStore
     }
 
     /**
+     * 后台用户管理用：列出全部账号（不含密码哈希）。
+     *
+     * @return list<array{id: string, username: string, displayName: string, createdAt: string}>
+     */
+    public function listAll(): array
+    {
+        $users = [];
+
+        foreach ($this->all() as $user) {
+            $users[] = $this->publicUser($user);
+        }
+
+        return $users;
+    }
+
+    /**
+     * 读取完整记录（含 passwordHash），仅供内部校验使用，不要直接返回给前端。
+     *
+     * @return array<string, mixed>|null
+     */
+    public function findRawById(string $id): ?array
+    {
+        foreach ($this->all() as $user) {
+            if ((string) ($user['id'] ?? '') === $id) {
+                return $user;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * 修改昵称与用户名；不会改动密码哈希与创建时间。
+     *
+     * @return array{id: string, username: string, displayName: string, createdAt: string}
+     * @throws UserNameTaken 用户名被其他账号占用
+     */
+    public function updateProfile(string $id, string $displayName, string $username): array
+    {
+        return $this->mutate(static function (array $users) use ($id, $displayName, $username): array {
+            $normalized = strtolower($username);
+            $target = null;
+
+            foreach ($users as $index => $user) {
+                if ((string) ($user['id'] ?? '') === $id) {
+                    $target = $index;
+                }
+            }
+
+            if ($target === null) {
+                throw new UserNotFound('要修改的账号不存在。');
+            }
+
+            foreach ($users as $index => $user) {
+                if ($index === $target) {
+                    continue;
+                }
+
+                if (strtolower((string) ($user['username'] ?? '')) === $normalized) {
+                    throw new UserNameTaken('这个用户名已经被其他账号使用。');
+                }
+            }
+
+            $users[$target]['username'] = $username;
+            $users[$target]['displayName'] = $displayName;
+
+            return [$users, self::toPublic($users[$target])];
+        });
+    }
+
+    /**
+     * 重置密码。
+     */
+    public function updatePassword(string $id, string $password): bool
+    {
+        $result = $this->mutate(static function (array $users) use ($id, $password): array {
+            foreach ($users as $index => $user) {
+                if ((string) ($user['id'] ?? '') === $id) {
+                    $users[$index]['passwordHash'] = password_hash($password, PASSWORD_DEFAULT);
+
+                    return [$users, true];
+                }
+            }
+
+            throw new UserNotFound('要修改的账号不存在。');
+        });
+
+        return $result === true;
+    }
+
+    /**
+     * 删除账号。
+     */
+    public function remove(string $id): bool
+    {
+        $result = $this->mutate(static function (array $users) use ($id): array {
+            $filtered = [];
+
+            foreach ($users as $user) {
+                if ((string) ($user['id'] ?? '') === $id) {
+                    continue;
+                }
+
+                $filtered[] = $user;
+            }
+
+            if (count($filtered) === count($users)) {
+                throw new UserNotFound('要删除的账号不存在。');
+            }
+
+            return [$filtered, true];
+        });
+
+        return $result === true;
+    }
+
+    /**
+     * 加锁读改写。回调返回 [新用户列表, 返回值]，返回值会原样透出。
+     *
+     * @template T
+     * @param callable(list<array<string, mixed>>): array{0: list<array<string, mixed>>, 1: T} $callback
+     * @return T
+     */
+    private function mutate(callable $callback): mixed
+    {
+        $this->ensureDirectory();
+        $handle = fopen($this->file, 'c+b');
+
+        if ($handle === false) {
+            throw new RuntimeException('Unable to open the user storage file.');
+        }
+
+        try {
+            if (!flock($handle, LOCK_EX)) {
+                throw new RuntimeException('Unable to lock the user storage file.');
+            }
+
+            [$users, $result] = $callback($this->readHandle($handle));
+
+            $json = json_encode(
+                array_values($users),
+                JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR,
+            );
+
+            rewind($handle);
+            ftruncate($handle, 0);
+
+            if (fwrite($handle, $json . PHP_EOL) === false || !fflush($handle)) {
+                throw new RuntimeException('Unable to write the user storage file.');
+            }
+
+            @chmod($this->file, 0600);
+
+            return $result;
+        } finally {
+            flock($handle, LOCK_UN);
+            fclose($handle);
+        }
+    }
+
+    /**
      * @return list<array<string, mixed>>
      */
     private function all(): array
@@ -172,6 +347,17 @@ final class UserStore
      * @return array{id: string, username: string, displayName: string, createdAt: string}
      */
     private function publicUser(array $user): array
+    {
+        return self::toPublic($user);
+    }
+
+    /**
+     * 只暴露给前端的字段，务必不包含 passwordHash。
+     *
+     * @param array<string, mixed> $user
+     * @return array{id: string, username: string, displayName: string, createdAt: string}
+     */
+    private static function toPublic(array $user): array
     {
         return [
             'id' => (string) ($user['id'] ?? ''),

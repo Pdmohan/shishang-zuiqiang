@@ -288,6 +288,110 @@
               </table>
             </div>
           </section>
+
+          <!-- 用户管理 -->
+          <section v-else-if="active === 'users'">
+            <PageTitle
+              eyebrow="Users"
+              title="用户管理"
+              desc="维护登录账号的昵称、用户名与密码，并查看当前在线情况。"
+            >
+              <template #actions>
+                <button type="button" class="admin-primary" @click="startCreateUser">新建账号</button>
+              </template>
+            </PageTitle>
+
+            <div class="admin-toolbar">
+              <div class="admin-chips">
+                <button
+                  type="button"
+                  class="admin-chip"
+                  :class="{ active: userFilter.state === '' }"
+                  @click="setUserState('')"
+                >全部</button>
+                <button
+                  type="button"
+                  class="admin-chip"
+                  :class="{ active: userFilter.state === 'online' }"
+                  @click="setUserState('online')"
+                >在线</button>
+                <button
+                  type="button"
+                  class="admin-chip"
+                  :class="{ active: userFilter.state === 'offline' }"
+                  @click="setUserState('offline')"
+                >离线</button>
+              </div>
+              <input
+                v-model.trim="userFilter.keyword"
+                type="search"
+                class="admin-search"
+                placeholder="搜索用户名 / 昵称"
+                @input="debouncedLoadUsers"
+              >
+            </div>
+
+            <div v-if="userSummary" class="admin-user-summary">
+              <span>共 <strong>{{ userSummary.total }}</strong> 个账号</span>
+              <span class="dot">·</span>
+              <span>当前在线 <strong class="ok">{{ userSummary.online }}</strong></span>
+              <span class="dot">·</span>
+              <span>活动会话 <strong>{{ userSummary.sessions }}</strong> 个</span>
+            </div>
+
+            <div v-if="usersLoading" class="admin-empty">加载中…</div>
+            <div v-else-if="!users.length" class="admin-empty">没有匹配的账号。</div>
+
+            <div v-else class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>账号</th>
+                    <th>用户名</th>
+                    <th>状态</th>
+                    <th>最近活动</th>
+                    <th>加入时间</th>
+                    <th class="num">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="item in users" :key="item.id">
+                    <td>
+                      <strong>
+                        {{ item.displayName }}
+                        <span v-if="item.isSelf" class="admin-badge self">本人</span>
+                      </strong>
+                      <span class="admin-id">{{ item.id }}</span>
+                    </td>
+                    <td>@{{ item.username }}</td>
+                    <td>
+                      <span class="admin-badge" :class="item.online ? 'online' : ''">
+                        {{ userState(item) }}
+                      </span>
+                    </td>
+                    <td>{{ lastSeenText(item.lastSeenAt) }}</td>
+                    <td>{{ joinedText(item.createdAt) }}</td>
+                    <td class="num">
+                      <div class="admin-row-actions">
+                        <button type="button" class="admin-link" @click="editUser(item)">编辑</button>
+                        <button type="button" class="admin-link neutral" @click="resetUserPassword(item)">重置密码</button>
+                        <button
+                          type="button"
+                          class="admin-link danger"
+                          :disabled="item.isSelf"
+                          @click="removeUser(item)"
+                        >删除</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="admin-side-note admin-users-note">
+              收藏数据保存在浏览器的 localStorage 中，后台无法读取，因此这里不展示收藏数。
+            </p>
+          </section>
         </template>
       </main>
     </div>
@@ -477,6 +581,54 @@
       </aside>
     </div>
 
+    <!-- 账号编辑抽屉 -->
+    <div v-if="userEditor.open" class="admin-drawer-mask" @click.self="closeUserEditor">
+      <aside class="admin-drawer narrow" role="dialog" aria-modal="true" aria-label="编辑账号">
+        <header class="admin-drawer-head">
+          <div>
+            <p class="admin-drawer-kicker">{{ userEditor.isNew ? 'New account' : 'Edit account' }}</p>
+            <h2>{{ userEditor.isNew ? '新建账号' : (userEditor.form.displayName || '编辑账号') }}</h2>
+          </div>
+          <button type="button" class="admin-icon-btn" aria-label="关闭" @click="closeUserEditor">
+            <UIcon name="i-ri-close-line" size="18" />
+          </button>
+        </header>
+
+        <div class="admin-drawer-body">
+          <div v-if="userEditor.error" class="admin-alert">{{ userEditor.error }}</div>
+
+          <div class="admin-form-grid">
+            <label class="admin-field full">
+              <span>昵称 <em>*</em></span>
+              <input v-model.trim="userEditor.form.displayName" type="text" placeholder="2–20 个字符">
+            </label>
+            <label class="admin-field full">
+              <span>用户名 <em>*</em></span>
+              <input v-model.trim="userEditor.form.username" type="text" placeholder="3–24 位字母、数字或下划线">
+            </label>
+            <label v-if="userEditor.isNew" class="admin-field full">
+              <span>初始密码 <em>*</em></span>
+              <input v-model="userEditor.form.password" type="password" placeholder="至少 8 位">
+            </label>
+          </div>
+
+          <div v-if="!userEditor.isNew" class="admin-ref-box">
+            <h3>修改说明</h3>
+            <p class="admin-muted">
+              改名只影响昵称与用户名的显示，不会改动密码。需要更换密码请回到列表使用「重置密码」。
+            </p>
+          </div>
+        </div>
+
+        <footer class="admin-drawer-foot">
+          <button type="button" class="admin-ghost" @click="closeUserEditor">取消</button>
+          <button type="button" class="admin-primary" :disabled="userEditor.saving" @click="saveUser">
+            {{ userEditor.saving ? '保存中…' : '保存账号' }}
+          </button>
+        </footer>
+      </aside>
+    </div>
+
     <div v-if="toast" class="admin-toast" :class="toast.type">{{ toast.message }}</div>
   </div>
 </template>
@@ -489,15 +641,18 @@ import type {
   AdminRecipe,
   AdminRecipeIngredient,
   AdminRecipeSummary,
+  AdminUser,
+  AdminUserSummary,
 } from '~/composables/useAdminApi'
 
-type ModuleId = 'overview' | 'recipes' | 'ingredients'
+type ModuleId = 'overview' | 'recipes' | 'ingredients' | 'users'
 type AuthState = 'checking' | 'denied' | 'ready'
 
 const modules: Array<{ id: ModuleId, name: string, icon: string }> = [
   { id: 'overview', name: '数据总览', icon: 'i-ri-dashboard-line' },
   { id: 'recipes', name: '菜谱管理', icon: 'i-ri-book-open-line' },
   { id: 'ingredients', name: '食材管理', icon: 'i-ri-leaf-line' },
+  { id: 'users', name: '用户管理', icon: 'i-ri-user-3-line' },
 ]
 
 const difficultyText: Record<string, string> = {
@@ -529,6 +684,11 @@ const ingredients = ref<AdminIngredient[]>([])
 const ingredientsLoading = ref(false)
 const ingredientFilter = reactive({ category: '', keyword: '' })
 const ingredientLibrary = ref<Array<{ id: string, name: string, category: string }>>([])
+
+const users = ref<AdminUser[]>([])
+const userSummary = ref<AdminUserSummary | null>(null)
+const usersLoading = ref(false)
+const userFilter = reactive({ keyword: '', state: '' as '' | 'online' | 'offline' })
 
 const maxRecipeCount = computed(() => Math.max(1, ...(overview.value?.recipesPerCategory ?? []).map(item => item.count)))
 const maxIngredientCount = computed(() => Math.max(1, ...(overview.value?.ingredientsPerCategory ?? []).map(item => item.count)))
@@ -591,7 +751,7 @@ onMounted(async () => {
   const params = new URLSearchParams(window.location.search)
   const wanted = params.get('module') as ModuleId | null
 
-  if (wanted && ['overview', 'recipes', 'ingredients'].includes(wanted)) {
+  if (wanted && ['overview', 'recipes', 'ingredients', 'users'].includes(wanted)) {
     await switchModule(wanted)
   }
 
@@ -625,6 +785,7 @@ async function switchModule(id: ModuleId) {
 
   if (id === 'recipes' && !recipes.value.length) await loadRecipes()
   if (id === 'ingredients' && !ingredients.value.length) await loadIngredients()
+  if (id === 'users') await loadUsers()
 }
 
 async function runAudit() {
@@ -923,6 +1084,177 @@ async function removeIngredient(item: AdminIngredient) {
     overview.value = await admin.overview().catch(() => overview.value)
   } catch {
     showToast('删除失败。', 'error')
+  }
+}
+
+/* ---------- 用户管理 ---------- */
+function userState(item: AdminUser) {
+  if (item.isSelf) return '当前账号'
+  return item.online ? '在线' : '离线'
+}
+
+// 只读取该账号会话文件的修改时间，用于推断最近活动。
+function lastSeenText(value: string | null): string {
+  if (!value) return '无记录'
+
+  const date = new Date(value)
+
+  if (Number.isNaN(date.getTime())) return '无记录'
+
+  const diffMinutes = Math.floor((Date.now() - date.getTime()) / 60000)
+
+  if (diffMinutes < 1) return '刚刚'
+  if (diffMinutes < 60) return `${diffMinutes} 分钟前`
+  if (diffMinutes < 1440) return `${Math.floor(diffMinutes / 60)} 小时前`
+
+  return `${Math.floor(diffMinutes / 1440)} 天前`
+}
+
+function joinedText(value: string): string {
+  const date = new Date(value)
+
+  return Number.isNaN(date.getTime())
+    ? '—'
+    : new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium' }).format(date)
+}
+
+async function loadUsers() {
+  usersLoading.value = true
+
+  try {
+    // 关键词为“在线/离线”时后端按状态筛选，其余按用户名与昵称匹配。
+    const query: Record<string, string> = {}
+
+    if (userFilter.state === 'online') query.keyword = '在线'
+    else if (userFilter.state === 'offline') query.keyword = '离线'
+    else if (userFilter.keyword) query.keyword = userFilter.keyword
+
+    const response = await admin.users(query)
+    users.value = response.data
+    userSummary.value = response.summary
+  } catch {
+    showToast('读取账号列表失败。', 'error')
+  } finally {
+    usersLoading.value = false
+  }
+}
+
+function setUserState(state: '' | 'online' | 'offline') {
+  userFilter.state = state
+  userFilter.keyword = ''
+  loadUsers()
+}
+
+let userTimer = 0
+function debouncedLoadUsers() {
+  window.clearTimeout(userTimer)
+  userTimer = window.setTimeout(loadUsers, 280)
+}
+
+interface UserFormState {
+  open: boolean
+  isNew: boolean
+  saving: boolean
+  error: string
+  form: { id: string, username: string, displayName: string, password: string }
+}
+
+const userEditor = reactive<UserFormState>({
+  open: false,
+  isNew: true,
+  saving: false,
+  error: '',
+  form: { id: '', username: '', displayName: '', password: '' },
+})
+
+function startCreateUser() {
+  userEditor.isNew = true
+  userEditor.error = ''
+  userEditor.form = { id: '', username: '', displayName: '', password: '' }
+  userEditor.open = true
+}
+
+function editUser(item: AdminUser) {
+  userEditor.isNew = false
+  userEditor.error = ''
+  userEditor.form = {
+    id: item.id,
+    username: item.username,
+    displayName: item.displayName,
+    password: '',
+  }
+  userEditor.open = true
+}
+
+function closeUserEditor() {
+  userEditor.open = false
+}
+
+async function saveUser() {
+  const form = userEditor.form
+
+  if (userEditor.isNew && form.password.length < 8) {
+    userEditor.error = '新账号的密码至少 8 位。'
+    return
+  }
+
+  userEditor.saving = true
+  userEditor.error = ''
+
+  try {
+    const body: Record<string, unknown> = {
+      username: form.username,
+      displayName: form.displayName,
+    }
+
+    if (userEditor.isNew) body.password = form.password
+    else body.id = form.id
+
+    await admin.saveUser(body)
+    showToast(userEditor.isNew ? '账号已创建。' : '账号已更新。')
+    userEditor.open = false
+    await loadUsers()
+  } catch (error: unknown) {
+    const data = (error as { data?: { message?: string } })?.data
+    userEditor.error = typeof data?.message === 'string' ? data.message : '保存失败，请稍后再试。'
+  } finally {
+    userEditor.saving = false
+  }
+}
+
+async function resetUserPassword(item: AdminUser) {
+  const password = window.prompt(`给「${item.displayName}」设置新密码（至少 8 位）：`, '')
+
+  if (password === null) return
+
+  if (password.length < 8) {
+    showToast('密码至少 8 位。', 'error')
+    return
+  }
+
+  try {
+    await admin.resetUserPassword(item.id, password)
+    showToast('密码已重置。')
+  } catch {
+    showToast('重置密码失败。', 'error')
+  }
+}
+
+async function removeUser(item: AdminUser) {
+  if (item.isSelf) {
+    showToast('不能删除当前登录的账号。', 'error')
+    return
+  }
+
+  if (!window.confirm(`确定删除账号「${item.displayName}」(@${item.username})？删除后该账号会立即退出登录。`)) return
+
+  try {
+    await admin.deleteUser(item.id)
+    showToast('账号已删除。')
+    await loadUsers()
+  } catch (error: unknown) {
+    const data = (error as { data?: { message?: string } })?.data
+    showToast(typeof data?.message === 'string' ? data.message : '删除失败。', 'error')
   }
 }
 
@@ -1317,6 +1649,30 @@ useHead({ title: '内容管理后台 · 食上最强' })
 }
 
 .admin-badge.used { background: rgba(232, 168, 95, 0.16); color: #e8a85f; }
+.admin-badge.online { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.admin-badge.self { margin-left: 6px; background: var(--surface); color: var(--muted); font-weight: 600; }
+.admin-badge.self + * { margin-left: 0; }
+
+/* 用户管理 */
+.admin-user-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.admin-user-summary strong { color: var(--text); font-weight: 700; }
+.admin-user-summary strong.ok { color: var(--accent); }
+.admin-user-summary .dot { opacity: 0.4; }
+
+.admin-users-note { margin-top: 20px; }
+
+.admin-link:disabled { opacity: 0.4; cursor: not-allowed; }
+.admin-link.neutral { color: var(--muted); }
+.admin-link.neutral:hover { background: var(--surface); color: var(--text); }
 
 .admin-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
 

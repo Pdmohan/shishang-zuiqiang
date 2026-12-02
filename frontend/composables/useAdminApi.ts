@@ -61,6 +61,22 @@ export interface AdminOverview {
   adminRestricted: boolean
 }
 
+export interface AdminUser {
+  id: string
+  username: string
+  displayName: string
+  createdAt: string
+  online: boolean
+  lastSeenAt: string | null
+  isSelf: boolean
+}
+
+export interface AdminUserSummary {
+  total: number
+  online: number
+  sessions: number
+}
+
 interface ApiEnvelope<T> {
   status: string
   data: T
@@ -119,5 +135,12 @@ export function useAdminApi() {
     deleteRecipe: (id: string) => post<null>('recipe-delete', { id }),
     saveIngredient: (body: Record<string, unknown>) => post<{ id: string }>('ingredient-save', body),
     deleteIngredient: (id: string, force = false) => post<null>('ingredient-delete', { id, force }),
+    users: (query: Record<string, string> = {}) => $fetch<ApiEnvelope<AdminUser[]> & { summary: AdminUserSummary }>(
+      endpoint('users', query),
+      { credentials: 'include' },
+    ),
+    saveUser: (body: Record<string, unknown>) => post<AdminUser>('user-save', body),
+    resetUserPassword: (id: string, password: string) => post<null>('user-password', { id, password }),
+    deleteUser: (id: string) => post<null>('user-delete', { id }),
   }
 }

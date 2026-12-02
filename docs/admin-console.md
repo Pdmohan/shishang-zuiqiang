@@ -37,8 +37,23 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 | 数据总览 | `?module=overview` | 查看菜谱/食材/分类数量、分类分布、数据体检结果 |
 | 菜谱管理 | `?module=recipes` | 按分类与关键词筛选、新增、编辑、删除菜谱 |
 | 食材管理 | `?module=ingredients` | 按分类与关键词筛选、新增、编辑、删除食材 |
+| 用户管理 | `?module=users` | 查看账号与在线状态、新增、改昵称/用户名、重置密码、删除 |
 
 页面还支持深链直接打开编辑面板，便于排查：`/admin?edit=<菜谱id>`、`/admin?editIngredient=<食材id>`。
+
+## 用户管理
+
+账号数据来自 `backend/storage/users/users.json`，字段与前台注册完全一致，因此后台新增的账号可以立刻在前台登录。
+
+- **在线判定**：扫描 `backend/storage/sessions/`，读取每个会话文件里的 `user_id` 与修改时间；
+  **30 分钟内有活动视为在线**。纯只读，不修改任何会话。
+- **最近活动**：取该账号所有会话文件的最近修改时间，格式化为「刚刚 / N 分钟前 / N 小时前 / N 天前」。
+- **当前账号**：表格中标记「本人」，删除按钮禁用——不能删掉自己正在用的号。
+- **删除账号**会同时销毁该账号的全部会话文件，使其立即掉线，不会留下可用的登录态。
+- **重置密码**通过 `password_hash` 重新生成哈希，不存明文。
+- **收藏不展示**：前台收藏存在浏览器 `localStorage`（`shishang-zuiqiang:favorites:v1`），
+  属于纯客户端数据，后台读不到，所以用户表刻意不列收藏数，避免给出错误数字。
+- 用户名唯一性在写入时校验（不区分大小写），冲突返回 `409`。
 
 ## 接口
 
@@ -54,6 +69,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 | `ingredients` | 食材列表，支持 `category`、`keyword` 过滤，附带被引用次数 |
 | `ingredient` | 单个食材详情，附带使用它的菜谱（需 `id`） |
 | `audit` | 数据一致性体检 |
+| `users` | 账号列表（含在线状态、最近活动、是否本人），支持 `keyword` 过滤（传「在线」/「离线」按状态筛） |
 
 ### 写入（POST JSON）
 
@@ -63,6 +79,9 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 | `recipe-delete` | `id` |
 | `ingredient-save` | `id`、`originalId`、`name`、`category`、`season`、`storage`、`pick` |
 | `ingredient-delete` | `id`、可选 `force` |
+| `user-save` | `id`（为空则新建）、`username`、`displayName`、`password`（仅新建时必填） |
+| `user-password` | `id`、`password`（8–72 字符） |
+| `user-delete` | `id`（不能是当前登录账号，否则 `409`） |
 
 `originalId` 用于修改场景；为空表示新增。修改 `id` 时会同步迁移记录。
 
@@ -74,6 +93,8 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 - 菜谱至少 1 个步骤、1 种食材；食材引用必须存在于食材库，且需填写用量。
 - 删除仍被菜谱引用的食材会被拒绝（`409`），并返回引用列表。
 - 菜谱 id 重复返回 `409`。
+- 用户名：3–24 位字母、数字或下划线，不区分大小写唯一；昵称 2–20 字符（按字符计）。
+- 账号密码：8–72 字符；删除当前登录账号返回 `409`。
 
 ## 数据安全
 
@@ -88,4 +109,5 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 - 列表支持分类标签与关键词搜索（输入防抖）。
 - 编辑使用右侧抽屉：表单在左，食材/步骤/贴士可增删行。
 - 食材编辑会显示「正被 N 道菜谱使用」及具体引用，删除前有提示。
+- 用户管理顶部汇总「账号总数 / 当前在线 / 活动会话」，可按全部、在线、离线筛选并搜索用户名或昵称。
 - 全站浅色/深色主题自适应，并支持减少动效偏好。

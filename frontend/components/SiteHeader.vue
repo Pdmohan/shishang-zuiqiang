@@ -6,7 +6,7 @@
         <span>食上最强</span>
       </NuxtLink>
       <nav class="site-nav" aria-label="主导航">
-        <NuxtLink to="/" class="nav-home">
+        <NuxtLink to="/" class="nav-home" :aria-current="route.path === '/' ? 'page' : undefined">
           <UIcon name="i-ri-home-5-line" size="15" />
           首页
         </NuxtLink>

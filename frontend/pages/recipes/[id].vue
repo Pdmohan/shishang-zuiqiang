@@ -54,6 +54,14 @@
           </div>
         </section>
 
+        <RecipeFlavorProfile
+          :taste="recipe.taste"
+          :category="recipe.category"
+          :time="recipe.time"
+          :difficulty="recipe.difficulty"
+          :servings="recipe.servings"
+        />
+
         <div class="layout">
           <section class="panel ingredient-panel">
             <div class="panel-heading">
@@ -223,6 +231,8 @@
               </div>
             </div>
 
+            <CookingTimer :default-minutes="recipe.time" />
+
             <template v-if="recipe.tips?.length">
               <div class="tips-heading">
                 <div>
@@ -248,6 +258,11 @@
             </template>
           </section>
         </div>
+
+        <RecipePairingBoard
+          v-if="pairingRecipe"
+          :base-recipe="pairingRecipe"
+        />
 
         <RelatedRecipes
           :category="recipe.category"
@@ -422,6 +437,18 @@ const favoriteRecipe = computed<FavoriteRecipe | null>(() => recipe.value
       servings: recipe.value.servings,
       taste: recipe.value.taste,
       summary: recipe.value.summary,
+    }
+  : null)
+
+const pairingRecipe = computed(() => recipe.value
+  ? {
+      id: recipe.value.id,
+      name: recipe.value.name,
+      category: recipe.value.category,
+      categoryName: recipe.value.categoryName,
+      difficulty: recipe.value.difficulty,
+      time: recipe.value.time,
+      taste: recipe.value.taste,
     }
   : null)
 

@@ -97,6 +97,7 @@
         </div>
 
         <TasteExplorer :tastes="tasteTiles" :available="recipePool.length > 0" />
+        <MealMatch :recipes="recipePool" />
       </section>
 
       <section id="场景" class="page-shell moments reveal">
@@ -160,10 +161,14 @@
         </div>
       </section>
 
+      <section id="一周" class="page-shell week-section">
+        <WeeklyMenuBoard :recipes="weekRecipes" />
+      </section>
+
       <section id="食材雷达" class="page-shell pantry-section reveal">
         <div class="section-heading">
           <div>
-            <p class="section-kicker"><span class="section-no">04</span> From your pantry</p>
+            <p class="section-kicker"><span class="section-no">06</span> From your pantry</p>
             <h2>冰箱里有什么，就从什么开始</h2>
             <p class="section-description">按食材分类逛一逛，先看看手头的东西能变成哪顿饭。</p>
           </div>
@@ -178,7 +183,7 @@
 
       <section id="拼饭" class="page-shell community reveal">
         <div class="community-text">
-          <p class="section-kicker"><span class="section-no">05</span> Good food, better company</p>
+          <p class="section-kicker"><span class="section-no">07</span> Good food, better company</p>
           <h2>一个人吃饭？不如找个饭搭子。</h2>
           <p>发布拼饭邀请，和同校同学一起发现新口味。</p>
         </div>
@@ -259,6 +264,9 @@ const recipePool = ref<MenuRecipe[]>([])
 const menuRecipes = ref<MenuRecipe[]>(fallbackMenu)
 const stats = ref({ recipes: 0, ingredients: 0, categories: 0 })
 const ingredientCategories = ref<Array<{ id: string, name: string, count: number }>>([])
+const weekRecipes = computed<MenuRecipe[]>(() =>
+  recipePool.value.length ? recipePool.value : fallbackMenu,
+)
 
 const tasteConfigs = [
   {
@@ -711,6 +719,7 @@ onMounted(async () => {
 
 /* Pantry */
 .pantry-section { padding: 0 40px 120px; }
+.week-section { padding: 0 40px 120px; }
 .pantry-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
@@ -799,6 +808,7 @@ onMounted(async () => {
   .recommendations { padding: 80px 20px; }
   .moments { padding: 0 20px 80px; }
   .taste-section,
+  .week-section,
   .pantry-section { padding: 0 20px 80px; }
   .community { margin: 0 20px 80px; padding: 36px 28px; }
   .hero-actions { flex-wrap: wrap; gap: 22px; }

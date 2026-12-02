@@ -657,6 +657,7 @@ import type {
   AdminUser,
   AdminUserSummary,
 } from '~/composables/useAdminApi'
+import type { AuthUser } from '~/composables/useAuth'
 
 type ModuleId = 'overview' | 'recipes' | 'ingredients' | 'users'
 type AuthState = 'checking' | 'denied' | 'ready'
@@ -703,8 +704,8 @@ const userSummary = ref<AdminUserSummary | null>(null)
 const usersLoading = ref(false)
 const userFilter = reactive({ keyword: '', state: '' as '' | 'online' | 'offline' })
 
-const maxRecipeCount = computed(() => Math.max(1, ...(overview.value?.recipesPerCategory ?? []).map(item => item.count)))
-const maxIngredientCount = computed(() => Math.max(1, ...(overview.value?.ingredientsPerCategory ?? []).map(item => item.count)))
+const maxRecipeCount = computed(() => Math.max(1, ...(overview.value?.recipesPerCategory ?? []).map((item: { count: number }) => item.count)))
+const maxIngredientCount = computed(() => Math.max(1, ...(overview.value?.ingredientsPerCategory ?? []).map((item: { count: number }) => item.count)))
 
 const overviewCards = computed(() => {
   const data = overview.value
@@ -718,12 +719,12 @@ const overviewCards = computed(() => {
 })
 
 const ingredientOptions = computed(() => ingredientCategories.value
-  .map(category => ({
+  .map((category: AdminCategory) => ({
     id: category.id,
     name: category.name,
-    items: ingredientLibrary.value.filter(item => item.category === category.id),
+    items: ingredientLibrary.value.filter((item: { category: string }) => item.category === category.id),
   }))
-  .filter(group => group.items.length))
+  .filter((group: { items: unknown[] }) => group.items.length))
 
 function barWidth(count: number, max: number) {
   return `${Math.max(4, Math.round((count / max) * 100))}%`
@@ -735,7 +736,7 @@ function showToast(message: string, type: 'ok' | 'error' = 'ok') {
 }
 
 function ingredientCategoryName(id: string) {
-  return ingredientCategories.value.find(item => item.id === id)?.name ?? id
+  return ingredientCategories.value.find((item: AdminCategory) => item.id === id)?.name ?? id
 }
 
 async function bootstrap() {
@@ -785,7 +786,7 @@ onMounted(async () => {
 })
 
 // 用户在其他标签页登录后再回来，自动恢复后台内容。
-watch(user, (current) => {
+watch(user, (current: AuthUser | null) => {
   if (current && authState.value === 'denied') bootstrap()
 })
 

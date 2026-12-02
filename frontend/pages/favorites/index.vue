@@ -28,10 +28,19 @@
         <p>还没有收藏菜谱。</p>
         <p class="site-muted">在菜谱列表或详情页点击心形按钮，就会出现在这里。</p>
         <NuxtLink to="/recipes" class="site-chip">去逛菜谱</NuxtLink>
+        <FavoriteStarter />
       </div>
 
       <template v-else>
         <FavoriteInsights :favorites="favorites" />
+        <FavoriteMenuComposer :favorites="favorites" />
+        <FavoriteFilters
+          v-model:keyword="favoriteKeyword"
+          v-model:category="favoriteCategory"
+          v-model:taste="favoriteTaste"
+          v-model:sort="favoriteSort"
+          :favorites="favorites"
+        />
         <div class="collection-bar">
           <div>
             <p class="panel-kicker">Your shortlist</p>
@@ -39,9 +48,13 @@
           </div>
           <span>已收藏 {{ favorites.length }} 道菜谱</span>
         </div>
-        <div class="grid">
+        <div v-if="!visibleFavorites.length" class="site-state">
+          没有符合当前条件的收藏。
+          <button type="button" class="site-chip" @click="clearFavoriteFilters">清除筛选</button>
+        </div>
+        <div v-else class="grid">
           <article
-            v-for="(recipe, index) in favorites"
+            v-for="(recipe, index) in visibleFavorites"
             :key="recipe.id"
             class="favorite-card reveal"
             :style="{ '--reveal-delay': `${Math.min(index * 60, 300)}ms` }"
@@ -67,6 +80,41 @@
 
 <script setup lang="ts">
 const { favorites, ready } = useFavorites()
+
+const favoriteKeyword = ref('')
+const favoriteCategory = ref('')
+const favoriteTaste = ref('')
+const favoriteSort = ref('default')
+
+const visibleFavorites = computed(() => {
+  const word = favoriteKeyword.value.toLowerCase()
+  const filtered = favorites.value.filter((recipe) => {
+    const searchable = [recipe.name, recipe.summary, recipe.taste, recipe.categoryName]
+      .join(' ')
+      .toLowerCase()
+
+    return (favoriteCategory.value === '' || recipe.categoryName === favoriteCategory.value)
+      && (favoriteTaste.value === '' || recipe.taste.includes(favoriteTaste.value))
+      && (word === '' || searchable.includes(word))
+  })
+
+  if (favoriteSort.value === 'fastest') {
+    return [...filtered].sort((a, b) => a.time - b.time)
+  }
+
+  if (favoriteSort.value === 'name') {
+    return [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'))
+  }
+
+  return filtered
+})
+
+function clearFavoriteFilters() {
+  favoriteKeyword.value = ''
+  favoriteCategory.value = ''
+  favoriteTaste.value = ''
+  favoriteSort.value = 'default'
+}
 
 const heroStats = computed(() => {
   const categoryCount = new Set(favorites.value.map(recipe => recipe.categoryName)).size
@@ -217,6 +265,10 @@ useHead({ title: '我的收藏 · 食上最强' })
 
 .empty .site-muted {
   font-size: 14px;
+}
+
+.empty :deep(.favorite-starter) {
+  width: 100%;
 }
 
 @media (max-width: 960px) {

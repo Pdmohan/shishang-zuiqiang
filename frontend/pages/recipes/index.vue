@@ -23,6 +23,8 @@
         </template>
       </PageHero>
 
+      <RecipeSpotlight :recipes="spotlightRecipes" />
+
       <MealPlanner :recipes="plannerRecipes" />
 
       <div class="catalog-layout">
@@ -116,6 +118,12 @@
               </button>
             </div>
           </div>
+
+          <RecipeTimePulse
+            :recipes="recipes"
+            :active-max-time="maxTime"
+            @select="selectMaxTime"
+          />
 
           <div class="filter-summary">
             <span>当前 {{ filteredRecipes.length }} 道</span>
@@ -222,6 +230,11 @@ const plannerRecipes = computed(() => recipes.value.map((recipe: RecipeSummary) 
   taste: recipe.taste,
 })))
 
+const spotlightRecipes = computed(() => recipes.value.map((recipe: RecipeSummary) => ({
+  ...recipe,
+  categoryName: categoryName(recipe.category),
+})))
+
 const favoritePayload = (recipe: RecipeSummary): FavoriteRecipe => ({
   id: recipe.id,
   name: recipe.name,
@@ -282,6 +295,10 @@ function resetFilters() {
   keyword.value = ''
   difficulty.value = ''
   maxTime.value = null
+}
+
+function selectMaxTime(value: number | null) {
+  maxTime.value = value
 }
 
 function openRandomRecipe() {

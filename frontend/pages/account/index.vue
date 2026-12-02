@@ -59,6 +59,8 @@
         </section>
 
         <AccountProfilePulse :user="user" :favorites="favorites" />
+        <KitchenPersona :user="user" :favorites="favorites" />
+        <AccountBadges :user="user" :favorites="favorites" />
       </template>
 
       <section v-else class="profile reveal">
@@ -97,6 +99,8 @@
           <p>登录成功后，导航栏会显示你的昵称，账号页也会切换为个人资料。</p>
         </aside>
       </section>
+
+      <AccountStarterTrail v-if="ready && !user" />
     </main>
   </div>
 </template>

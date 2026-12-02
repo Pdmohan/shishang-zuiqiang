@@ -41,6 +41,17 @@ frontend/
 ├── components/TasteExplorer.vue    # 首页口味坐标
 ├── components/IngredientRadar.vue  # 首页食材分类
 ├── components/DailyNote.vue        # 首页轮播小贴士
+├── components/WeeklyMenuBoard.vue  # 首页一周便当灵感
+├── components/RecipeSpotlight.vue  # 菜谱页主厨精选
+├── components/RecipeFlavorProfile.vue # 菜谱详情口味坐标
+├── components/RecipePairingBoard.vue  # 菜谱详情一桌搭配
+├── components/SeasonalHarvest.vue  # 食材页四季菜场
+├── components/IngredientPairingLab.vue # 食材详情同买搭配
+├── components/FavoriteMenuComposer.vue # 收藏页小菜单编辑器
+├── components/FavoriteStarter.vue  # 收藏空状态起步推荐
+├── components/KitchenPersona.vue   # 账号页厨房人格
+├── components/AccountStarterTrail.vue # 游客账号引导
+├── utils/recipeTheme.ts            # 菜系渐变配色
 ├── pages/account/index.vue     # 登录、注册与账号资料
 ├── pages/index.vue             # 校园美食首页
 ├── app.vue
@@ -89,6 +100,8 @@ php -S 127.0.0.1:8000 -t public
 - `app.vue` 为页面切换提供 `page` 过渡，减少页面跳转时的生硬感。
 - 带 `.reveal` 类的内容由根组件统一使用 `IntersectionObserver` 在进入视口时显示，并通过 `--reveal-delay` 做卡片错峰。
 - 首页口味卡、食材卡、三餐卡和小纸条均有独立悬停/轮播动画。
+- 一周便当、主厨精选、口味坐标、四季菜场、收藏菜单和厨房人格都带有独立的切换或错峰动画。
+- 菜谱详情搭配模块会读取菜谱库，按主菜类型自动挑选主食、汤羹与小菜，避免使用不匹配的菜品图片。
 - `prefers-reduced-motion: reduce` 下会关闭入场与轮播动画。
 
 ### 本地缓存与日志

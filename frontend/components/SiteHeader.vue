@@ -1,17 +1,30 @@
 <template>
   <header class="site-header">
     <div class="site-shell">
-      <NuxtLink to="/" class="site-brand">食上最强</NuxtLink>
-      <div class="header-end">
-        <nav class="site-nav" aria-label="主导航">
-          <NuxtLink to="/" class="nav-home">首页</NuxtLink>
-          <NuxtLink to="/recipes" :aria-current="isActive('/recipes') ? 'page' : undefined">菜谱</NuxtLink>
-          <NuxtLink to="/ingredients" :aria-current="isActive('/ingredients') ? 'page' : undefined">食材</NuxtLink>
-          <NuxtLink to="/favorites" :aria-current="isActive('/favorites') ? 'page' : undefined">
-            收藏
-            <span v-if="favorites.length" class="nav-count">{{ favorites.length }}</span>
-          </NuxtLink>
-        </nav>
+      <NuxtLink to="/" class="site-brand">
+        <span class="site-brand-mark">食</span>
+        <span>食上最强</span>
+      </NuxtLink>
+      <nav class="site-nav" aria-label="主导航">
+        <NuxtLink to="/" class="nav-home">
+          <UIcon name="i-ri-home-5-line" size="15" />
+          首页
+        </NuxtLink>
+        <NuxtLink to="/recipes" :aria-current="isActive('/recipes') ? 'page' : undefined">
+          <UIcon name="i-ri-book-open-line" size="15" />
+          菜谱
+        </NuxtLink>
+        <NuxtLink to="/ingredients" :aria-current="isActive('/ingredients') ? 'page' : undefined">
+          <UIcon name="i-ri-leaf-line" size="15" />
+          食材
+        </NuxtLink>
+        <NuxtLink to="/favorites" :aria-current="isActive('/favorites') ? 'page' : undefined">
+          <UIcon name="i-ri-heart-3-line" size="15" />
+          收藏
+          <span v-if="favorites.length" class="nav-count">{{ favorites.length }}</span>
+        </NuxtLink>
+      </nav>
+      <div class="header-actions">
         <ThemeToggle />
         <button
           v-if="!user"
@@ -47,18 +60,11 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
 </script>
 
 <style scoped>
-.header-end {
+.header-actions {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 14px;
   min-width: 0;
-}
-
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
 }
 
 .nav-count {
@@ -69,7 +75,7 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
   place-items: center;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
@@ -109,7 +115,7 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
 }
 
 @media (max-width: 700px) {
-  .header-end {
+  .header-actions {
     gap: 14px;
   }
 
@@ -132,22 +138,35 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
     row-gap: 10px;
   }
 
-  .header-end {
+  .header-actions {
     margin-left: auto;
     gap: 10px;
   }
 
   .site-brand {
-    font-size: 17px;
+    font-size: 16px;
     letter-spacing: 0.04em;
+  }
+
+  .site-brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 13px;
   }
 
   .site-nav {
     order: 3;
     width: 100%;
     justify-content: center;
-    gap: 18px;
+    gap: 8px;
     font-size: 12px;
+  }
+
+  .site-nav a {
+    gap: 4px;
+    padding: 6px;
+    white-space: nowrap;
   }
 }
 </style>

@@ -3,41 +3,55 @@
     <SiteHeader />
 
     <main class="site-shell ingredients-main">
-      <p class="site-eyebrow">Ingredients</p>
-      <h1 class="site-title">食材</h1>
-      <p class="site-lead">选择一种食材，查看它的挑选与储存要点，以及能做出哪些菜。</p>
+      <PageHero
+        eyebrow="Ingredients"
+        title="食材"
+        lead="选择一种食材，查看它的挑选与储存要点，以及能做出哪些菜。"
+        icon="i-ri-leaf-line"
+        :images="['/images/food-chicken.jpg', '/images/food-dessert.jpg', '/images/food-noodle.jpg']"
+        :stats="heroStats"
+      />
 
-      <div class="toolbar">
-        <div class="chips" role="group" aria-label="食材分类">
-          <button
-            type="button"
-            class="site-chip"
-            :aria-pressed="category === ''"
-            @click="category = ''"
-          >
-            全部
-          </button>
-          <button
-            v-for="item in categories"
-            :key="item.id"
-            type="button"
-            class="site-chip"
-            :aria-pressed="category === item.id"
-            @click="category = item.id"
-          >
-            {{ item.name }}
-          </button>
+      <section class="browser-shell reveal">
+        <div class="browse-head">
+          <div>
+            <p class="panel-kicker">Seasonal pantry</p>
+            <h2>按食材逛一逛</h2>
+          </div>
+          <span class="result-note">{{ filtered.length }} 种食材</span>
         </div>
-        <input
-          v-model.trim="keyword"
-          type="search"
-          class="search"
-          placeholder="搜索食材"
-          aria-label="搜索食材"
-        >
-      </div>
 
-      <div class="layout reveal">
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="食材分类">
+            <button
+              type="button"
+              class="site-chip"
+              :aria-pressed="category === ''"
+              @click="category = ''"
+            >
+              全部
+            </button>
+            <button
+              v-for="item in categories"
+              :key="item.id"
+              type="button"
+              class="site-chip"
+              :aria-pressed="category === item.id"
+              @click="category = item.id"
+            >
+              {{ item.name }}
+            </button>
+          </div>
+          <input
+            v-model.trim="keyword"
+            type="search"
+            class="search"
+            placeholder="搜索食材"
+            aria-label="搜索食材"
+          >
+        </div>
+
+        <div class="layout">
         <aside class="list" aria-label="食材列表">
           <div v-if="listPending" class="site-state">加载中…</div>
           <div v-else-if="listError" class="site-state">食材暂时无法加载，请确认后端服务已启动。</div>
@@ -57,7 +71,24 @@
         </aside>
 
         <section class="detail" aria-live="polite">
-          <div v-if="!selectedId" class="site-state">从左侧选择一种食材。</div>
+          <div v-if="!selectedId" class="detail-empty">
+            <span class="detail-empty-icon">
+              <UIcon name="i-ri-leaf-line" size="28" />
+            </span>
+            <p class="panel-kicker">Start from an ingredient</p>
+            <h2>从左侧挑一种食材</h2>
+            <p class="site-muted">查看当季、储存和挑选建议，以及它能变成哪些菜。</p>
+            <div class="quick-picks">
+              <NuxtLink
+                v-for="item in filtered.slice(0, 4)"
+                :key="item.id"
+                :to="{ path: '/ingredients', query: { id: item.id } }"
+                class="site-chip"
+              >
+                {{ item.name }}
+              </NuxtLink>
+            </div>
+          </div>
           <div v-else-if="detailPending" class="site-state">加载中…</div>
           <div v-else-if="!detail" class="site-state">没有找到这种食材。</div>
 
@@ -102,7 +133,8 @@
             </template>
           </template>
         </section>
-      </div>
+        </div>
+      </section>
     </main>
   </div>
 </template>
@@ -180,6 +212,12 @@ const filtered = computed<IngredientItem[]>(() => {
   )
 })
 
+const heroStats = computed(() => [
+  { value: list.value?.data.length || '—', label: '种食材' },
+  { value: categories.value.length || '—', label: '个分类' },
+  { value: filtered.value.length || '—', label: '当前匹配' },
+])
+
 const detail = computed<IngredientDetail | null>(() => detailData.value ?? null)
 const mainRecipes = computed(() => detail.value?.recipes.filter((item: IngredientRecipe) => item.role === 'main') ?? [])
 const seasoningRecipes = computed(() => detail.value?.recipes.filter((item: IngredientRecipe) => item.role !== 'main') ?? [])
@@ -189,8 +227,48 @@ useHead({ title: '食材 · 食上最强' })
 
 <style scoped>
 .ingredients-main {
-  padding-top: 72px;
+  padding-top: 0;
   padding-bottom: 120px;
+}
+
+.browser-shell {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background:
+    radial-gradient(420px 220px at 100% 0%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 75%),
+    var(--surface-soft);
+}
+
+.browse-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-kicker {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.browse-head h2 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+}
+
+.result-note {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .toolbar {
@@ -199,7 +277,7 @@ useHead({ title: '食材 · 食上最强' })
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 40px 0 32px;
+  margin-bottom: 24px;
 }
 
 .chips {
@@ -232,7 +310,7 @@ useHead({ title: '食材 · 食上最强' })
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 48px;
+  gap: 38px;
   align-items: start;
 }
 
@@ -282,6 +360,45 @@ useHead({ title: '食材 · 食上最强' })
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--surface-soft);
+}
+
+.detail-empty {
+  display: grid;
+  min-height: 320px;
+  align-content: center;
+  justify-items: start;
+  gap: 10px;
+  padding: 18px;
+}
+
+.detail-empty-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 8px;
+  place-items: center;
+  border-radius: 17px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.detail-empty h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+.detail-empty p {
+  margin: 0;
+  max-width: 420px;
+  line-height: 1.7;
+}
+
+.quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .detail-title {
@@ -363,9 +480,23 @@ useHead({ title: '食材 · 食上最强' })
   .list {
     max-height: none;
   }
+
+  .browser-shell {
+    padding: 22px;
+  }
 }
 
 @media (max-width: 560px) {
+  .browse-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .browser-shell {
+    padding: 18px;
+  }
+
   .detail {
     padding: 24px;
   }

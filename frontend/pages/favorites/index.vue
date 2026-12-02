@@ -3,20 +3,41 @@
     <SiteHeader />
 
     <main class="site-shell favorites-main">
-      <p class="site-eyebrow">Saved recipes</p>
-      <h1 class="site-title">我的收藏</h1>
-      <p class="site-lead">收藏喜欢的菜，下次不知道吃什么时，从这里开始。</p>
+      <PageHero
+        eyebrow="Saved recipes"
+        title="我的收藏"
+        lead="收藏喜欢的菜，下次不知道吃什么时，从这里开始。"
+        icon="i-ri-heart-3-line"
+        :images="['/images/food-dessert.jpg', '/images/food-noodle.jpg', '/images/food-chicken.jpg']"
+        :stats="heroStats"
+      >
+        <template #actions>
+          <NuxtLink to="/recipes" class="hero-action secondary">
+            <UIcon name="i-ri-book-open-line" size="17" />
+            继续逛菜谱
+          </NuxtLink>
+        </template>
+      </PageHero>
 
       <div v-if="!ready" class="site-state">正在读取收藏…</div>
 
       <div v-else-if="!favorites.length" class="empty">
+        <span class="empty-icon">
+          <UIcon name="i-ri-heart-3-line" size="30" />
+        </span>
         <p>还没有收藏菜谱。</p>
         <p class="site-muted">在菜谱列表或详情页点击心形按钮，就会出现在这里。</p>
         <NuxtLink to="/recipes" class="site-chip">去逛菜谱</NuxtLink>
       </div>
 
       <template v-else>
-        <p class="favorite-count">已收藏 {{ favorites.length }} 道菜谱</p>
+        <div class="collection-bar">
+          <div>
+            <p class="panel-kicker">Your shortlist</p>
+            <h2>随时可以开饭</h2>
+          </div>
+          <span>已收藏 {{ favorites.length }} 道菜谱</span>
+        </div>
         <div class="grid">
           <article
             v-for="(recipe, index) in favorites"
@@ -46,6 +67,19 @@
 <script setup lang="ts">
 const { favorites, ready } = useFavorites()
 
+const heroStats = computed(() => {
+  const categoryCount = new Set(favorites.value.map(recipe => recipe.categoryName)).size
+  const quickest = favorites.value.length
+    ? Math.min(...favorites.value.map(recipe => recipe.time))
+    : '—'
+
+  return [
+    { value: favorites.value.length || '—', label: '道收藏' },
+    { value: categoryCount || '—', label: '个分类' },
+    { value: quickest, label: '分钟最快' },
+  ]
+})
+
 const difficultyText: Record<string, string> = {
   easy: '新手友好',
   medium: '需要些功夫',
@@ -57,15 +91,62 @@ useHead({ title: '我的收藏 · 食上最强' })
 
 <style scoped>
 .favorites-main {
-  padding-top: 72px;
+  padding-top: 0;
   padding-bottom: 120px;
 }
 
-.favorite-count {
-  margin: 40px 0 20px;
-  color: var(--muted);
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
   font-size: 13px;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-action:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.collection-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-kicker {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.collection-bar h2 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+}
+
+.collection-bar > span {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .grid {
@@ -108,11 +189,24 @@ useHead({ title: '我的收藏 · 食上最强' })
   display: grid;
   justify-items: start;
   gap: 12px;
-  margin-top: 56px;
+  margin-top: 10px;
   padding: 44px;
   border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--surface-soft);
+  border-radius: 24px;
+  background:
+    radial-gradient(320px 200px at 0% 0%, var(--gold-soft), transparent 72%),
+    var(--surface-soft);
+}
+
+.empty-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 8px;
+  place-items: center;
+  border-radius: 17px;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .empty p {
@@ -132,7 +226,6 @@ useHead({ title: '我的收藏 · 食上最强' })
 
 @media (max-width: 640px) {
   .favorites-main {
-    padding-top: 48px;
     padding-bottom: 80px;
   }
 
@@ -142,6 +235,12 @@ useHead({ title: '我的收藏 · 食上最强' })
 
   .empty {
     padding: 28px;
+  }
+
+  .collection-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 }
 </style>

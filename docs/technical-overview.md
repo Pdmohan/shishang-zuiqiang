@@ -45,6 +45,7 @@ frontend/
 ├── components/RecipeSpotlight.vue  # 菜谱页主厨精选
 ├── components/RecipeFlavorProfile.vue # 菜谱详情口味坐标
 ├── components/RecipePairingBoard.vue  # 菜谱详情一桌搭配
+├── components/RecipeServingScaler.vue # 菜谱详情人数与用量换算
 ├── components/SeasonalHarvest.vue  # 食材页四季菜场
 ├── components/IngredientPairingLab.vue # 食材详情同买搭配
 ├── components/FavoriteMenuComposer.vue # 收藏页小菜单编辑器
@@ -52,6 +53,7 @@ frontend/
 ├── components/KitchenPersona.vue   # 账号页厨房人格
 ├── components/AccountStarterTrail.vue # 游客账号引导
 ├── utils/recipeTheme.ts            # 菜系渐变配色
+├── utils/ingredientAmount.ts       # 食材用量按人数换算
 ├── pages/account/index.vue     # 登录、注册与账号资料
 ├── pages/index.vue             # 校园美食首页
 ├── app.vue
@@ -102,6 +104,7 @@ php -S 127.0.0.1:8000 -t public
 - 首页口味卡、食材卡、三餐卡和小纸条均有独立悬停/轮播动画。
 - 一周便当、主厨精选、口味坐标、四季菜场、收藏菜单和厨房人格都带有独立的切换或错峰动画。
 - 菜谱详情搭配模块会读取菜谱库，按主菜类型自动挑选主食、汤羹与小菜，避免使用不匹配的菜品图片。
+- 菜谱详情人数步进器会在 1–20 人份之间换算数字用量，克数、毫升和勺数等会同步更新，`适量 / 少许` 保持原样。
 - `prefers-reduced-motion: reduce` 下会关闭入场与轮播动画。
 
 ### 本地缓存与日志

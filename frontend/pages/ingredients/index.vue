@@ -37,7 +37,7 @@
         >
       </div>
 
-      <div class="layout">
+      <div class="layout reveal">
         <aside class="list" aria-label="食材列表">
           <div v-if="listPending" class="site-state">加载中…</div>
           <div v-else-if="listError" class="site-state">食材暂时无法加载，请确认后端服务已启动。</div>
@@ -148,7 +148,7 @@ interface IngredientResponse {
 const route = useRoute()
 const config = useRuntimeConfig()
 
-const category = ref('')
+const category = ref(typeof route.query.category === 'string' ? route.query.category : '')
 const keyword = ref('')
 const selectedId = computed(() => (typeof route.query.id === 'string' ? route.query.id : ''))
 

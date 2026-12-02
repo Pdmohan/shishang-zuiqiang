@@ -98,9 +98,10 @@
       <div v-else class="grid">
         <p class="result-count">共 {{ filteredRecipes.length }} 道菜谱</p>
         <article
-          v-for="recipe in filteredRecipes"
+          v-for="(recipe, index) in filteredRecipes"
           :key="recipe.id"
-          class="recipe-card"
+          class="recipe-card reveal"
+          :style="{ '--reveal-delay': `${Math.min(index * 45, 315)}ms` }"
         >
           <NuxtLink
             :to="`/recipes/${recipe.id}`"
@@ -152,7 +153,7 @@ interface RecipeList {
 const config = useRuntimeConfig()
 const route = useRoute()
 const category = ref(typeof route.query.category === 'string' ? route.query.category : '')
-const keyword = ref('')
+const keyword = ref(typeof route.query.q === 'string' ? route.query.q : '')
 const difficulty = ref('')
 const maxTime = ref<number | null>(null)
 

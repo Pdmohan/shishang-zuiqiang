@@ -19,9 +19,10 @@
         <p class="favorite-count">已收藏 {{ favorites.length }} 道菜谱</p>
         <div class="grid">
           <article
-            v-for="recipe in favorites"
+            v-for="(recipe, index) in favorites"
             :key="recipe.id"
-            class="favorite-card"
+            class="favorite-card reveal"
+            :style="{ '--reveal-delay': `${Math.min(index * 60, 300)}ms` }"
           >
             <NuxtLink :to="`/recipes/${recipe.id}`" class="site-card">
               <span class="card-category">{{ recipe.categoryName }}</span>

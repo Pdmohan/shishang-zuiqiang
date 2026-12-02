@@ -11,10 +11,11 @@
 
       <section v-else-if="user" class="profile reveal">
         <div class="profile-card">
-          <div class="avatar" aria-hidden="true">{{ initial }}</div>
+          <UserAvatar :emoji="user.avatarEmoji" :color="user.avatarColor" :size="76" />
           <p class="profile-kicker">Signed in</p>
           <h2>{{ user.displayName }}</h2>
           <p class="username">@{{ user.username }}</p>
+          <p class="bio">{{ user.bio || '还没有写个性签名，可以在右侧设置。' }}</p>
 
           <dl class="profile-facts">
             <div>
@@ -24,6 +25,14 @@
             <div>
               <dt>收藏菜谱</dt>
               <dd>{{ favorites.length }} 道</dd>
+            </div>
+            <div>
+              <dt>口味偏好</dt>
+              <dd>{{ user.preferences.taste || '未设置' }}</dd>
+            </div>
+            <div>
+              <dt>常用耗时</dt>
+              <dd>{{ user.preferences.maxTime ? `${user.preferences.maxTime} 分钟内` : '不限' }}</dd>
             </div>
             <div>
               <dt>账号状态</dt>
@@ -45,12 +54,7 @@
           <p v-if="error" class="form-message is-error">{{ error }}</p>
         </div>
 
-        <aside class="account-note">
-          <UIcon name="i-ri-shield-check-line" size="26" />
-          <h3>账号安全</h3>
-          <p>密码使用 PHP `password_hash` 加密保存，不会以明文写入文件。当前会话通过 HttpOnly Cookie 维持。</p>
-          <p>这是比赛演示阶段的轻量账号系统，正式部署前应改用数据库、HTTPS、登录限流和 CSRF 防护。</p>
-        </aside>
+        <ProfileSettings :user="user" />
       </section>
 
       <section v-else class="profile reveal">
@@ -98,8 +102,6 @@ const { user, ready, pending, error, logout } = useAuth()
 const { favorites } = useFavorites()
 const { openAuthModal } = useAuthModal()
 
-const initial = computed(() => user.value?.displayName.slice(0, 1).toUpperCase() ?? '食')
-
 const joinedAt = computed(() => {
   if (!user.value?.createdAt) return '刚刚加入'
 
@@ -125,10 +127,10 @@ useHead({ title: '我的账号 · 食上最强' })
 
 .profile {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 24px;
   margin-top: 48px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .profile-card,
@@ -141,7 +143,11 @@ useHead({ title: '我的账号 · 食上最强' })
     var(--surface-soft);
 }
 
-.avatar,
+.profile-card {
+  position: sticky;
+  top: 92px;
+}
+
 .guest-icon {
   display: grid;
   width: 76px;
@@ -151,11 +157,6 @@ useHead({ title: '我的账号 · 食上最强' })
   border-radius: 22px;
   background: var(--accent);
   color: var(--on-accent);
-}
-
-.avatar {
-  font-size: 34px;
-  font-weight: 800;
 }
 
 .profile-kicker {
@@ -178,6 +179,13 @@ useHead({ title: '我的账号 · 食上最强' })
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+.bio {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .profile-facts {
@@ -328,6 +336,10 @@ useHead({ title: '我的账号 · 食上最强' })
 @media (max-width: 900px) {
   .profile {
     grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    position: static;
   }
 }
 

@@ -24,42 +24,196 @@
         </div>
 
         <div class="layout">
-          <section class="panel">
-            <h2 class="panel-title">食材</h2>
-            <div class="ingredient-group">
-              <h3 class="group-label">主料</h3>
-              <ul class="ingredient-list">
-                <li v-for="item in mainIngredients" :key="item.id">
-                  <NuxtLink :to="`/ingredients?id=${item.id}`" class="site-link">{{ item.name }}</NuxtLink>
-                  <span class="site-muted">{{ item.amount }}</span>
-                </li>
-              </ul>
+          <section class="panel ingredient-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">Mise en place</p>
+                <h2 class="panel-title">备料清单</h2>
+              </div>
+              <button
+                type="button"
+                class="prep-toggle"
+                :disabled="!totalIngredients"
+                @click="toggleAllPrep"
+              >
+                <UIcon :name="allChecked ? 'i-ri-refresh-line' : 'i-ri-check-double-line'" size="15" />
+                {{ allChecked ? '重置' : '全部备齐' }}
+              </button>
             </div>
+
+            <p class="prep-summary" aria-live="polite">
+              已备好 <strong>{{ checkedCount }}</strong> / {{ totalIngredients }} 种食材
+            </p>
+            <div class="prep-progress" aria-hidden="true">
+              <span :style="{ width: `${prepProgress}%` }" />
+            </div>
+
             <div class="ingredient-group">
-              <h3 class="group-label">辅料与调味</h3>
-              <ul class="ingredient-list">
-                <li v-for="item in seasoningIngredients" :key="item.id">
-                  <NuxtLink :to="`/ingredients?id=${item.id}`" class="site-link">{{ item.name }}</NuxtLink>
-                  <span class="site-muted">{{ item.amount }}</span>
-                </li>
-              </ul>
+              <div class="group-head">
+                <h3>主料</h3>
+                <span>{{ mainIngredients.length }} 种</span>
+              </div>
+              <div class="ingredient-list" role="list">
+                <div
+                  v-for="(item, index) in mainIngredients"
+                  :key="item.id"
+                  class="ingredient-row"
+                  :class="{ checked: isChecked(item.id) }"
+                  :style="{ '--row-delay': `${Math.min(index * 35, 280)}ms` }"
+                  role="listitem"
+                >
+                  <button
+                    type="button"
+                    class="ingredient-toggle"
+                    :aria-pressed="isChecked(item.id)"
+                    @click="toggleIngredient(item.id)"
+                  >
+                    <span class="ingredient-check">
+                      <UIcon v-if="isChecked(item.id)" name="i-ri-check-line" size="13" />
+                    </span>
+                    <span class="ingredient-icon">
+                      <UIcon :name="categoryInfo(item.category).icon" size="16" />
+                    </span>
+                    <span class="ingredient-copy">
+                      <strong>{{ item.name }}</strong>
+                      <small>{{ categoryInfo(item.category).name }}</small>
+                    </span>
+                    <span class="ingredient-amount">{{ item.amount }}</span>
+                  </button>
+                  <NuxtLink
+                    :to="`/ingredients?id=${item.id}`"
+                    class="ingredient-detail"
+                    :aria-label="`查看${item.name}食材详情`"
+                  >
+                    <UIcon name="i-ri-arrow-right-up-line" size="15" />
+                  </NuxtLink>
+                </div>
+              </div>
+            </div>
+
+            <div class="ingredient-group">
+              <div class="group-head">
+                <h3>辅料与调味</h3>
+                <span>{{ seasoningIngredients.length }} 种</span>
+              </div>
+              <div class="ingredient-list" role="list">
+                <div
+                  v-for="(item, index) in seasoningIngredients"
+                  :key="item.id"
+                  class="ingredient-row"
+                  :class="{ checked: isChecked(item.id) }"
+                  :style="{ '--row-delay': `${Math.min((mainIngredients.length + index) * 35, 480)}ms` }"
+                  role="listitem"
+                >
+                  <button
+                    type="button"
+                    class="ingredient-toggle"
+                    :aria-pressed="isChecked(item.id)"
+                    @click="toggleIngredient(item.id)"
+                  >
+                    <span class="ingredient-check">
+                      <UIcon v-if="isChecked(item.id)" name="i-ri-check-line" size="13" />
+                    </span>
+                    <span class="ingredient-icon">
+                      <UIcon :name="categoryInfo(item.category).icon" size="16" />
+                    </span>
+                    <span class="ingredient-copy">
+                      <strong>{{ item.name }}</strong>
+                      <small>{{ categoryInfo(item.category).name }}</small>
+                    </span>
+                    <span class="ingredient-amount">{{ item.amount }}</span>
+                  </button>
+                  <NuxtLink
+                    :to="`/ingredients?id=${item.id}`"
+                    class="ingredient-detail"
+                    :aria-label="`查看${item.name}食材详情`"
+                  >
+                    <UIcon name="i-ri-arrow-right-up-line" size="15" />
+                  </NuxtLink>
+                </div>
+              </div>
             </div>
           </section>
 
           <section class="panel">
-            <h2 class="panel-title">做法</h2>
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">Method</p>
+                <h2 class="panel-title">做法</h2>
+              </div>
+              <button
+                type="button"
+                class="prep-toggle"
+                @click="toggleAllSteps"
+              >
+                <UIcon :name="allStepsDone ? 'i-ri-refresh-line' : 'i-ri-check-double-line'" size="15" />
+                {{ allStepsDone ? '重置' : '全部完成' }}
+              </button>
+            </div>
+
+            <p class="method-summary" aria-live="polite">
+              已完成 <strong>{{ completedStepCount }}</strong> / {{ recipe.steps.length }} 步
+            </p>
+            <div class="method-progress" aria-hidden="true">
+              <span :style="{ width: `${stepProgress}%` }" />
+            </div>
+
             <ol class="steps">
-              <li v-for="(step, index) in recipe.steps" :key="index">
-                <span class="step-no">{{ String(index + 1).padStart(2, '0') }}</span>
-                <p>{{ step }}</p>
+              <li
+                v-for="(step, index) in recipe.steps"
+                :key="index"
+                class="step-row"
+                :class="{ complete: isStepDone(index) }"
+                :style="{ '--step-delay': `${Math.min(index * 55, 330)}ms` }"
+              >
+                <button
+                  type="button"
+                  class="step-toggle"
+                  :aria-pressed="isStepDone(index)"
+                  @click="toggleStep(index)"
+                >
+                  <span class="step-no">{{ String(index + 1).padStart(2, '0') }}</span>
+                  <span class="step-copy">
+                    <small>Step {{ String(index + 1).padStart(2, '0') }}</small>
+                    <p>{{ step }}</p>
+                  </span>
+                  <span class="step-check">
+                    <UIcon v-if="isStepDone(index)" name="i-ri-check-line" size="14" />
+                  </span>
+                </button>
               </li>
             </ol>
 
+            <div class="finish-note" :class="{ done: allStepsDone }">
+              <UIcon :name="allStepsDone ? 'i-ri-restaurant-2-line' : 'i-ri-fire-line'" size="20" />
+              <div>
+                <strong>{{ allStepsDone ? '可以上桌了' : '慢慢来，火候最重要' }}</strong>
+                <p>{{ allStepsDone ? '全部步骤完成，趁热装盘，开饭。' : '每完成一步就点一下，进度会自动记录。' }}</p>
+              </div>
+            </div>
+
             <template v-if="recipe.tips?.length">
-              <h2 class="panel-title tips-title">小贴士</h2>
-              <ul class="tips">
-                <li v-for="tip in recipe.tips" :key="tip">{{ tip }}</li>
-              </ul>
+              <div class="tips-heading">
+                <div>
+                  <p class="panel-kicker">Kitchen notes</p>
+                  <h2 class="panel-title">小贴士</h2>
+                </div>
+                <span class="tip-count">{{ recipe.tips.length }} 条</span>
+              </div>
+              <div class="tip-grid">
+                <article
+                  v-for="(tip, index) in recipe.tips"
+                  :key="tip"
+                  class="tip-card"
+                  :style="{ '--tip-delay': `${index * 70}ms` }"
+                >
+                  <span class="tip-icon">
+                    <UIcon name="i-ri-lightbulb-flash-line" size="17" />
+                  </span>
+                  <p>{{ tip }}</p>
+                  <small>{{ String(index + 1).padStart(2, '0') }}</small>
+                </article>
+              </div>
             </template>
           </section>
         </div>
@@ -114,6 +268,81 @@ const { data, pending } = await useAsyncData(
 const recipe = computed<RecipeDetail | null>(() => data.value ?? null)
 const mainIngredients = computed(() => recipe.value?.ingredients.filter((item: RecipeIngredient) => item.role === 'main') ?? [])
 const seasoningIngredients = computed(() => recipe.value?.ingredients.filter((item: RecipeIngredient) => item.role !== 'main') ?? [])
+const checkedIngredients = ref<string[]>([])
+const completedSteps = ref<number[]>([])
+
+const totalIngredients = computed(() => recipe.value?.ingredients.length ?? 0)
+const checkedCount = computed(() =>
+  recipe.value?.ingredients.filter((item: RecipeIngredient) => checkedIngredients.value.includes(item.id)).length ?? 0,
+)
+const allChecked = computed(() => totalIngredients.value > 0 && checkedCount.value === totalIngredients.value)
+const prepProgress = computed(() =>
+  totalIngredients.value === 0 ? 0 : Math.round((checkedCount.value / totalIngredients.value) * 100),
+)
+const totalSteps = computed(() => recipe.value?.steps.length ?? 0)
+const completedStepCount = computed(() =>
+  completedSteps.value.filter((index: number) => index >= 0 && index < totalSteps.value).length,
+)
+const allStepsDone = computed(() => totalSteps.value > 0 && completedStepCount.value === totalSteps.value)
+const stepProgress = computed(() =>
+  totalSteps.value === 0 ? 0 : Math.round((completedStepCount.value / totalSteps.value) * 100),
+)
+
+const ingredientCategoryMap: Record<string, { name: string, icon: string }> = {
+  meat: { name: '肉类', icon: 'i-ri-restaurant-line' },
+  seafood: { name: '水产', icon: 'i-ri-water-flash-line' },
+  veg: { name: '蔬菜', icon: 'i-ri-leaf-line' },
+  fungi: { name: '菌菇', icon: 'i-ri-plant-line' },
+  soy: { name: '豆蛋奶', icon: 'i-ri-seedling-line' },
+  grain: { name: '谷物主食', icon: 'i-ri-bread-line' },
+  fruit: { name: '水果', icon: 'i-ri-apple-line' },
+  dry: { name: '干货', icon: 'i-ri-archive-line' },
+  season: { name: '调味料', icon: 'i-ri-flask-line' },
+  sweet: { name: '糖与烘焙', icon: 'i-ri-cake-3-line' },
+}
+
+function categoryInfo(category: string | null) {
+  return category && ingredientCategoryMap[category]
+    ? ingredientCategoryMap[category]
+    : { name: '食材', icon: 'i-ri-bowl-line' }
+}
+
+function isChecked(id: string): boolean {
+  return checkedIngredients.value.includes(id)
+}
+
+function toggleIngredient(id: string) {
+  checkedIngredients.value = isChecked(id)
+    ? checkedIngredients.value.filter((itemId: string) => itemId !== id)
+    : [...checkedIngredients.value, id]
+}
+
+function toggleAllPrep() {
+  checkedIngredients.value = allChecked.value
+    ? []
+    : recipe.value?.ingredients.map((item: RecipeIngredient) => item.id) ?? []
+}
+
+function isStepDone(index: number): boolean {
+  return completedSteps.value.includes(index)
+}
+
+function toggleStep(index: number) {
+  completedSteps.value = isStepDone(index)
+    ? completedSteps.value.filter((stepIndex: number) => stepIndex !== index)
+    : [...completedSteps.value, index]
+}
+
+function toggleAllSteps() {
+  completedSteps.value = allStepsDone.value
+    ? []
+    : Array.from({ length: totalSteps.value }, (_, index) => index)
+}
+
+watch(id, () => {
+  checkedIngredients.value = []
+  completedSteps.value = []
+})
 
 const categoryName = computed(() => recipe.value?.categoryName ?? '')
 const favoriteRecipe = computed<FavoriteRecipe | null>(() => recipe.value
@@ -166,86 +395,613 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 48px;
-  margin-top: 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+  gap: 24px;
+  margin-top: 40px;
+  align-items: start;
+}
+
+.panel {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface-soft);
+}
+
+.ingredient-panel {
+  position: sticky;
+  top: 92px;
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+  background:
+    radial-gradient(320px 220px at 0% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%),
+    var(--surface-soft);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.panel-kicker {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.08em;
 }
 
 .panel-title {
-  margin: 0 0 20px;
-  font-size: 20px;
+  margin: 0;
+  font-size: 22px;
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-.tips-title {
-  margin-top: 40px;
+.prep-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.prep-toggle:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.prep-toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.prep-summary {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.prep-summary strong {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.prep-progress {
+  height: 4px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.prep-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  transition: width 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .ingredient-group + .ingredient-group {
-  margin-top: 28px;
+  margin-top: 26px;
 }
 
-.group-label {
-  margin: 0 0 12px;
-  color: var(--muted);
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.group-head h3 {
+  margin: 0;
+  color: var(--text);
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.group-head span {
+  color: var(--muted);
+  font-size: 10px;
 }
 
 .ingredient-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  display: grid;
+  gap: 7px;
 }
 
-.ingredient-list li {
+.ingredient-row {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    border-color 0.22s ease,
+    background 0.22s ease,
+    transform 0.22s ease;
+  animation: ingredient-row-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--row-delay, 0ms);
+}
+
+.ingredient-row:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  transform: translateX(2px);
+}
+
+.ingredient-row.checked {
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.ingredient-toggle {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 22px 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px 8px 10px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ingredient-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ingredient-check {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--on-accent);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.ingredient-row.checked .ingredient-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: scale(1.04);
+}
+
+.ingredient-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--accent);
+  transition: opacity 0.22s ease;
+}
+
+.ingredient-row.checked .ingredient-icon {
+  opacity: 0.58;
+}
+
+.ingredient-copy {
+  display: grid;
+  min-width: 0;
+}
+
+.ingredient-copy strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.22s ease, text-decoration-color 0.22s ease;
+}
+
+.ingredient-copy small {
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ingredient-row.checked .ingredient-copy strong {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.ingredient-amount {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ingredient-detail {
+  display: grid;
+  width: 34px;
+  flex: none;
+  place-items: center;
+  border-left: 1px solid var(--line);
+  color: var(--faint);
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.ingredient-detail:hover {
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.method-summary {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.method-summary strong {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.method-progress {
+  height: 4px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.method-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), var(--accent));
+  transition: width 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .steps {
+  display: grid;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.steps li {
-  display: flex;
-  gap: 20px;
-  padding: 0 0 24px;
+.step-row {
+  animation: step-row-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--step-delay, 0ms);
+}
+
+.step-toggle {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 24px;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.22s ease,
+    background 0.22s ease,
+    transform 0.22s ease;
+}
+
+.step-toggle:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  transform: translateX(2px);
+}
+
+.step-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.step-row.complete .step-toggle {
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
 }
 
 .step-no {
-  flex: none;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
   color: var(--accent);
   font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
   font-style: italic;
-  font-size: 18px;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
-.steps p {
+.step-row.complete .step-no {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.step-copy {
+  display: grid;
+  min-width: 0;
+}
+
+.step-copy small {
+  color: var(--faint);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.step-copy p {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.75;
+  transition: color 0.22s ease;
+}
+
+.step-row.complete .step-copy p {
+  color: var(--muted);
+}
+
+.step-check {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  margin-top: 6px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--on-accent);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.step-row.complete .step-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: scale(1.05);
+}
+
+.finish-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.finish-note > :deep(.iconify) {
+  flex: none;
+  margin-top: 1px;
+  color: var(--gold);
+}
+
+.finish-note strong {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.finish-note p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.finish-note.done {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-soft));
+}
+
+.finish-note.done > :deep(.iconify) {
+  color: var(--accent);
+}
+
+.tips-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 36px 0 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.tip-count {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 9px;
+}
+
+.tip-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: border-color 0.22s ease, transform 0.22s ease, background 0.22s ease;
+  animation: tip-card-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--tip-delay, 0ms);
+}
+
+.tip-card:hover {
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.tip-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.tip-card p {
   margin: 0;
   color: var(--text-soft);
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.7;
 }
 
-.tips {
-  margin: 0;
-  padding-left: 20px;
-  color: var(--muted);
-  line-height: 1.8;
+.tip-card small {
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  color: var(--faint);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-style: italic;
 }
 
-@media (max-width: 800px) {
+@keyframes ingredient-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes step-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tip-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 20px;
+  }
+
+  .ingredient-panel {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 20px;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+  }
+
+  .ingredient-toggle {
+    grid-template-columns: 21px 28px minmax(0, 1fr) auto;
+    gap: 7px;
+    padding-left: 8px;
+  }
+
+  .ingredient-copy strong {
+    font-size: 13px;
+  }
+
+  .ingredient-detail {
+    width: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ingredient-row,
+  .prep-progress span,
+  .method-progress span,
+  .ingredient-check,
+  .ingredient-copy strong,
+  .step-row,
+  .step-toggle,
+  .step-no,
+  .step-check,
+  .step-copy p,
+  .finish-note,
+  .tip-card {
+    animation: none;
+    transition: none;
   }
 }
 </style>

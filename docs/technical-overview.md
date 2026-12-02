@@ -79,6 +79,7 @@ php -S 127.0.0.1:8000 -t public
 - `app.vue` 为页面切换提供 `page` 过渡，减少页面跳转时的生硬感。
 - 带 `.reveal` 类的内容由根组件统一使用 `IntersectionObserver` 在进入视口时显示，并通过 `--reveal-delay` 做卡片错峰。
 - 首页口味卡、食材卡、三餐卡和小纸条均有独立悬停/轮播动画。
+- 页脚品牌 banner 在悬停/指针移动时触发切片错位与绿色缺口故障动画。
 - `prefers-reduced-motion: reduce` 下会关闭入场与轮播动画。
 
 ### 本地缓存与日志

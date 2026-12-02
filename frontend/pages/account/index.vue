@@ -5,7 +5,7 @@
     <main class="site-shell account-main">
       <p class="site-eyebrow">Account</p>
       <h1 class="site-title">我的账号</h1>
-      <p class="site-lead">登录后可以识别你的身份，也为后续收藏同步、评价和拼饭功能打好基础。</p>
+      <p class="site-lead">登录后可以识别你的身份，也为收藏同步、评价和拼饭功能打好基础。</p>
 
       <div v-if="!ready" class="site-state">正在读取账号状态…</div>
 
@@ -53,193 +53,50 @@
         </aside>
       </section>
 
-      <section v-else class="auth-layout reveal">
-        <aside class="auth-intro">
-          <div class="intro-icon">
-            <UIcon :name="mode === 'login' ? 'i-ri-login-box-line' : 'i-ri-user-add-line'" size="30" />
+      <section v-else class="profile reveal">
+        <div class="guest-card">
+          <div class="guest-icon">
+            <UIcon name="i-ri-user-3-line" size="30" />
           </div>
-          <p class="site-eyebrow">{{ mode === 'login' ? 'Welcome back' : 'New account' }}</p>
-          <h2>{{ mode === 'login' ? '欢迎回来' : '加入食上最强' }}</h2>
-          <p class="site-muted">
-            {{ mode === 'login'
-              ? '用注册时的用户名和密码登录，继续管理你的账号。'
-              : '创建一个校园账号，昵称会显示在导航和账号页中。' }}
+          <p class="profile-kicker">Account required</p>
+          <h2>登录后，账号会记住你</h2>
+          <p class="guest-text">
+            登录或注册会在当前页面弹窗完成，不会打断你正在浏览的内容。
           </p>
+
           <ul class="benefits">
             <li><UIcon name="i-ri-shield-check-line" size="16" /> 密码加密保存</li>
-            <li><UIcon name="i-ri-user-3-line" size="16" /> 会话自动保持</li>
-            <li><UIcon name="i-ri-heart-3-line" size="16" /> 为收藏同步做准备</li>
+            <li><UIcon name="i-ri-user-3-line" size="16" /> 登录状态自动保持</li>
+            <li><UIcon name="i-ri-heart-3-line" size="16" /> 为收藏与拼饭功能做准备</li>
           </ul>
-        </aside>
 
-        <div class="auth-card">
-          <div class="mode-tabs" role="tablist" aria-label="登录或注册">
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="mode === 'login'"
-              :class="{ active: mode === 'login' }"
-              @click="switchMode('login')"
-            >
+          <div class="profile-actions">
+            <button type="button" class="primary-button" @click="openAuthModal('login')">
+              <UIcon name="i-ri-login-box-line" size="17" />
               登录
             </button>
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="mode === 'register'"
-              :class="{ active: mode === 'register' }"
-              @click="switchMode('register')"
-            >
+            <button type="button" class="secondary-button" @click="openAuthModal('register')">
+              <UIcon name="i-ri-user-add-line" size="17" />
               注册
             </button>
           </div>
-
-          <form v-if="mode === 'login'" class="auth-form" @submit.prevent="handleLogin">
-            <label>
-              <span>用户名</span>
-              <div class="input-shell">
-                <UIcon name="i-ri-user-3-line" size="18" />
-                <input
-                  v-model.trim="loginForm.username"
-                  type="text"
-                  autocomplete="username"
-                  placeholder="输入用户名"
-                  required
-                >
-              </div>
-            </label>
-
-            <label>
-              <span>密码</span>
-              <div class="input-shell">
-                <UIcon name="i-ri-lock-password-line" size="18" />
-                <input
-                  v-model="loginForm.password"
-                  :type="showPassword ? 'text' : 'password'"
-                  autocomplete="current-password"
-                  placeholder="输入密码"
-                  required
-                >
-                <button
-                  type="button"
-                  class="icon-button"
-                  :aria-label="showPassword ? '隐藏密码' : '显示密码'"
-                  @click="showPassword = !showPassword"
-                >
-                  <UIcon :name="showPassword ? 'i-ri-eye-off-line' : 'i-ri-eye-line'" size="17" />
-                </button>
-              </div>
-            </label>
-
-            <p v-if="localError || error" class="form-message is-error">
-              {{ localError || error }}
-            </p>
-
-            <button type="submit" class="submit-button" :disabled="pending">
-              <UIcon name="i-ri-login-box-line" size="18" />
-              {{ pending ? '正在登录…' : '登录账号' }}
-            </button>
-          </form>
-
-          <form v-else class="auth-form" @submit.prevent="handleRegister">
-            <label>
-              <span>昵称</span>
-              <div class="input-shell">
-                <UIcon name="i-ri-user-smile-line" size="18" />
-                <input
-                  v-model.trim="registerForm.displayName"
-                  type="text"
-                  autocomplete="nickname"
-                  placeholder="2–20 个字符"
-                  required
-                >
-              </div>
-            </label>
-
-            <label>
-              <span>用户名</span>
-              <div class="input-shell">
-                <UIcon name="i-ri-at-line" size="18" />
-                <input
-                  v-model.trim="registerForm.username"
-                  type="text"
-                  autocomplete="username"
-                  placeholder="3–24 位字母、数字或下划线"
-                  required
-                >
-              </div>
-            </label>
-
-            <label>
-              <span>密码</span>
-              <div class="input-shell">
-                <UIcon name="i-ri-lock-password-line" size="18" />
-                <input
-                  v-model="registerForm.password"
-                  :type="showPassword ? 'text' : 'password'"
-                  autocomplete="new-password"
-                  placeholder="至少 8 个字符"
-                  required
-                >
-                <button
-                  type="button"
-                  class="icon-button"
-                  :aria-label="showPassword ? '隐藏密码' : '显示密码'"
-                  @click="showPassword = !showPassword"
-                >
-                  <UIcon :name="showPassword ? 'i-ri-eye-off-line' : 'i-ri-eye-line'" size="17" />
-                </button>
-              </div>
-            </label>
-
-            <label>
-              <span>确认密码</span>
-              <div class="input-shell">
-                <UIcon name="i-ri-shield-keyhole-line" size="18" />
-                <input
-                  v-model="registerForm.confirmPassword"
-                  :type="showPassword ? 'text' : 'password'"
-                  autocomplete="new-password"
-                  placeholder="再次输入密码"
-                  required
-                >
-              </div>
-            </label>
-
-            <p v-if="localError || error" class="form-message is-error">
-              {{ localError || error }}
-            </p>
-
-            <button type="submit" class="submit-button" :disabled="pending">
-              <UIcon name="i-ri-user-add-line" size="18" />
-              {{ pending ? '正在注册…' : '创建账号' }}
-            </button>
-          </form>
         </div>
+
+        <aside class="account-note">
+          <UIcon name="i-ri-lightbulb-flash-line" size="26" />
+          <h3>弹窗登录</h3>
+          <p>导航栏右上角的“登录 / 注册”也会直接打开同一个弹窗，浏览菜谱时不用离开当前页面。</p>
+          <p>登录成功后，导航栏会显示你的昵称，账号页也会切换为个人资料。</p>
+        </aside>
       </section>
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
-const { user, ready, pending, error, login, register, logout, clearError } = useAuth()
+const { user, ready, pending, error, logout } = useAuth()
 const { favorites } = useFavorites()
-
-const mode = ref<'login' | 'register'>('login')
-const showPassword = ref(false)
-const localError = ref('')
-
-const loginForm = reactive({
-  username: '',
-  password: '',
-})
-
-const registerForm = reactive({
-  displayName: '',
-  username: '',
-  password: '',
-  confirmPassword: '',
-})
+const { openAuthModal } = useAuthModal()
 
 const initial = computed(() => user.value?.displayName.slice(0, 1).toUpperCase() ?? '食')
 
@@ -253,56 +110,8 @@ const joinedAt = computed(() => {
     : new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long' }).format(date)
 })
 
-function switchMode(nextMode: 'login' | 'register') {
-  mode.value = nextMode
-  localError.value = ''
-  showPassword.value = false
-  clearError()
-}
-
-async function handleLogin() {
-  localError.value = ''
-  clearError()
-
-  if (!loginForm.username || !loginForm.password) {
-    localError.value = '请输入用户名和密码。'
-    return
-  }
-
-  await login(loginForm.username, loginForm.password)
-}
-
-async function handleRegister() {
-  localError.value = ''
-  clearError()
-
-  if (!/^[A-Za-z0-9_]{3,24}$/.test(registerForm.username)) {
-    localError.value = '用户名需为 3–24 位字母、数字或下划线。'
-    return
-  }
-
-  if (registerForm.displayName.length < 2) {
-    localError.value = '昵称至少需要 2 个字符。'
-    return
-  }
-
-  if (registerForm.password.length < 8) {
-    localError.value = '密码至少需要 8 个字符。'
-    return
-  }
-
-  if (registerForm.password !== registerForm.confirmPassword) {
-    localError.value = '两次输入的密码不一致。'
-    return
-  }
-
-  await register(registerForm.displayName, registerForm.username, registerForm.password)
-}
-
 async function handleLogout() {
   await logout()
-  mode.value = 'login'
-  showPassword.value = false
 }
 
 useHead({ title: '我的账号 · 食上最强' })
@@ -314,240 +123,16 @@ useHead({ title: '我的账号 · 食上最强' })
   padding-bottom: 120px;
 }
 
-.auth-layout,
 .profile {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   gap: 32px;
   margin-top: 48px;
   align-items: stretch;
 }
 
-.auth-intro,
-.account-note {
-  padding: 36px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background:
-    radial-gradient(420px 260px at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
-    var(--surface-soft);
-}
-
-.intro-icon {
-  display: grid;
-  width: 58px;
-  height: 58px;
-  margin-bottom: 28px;
-  place-items: center;
-  border-radius: 16px;
-  background: var(--accent);
-  color: var(--bg);
-}
-
-.auth-intro h2 {
-  margin: 0 0 14px;
-  font-size: clamp(28px, 3vw, 38px);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-}
-
-.auth-intro .site-muted {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.benefits {
-  display: grid;
-  gap: 12px;
-  margin: 32px 0 0;
-  padding: 24px 0 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-}
-
-.benefits li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.benefits li :deep(.iconify) {
-  color: var(--accent);
-}
-
-.auth-card {
-  align-self: start;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--surface-strong);
-  box-shadow: 0 30px 70px var(--shadow);
-}
-
-.mode-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-bottom: 26px;
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-
-.mode-tabs button {
-  height: 38px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.mode-tabs button.active {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 700;
-}
-
-.auth-form {
-  display: grid;
-  gap: 18px;
-}
-
-.auth-form label {
-  display: grid;
-  gap: 8px;
-}
-
-.auth-form label > span {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-
-.input-shell {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 46px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface-soft);
-  color: var(--muted);
-  transition: border-color 0.2s ease;
-}
-
-.input-shell:focus-within {
-  border-color: var(--accent);
-}
-
-.input-shell input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 14px;
-}
-
-.input-shell input::placeholder {
-  color: var(--placeholder);
-}
-
-.icon-button {
-  display: grid;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.icon-button:hover {
-  color: var(--text);
-}
-
-.form-message {
-  margin: 0;
-  padding: 11px 13px;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.form-message.is-error {
-  border: 1px solid var(--danger-border);
-  background: var(--danger-bg);
-  color: var(--danger);
-}
-
-.submit-button,
-.primary-button,
-.secondary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 46px;
-  padding: 0 20px;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.submit-button,
-.primary-button {
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.submit-button:hover:not(:disabled),
-.primary-button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-}
-
-.submit-button:disabled,
-.secondary-button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.secondary-button {
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--text);
-}
-
-.secondary-button:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.profile {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-}
-
-.profile-card {
+.profile-card,
+.guest-card {
   padding: 40px;
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -556,7 +141,8 @@ useHead({ title: '我的账号 · 食上最强' })
     var(--surface-soft);
 }
 
-.avatar {
+.avatar,
+.guest-icon {
   display: grid;
   width: 76px;
   height: 76px;
@@ -565,6 +151,9 @@ useHead({ title: '我的账号 · 食上最强' })
   border-radius: 22px;
   background: var(--accent);
   color: var(--on-accent);
+}
+
+.avatar {
   font-size: 34px;
   font-weight: 800;
 }
@@ -578,7 +167,8 @@ useHead({ title: '我的账号 · 食上最强' })
   letter-spacing: 0.08em;
 }
 
-.profile-card h2 {
+.profile-card h2,
+.guest-card h2 {
   margin: 0;
   font-size: clamp(32px, 4vw, 46px);
   letter-spacing: -0.03em;
@@ -616,11 +206,107 @@ useHead({ title: '我的账号 · 食上最强' })
   font-size: 14px;
 }
 
+.guest-text {
+  max-width: 460px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.benefits {
+  display: grid;
+  gap: 11px;
+  margin: 28px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.benefits li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.benefits li :deep(.iconify) {
+  color: var(--accent);
+}
+
 .profile-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 28px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.primary-button {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primary-button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.secondary-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.form-message {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.form-message.is-error {
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.account-note {
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(420px 260px at 0% 0%, var(--gold-soft), transparent 70%),
+    var(--surface-soft);
 }
 
 .account-note h3 {
@@ -640,7 +326,6 @@ useHead({ title: '我的账号 · 食上最强' })
 }
 
 @media (max-width: 900px) {
-  .auth-layout,
   .profile {
     grid-template-columns: 1fr;
   }
@@ -652,14 +337,10 @@ useHead({ title: '我的账号 · 食上最强' })
     padding-bottom: 80px;
   }
 
-  .auth-intro,
-  .account-note,
-  .profile-card {
+  .profile-card,
+  .guest-card,
+  .account-note {
     padding: 28px;
-  }
-
-  .auth-card {
-    padding: 22px;
   }
 }
 </style>

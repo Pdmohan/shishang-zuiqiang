@@ -16,9 +16,18 @@
         <a href="/favorites">我的收藏</a>
       </nav>
       <ThemeToggle />
-      <NuxtLink to="/account" class="ghost-btn">
+      <button
+        v-if="!currentUser"
+        type="button"
+        class="ghost-btn"
+        @click="openAuthModal('login')"
+      >
         <UIcon name="i-ri-user-3-line" size="16" />
-        <span class="account-button-label">{{ currentUser ? currentUser.displayName : '登录 / 注册' }}</span>
+        <span class="account-button-label">登录 / 注册</span>
+      </button>
+      <NuxtLink v-else to="/account" class="ghost-btn">
+        <UIcon name="i-ri-user-3-line" size="16" />
+        <span class="account-button-label">{{ currentUser.displayName }}</span>
       </NuxtLink>
     </header>
 
@@ -263,6 +272,7 @@ interface MenuRecipe {
 
 const config = useRuntimeConfig()
 const { user: currentUser } = useAuth()
+const { openAuthModal } = useAuthModal()
 const apiState = ref<'checking' | 'online' | 'offline'>('checking')
 const apiMessage = computed(() => {
   if (apiState.value === 'online') return '后端 API 已连接'
@@ -470,7 +480,7 @@ onMounted(async () => {
   display: inline-flex; align-items: center; gap: 8px;
   height: 40px; padding: 0 20px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--line-strong); background: transparent; color: var(--text);
-  font-size: 13px; letter-spacing: 0.02em; text-decoration: none;
+  font: inherit; font-size: 13px; letter-spacing: 0.02em; text-decoration: none;
   transition: border-color .2s ease, background .2s ease;
 }
 .ghost-btn:hover { border-color: var(--accent); background: var(--surface); }

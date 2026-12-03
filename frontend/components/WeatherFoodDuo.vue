@@ -89,7 +89,7 @@
           <div class="weather-place">
             <UIcon name="i-ri-water-percent-line" size="13" />
             湿度 {{ weather ? `${weather.humidity}%` : '—' }}
-            <small>风 {{ weather ? `${weather.wind} km/h` : '—' }}</small>
+            <small>风 {{ weather ? weather.windText : '—' }}</small>
           </div>
         </div>
 
@@ -381,7 +381,7 @@ onMounted(() => {
 .duo-head p:not(.panel-kicker) {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .location-tools {
@@ -402,7 +402,7 @@ onMounted(() => {
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: 9px;
+  font-size: 11px;
   cursor: pointer;
 }
 
@@ -432,7 +432,7 @@ onMounted(() => {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .city-search input::placeholder {
@@ -446,7 +446,7 @@ onMounted(() => {
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 9px;
+  font-size: 11px;
   cursor: pointer;
 }
 
@@ -463,7 +463,7 @@ onMounted(() => {
   border-radius: 9px;
   background: var(--danger-bg);
   color: var(--danger);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .weather-grid {
@@ -531,7 +531,7 @@ onMounted(() => {
 
 .weather-copy span {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .weather-place {
@@ -540,13 +540,13 @@ onMounted(() => {
   gap: 4px;
   margin-left: auto;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   text-align: right;
 }
 
 .weather-place small {
   color: var(--faint);
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .module-copy {
@@ -556,7 +556,7 @@ onMounted(() => {
 .module-kicker {
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 9px;
+  font-size: 10px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -574,7 +574,7 @@ onMounted(() => {
 .module-copy p {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -590,7 +590,7 @@ onMounted(() => {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .picks {
@@ -628,7 +628,7 @@ onMounted(() => {
 .pick-row strong {
   display: block;
   overflow: hidden;
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -638,14 +638,14 @@ onMounted(() => {
   margin-top: 2px;
   overflow: hidden;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .pick-row em {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 10px;
   font-style: normal;
   white-space: nowrap;
 }
@@ -662,7 +662,7 @@ onMounted(() => {
   margin-top: auto;
   padding-top: 12px;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .weather-module footer button {
@@ -674,7 +674,7 @@ onMounted(() => {
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 8px;
+  font-size: 10px;
   cursor: pointer;
 }
 

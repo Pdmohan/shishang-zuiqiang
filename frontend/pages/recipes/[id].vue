@@ -74,7 +74,7 @@
         />
 
         <div class="layout">
-          <section class="panel ingredient-panel">
+          <section class="panel ingredient-panel" :class="{ 'panel-complete': allChecked }">
             <div class="panel-heading">
               <div>
                 <p class="panel-kicker">Mise en place</p>
@@ -94,17 +94,32 @@
               </button>
             </div>
 
-            <p class="prep-summary" aria-live="polite">
-              已备好 <strong>{{ checkedCount }}</strong> / {{ totalIngredients }} 种食材
-              <span
-                class="prep-scale-copy"
-                :class="{ adjusted: currentServings !== recipe.servings }"
+            <div class="progress-block" :class="`tone-${prepTone}`">
+              <p class="prep-summary" aria-live="polite">
+                <span class="summary-copy">
+                  已备好 <strong>{{ checkedCount }}</strong> / {{ totalIngredients }} 种食材
+                  <span
+                    class="prep-scale-copy"
+                    :class="{ adjusted: currentServings !== recipe.servings }"
+                  >
+                    按 {{ currentServings }} 人份换算
+                  </span>
+                </span>
+                <span class="progress-status">
+                  <UIcon :name="allChecked ? 'i-ri-check-line' : 'i-ri-time-line'" size="12" />
+                  {{ prepStatusText }} · {{ prepProgress }}%
+                </span>
+              </p>
+              <div
+                class="prep-progress"
+                role="progressbar"
+                aria-label="备料进度"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                :aria-valuenow="prepProgress"
               >
-                按 {{ currentServings }} 人份换算
-              </span>
-            </p>
-            <div class="prep-progress" aria-hidden="true">
-              <span :style="{ width: `${prepProgress}%` }" />
+                <span :style="{ width: `${prepProgress}%` }" />
+              </div>
             </div>
 
             <div class="ingredient-group">
@@ -214,7 +229,7 @@
             </div>
           </section>
 
-          <section class="panel">
+          <section class="panel method-panel" :class="{ 'panel-complete': allStepsDone }">
             <div class="panel-heading">
               <div>
                 <p class="panel-kicker">Method</p>
@@ -230,11 +245,26 @@
               </button>
             </div>
 
-            <p class="method-summary" aria-live="polite">
-              已完成 <strong>{{ completedStepCount }}</strong> / {{ recipe.steps.length }} 步
-            </p>
-            <div class="method-progress" aria-hidden="true">
-              <span :style="{ width: `${stepProgress}%` }" />
+            <div class="progress-block" :class="`tone-${stepTone}`">
+              <p class="method-summary" aria-live="polite">
+                <span class="summary-copy">
+                  已完成 <strong>{{ completedStepCount }}</strong> / {{ recipe.steps.length }} 步
+                </span>
+                <span class="progress-status">
+                  <UIcon :name="allStepsDone ? 'i-ri-check-line' : 'i-ri-time-line'" size="12" />
+                  {{ stepStatusText }} · {{ stepProgress }}%
+                </span>
+              </p>
+              <div
+                class="method-progress"
+                role="progressbar"
+                aria-label="做法进度"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                :aria-valuenow="stepProgress"
+              >
+                <span :style="{ width: `${stepProgress}%` }" />
+              </div>
             </div>
 
             <ol class="steps">
@@ -423,6 +453,21 @@ const allStepsDone = computed(() => totalSteps.value > 0 && completedStepCount.v
 const stepProgress = computed(() =>
   totalSteps.value === 0 ? 0 : Math.round((completedStepCount.value / totalSteps.value) * 100),
 )
+const prepTone = computed(() => progressTone(prepProgress.value, allChecked.value))
+const stepTone = computed(() => progressTone(stepProgress.value, allStepsDone.value))
+const prepStatusText = computed(() => {
+  if (allChecked.value) return '备料完成'
+  return checkedCount.value ? '备料中' : '待开始'
+})
+const stepStatusText = computed(() => {
+  if (allStepsDone.value) return '全部完成'
+  return completedStepCount.value ? '进行中' : '待开始'
+})
+
+function progressTone(percent: number, complete: boolean): 'low' | 'mid' | 'done' {
+  if (complete) return 'done'
+  return percent >= 50 ? 'mid' : 'low'
+}
 
 const ingredientCategoryMap: Record<string, { name: string, icon: string }> = {
   meat: { name: '肉类', icon: 'i-ri-restaurant-line' },
@@ -835,10 +880,12 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 }
 
 .panel {
+  position: relative;
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--surface-soft);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
 
 .ingredient-panel {
@@ -851,6 +898,17 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
     var(--surface-soft);
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
+}
+
+.panel.panel-complete {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 18px 50px color-mix(in srgb, var(--accent) 11%, transparent);
+}
+
+.panel.panel-complete .panel-title {
+  color: var(--accent);
 }
 
 .panel-heading {
@@ -927,13 +985,69 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   cursor: default;
 }
 
-.prep-summary {
-  margin: 0 0 9px;
+.progress-block {
+  --progress-color: #e9634d;
+  --progress-start: #7e2420;
+  --progress-end: #f47d5c;
+  --progress-glow: rgba(244, 125, 92, 0.42);
+  margin: 0 0 12px;
+}
+
+.progress-block.tone-mid {
+  --progress-color: #4d91ff;
+  --progress-start: #173f86;
+  --progress-end: #68c8ff;
+  --progress-glow: rgba(77, 145, 255, 0.42);
+}
+
+.progress-block.tone-done {
+  --progress-color: #7edb63;
+  --progress-start: #276b2c;
+  --progress-end: #b7eb70;
+  --progress-glow: rgba(126, 219, 99, 0.55);
+}
+
+html[data-theme="light"] .progress-block.tone-low {
+  --progress-color: #b33b27;
+  --progress-start: #7f2117;
+  --progress-end: #e85d43;
+  --progress-glow: rgba(232, 93, 67, 0.3);
+}
+
+html[data-theme="light"] .progress-block.tone-mid {
+  --progress-color: #2364c5;
+  --progress-start: #16498f;
+  --progress-end: #4f9df3;
+  --progress-glow: rgba(79, 157, 243, 0.3);
+}
+
+html[data-theme="light"] .progress-block.tone-done {
+  --progress-color: #2f7c2a;
+  --progress-start: #1d5c21;
+  --progress-end: #72b948;
+  --progress-glow: rgba(114, 185, 72, 0.34);
+}
+
+.prep-summary,
+.method-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 12px;
+  margin: 0 0 8px;
   color: var(--muted);
   font-size: 12px;
 }
 
-.prep-summary strong {
+.summary-copy {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.prep-summary strong,
+.method-summary strong {
   color: var(--accent);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 16px;
@@ -951,21 +1065,77 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   color: var(--gold);
 }
 
-.prep-progress {
-  height: 4px;
-  margin-bottom: 24px;
-  overflow: hidden;
+.progress-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--progress-color) 38%, var(--line));
   border-radius: 999px;
-  background: var(--line);
+  background: color-mix(in srgb, var(--progress-color) 10%, transparent);
+  color: var(--progress-color);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.prep-progress span {
+.prep-progress,
+.method-progress {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 45%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.prep-progress {
+  margin-bottom: 24px;
+}
+
+.method-progress {
+  margin-bottom: 22px;
+}
+
+.prep-progress span,
+.method-progress span {
+  position: relative;
   display: block;
   width: 0;
   height: 100%;
+  overflow: hidden;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
-  transition: width 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
+  background: linear-gradient(90deg, var(--progress-start), var(--progress-end));
+  box-shadow: 0 0 14px var(--progress-glow);
+  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.prep-progress span::after,
+.method-progress span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.24) 25%,
+      transparent 0,
+      transparent 50%,
+      rgba(255, 255, 255, 0.24) 0,
+      rgba(255, 255, 255, 0.24) 75%,
+      transparent 0,
+      transparent
+    );
+  background-size: 0.857rem 0.857rem;
+  animation: progress-bar-stripes-ltr 1s linear infinite;
+}
+
+.tone-done .prep-progress span,
+.tone-done .method-progress span {
+  animation: progress-complete-pulse 1.7s ease-in-out infinite;
 }
 
 .ingredient-group + .ingredient-group {
@@ -1021,6 +1191,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 .ingredient-row.checked {
   border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 72%, transparent);
 }
 
 .ingredient-toggle {
@@ -1149,37 +1320,6 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   color: var(--accent);
 }
 
-.method-summary {
-  margin: 0 0 9px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.method-summary strong {
-  color: var(--accent);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 400;
-}
-
-.method-progress {
-  height: 4px;
-  margin-bottom: 22px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--line);
-}
-
-.method-progress span {
-  display: block;
-  width: 0;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--gold), var(--accent));
-  transition: width 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
 .steps {
   display: grid;
   gap: 8px;
@@ -1226,6 +1366,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 .step-row.complete .step-toggle {
   border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
   background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 72%, transparent);
 }
 
 .step-no {
@@ -1256,7 +1397,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 
 .step-copy small {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -1324,10 +1465,17 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 
 .finish-note.done {
   border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface-soft));
+  background:
+    radial-gradient(220px 100px at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%),
+    color-mix(in srgb, var(--accent) 8%, var(--surface-soft));
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--accent) 11%, transparent);
 }
 
 .finish-note.done > :deep(.iconify) {
+  color: var(--accent);
+}
+
+.finish-note.done strong {
   color: var(--accent);
 }
 
@@ -1341,7 +1489,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 
 .cooking-mode-row > span {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .cooked-notice {
@@ -1461,6 +1609,25 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   }
 }
 
+@keyframes progress-bar-stripes-ltr {
+  from {
+    background-position: 0.857rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes progress-complete-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.16);
+  }
+}
+
 @keyframes tip-card-in {
   from {
     opacity: 0;
@@ -1551,6 +1718,8 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   .ingredient-row,
   .prep-progress span,
   .method-progress span,
+  .prep-progress span::after,
+  .method-progress span::after,
   .ingredient-check,
   .ingredient-copy strong,
   .step-row,

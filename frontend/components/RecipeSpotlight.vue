@@ -177,7 +177,7 @@ watch(
   border-radius: 999px;
   background: rgba(7, 8, 6, 0.16);
   color: rgba(255, 255, 255, 0.72);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -204,7 +204,7 @@ watch(
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.62);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .spotlight-actions {
@@ -332,7 +332,7 @@ watch(
   padding-top: 17px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.36);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.06em;
 }
 

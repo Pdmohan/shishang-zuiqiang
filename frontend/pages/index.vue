@@ -177,6 +177,10 @@
         </div>
       </section>
 
+      <section id="甜品" class="page-shell dessert-section reveal">
+        <DessertSpotlight :recipes="recipePool" />
+      </section>
+
       <section id="一周" class="page-shell week-section">
         <WeeklyMenuBoard :recipes="weekRecipes" />
       </section>
@@ -279,12 +283,22 @@ const fallbackMenu: MenuRecipe[] = [
   { id: 'hongshao-paigu', name: '红烧排骨', category: 'meat', categoryName: '荤菜与炖煮', time: 60, taste: '咸甜', summary: '慢炖到软糯的一锅硬菜。' },
 ]
 
+const fallbackBreakfast: MenuRecipe = {
+  id: 'jidan-bing',
+  name: '手抓饼鸡蛋卷',
+  category: 'breakfast',
+  categoryName: '早餐',
+  time: 15,
+  taste: '咸香',
+  summary: '外酥里软，卷上鸡蛋和生菜就是一份热乎早餐。',
+}
+
 const recipePool = ref<MenuRecipe[]>([])
 const menuRecipes = ref<MenuRecipe[]>(fallbackMenu)
 const stats = ref({ recipes: 0, ingredients: 0, categories: 0 })
 const ingredientCategories = ref<Array<{ id: string, name: string, count: number }>>([])
 const weekRecipes = computed<MenuRecipe[]>(() =>
-  recipePool.value.length ? recipePool.value : fallbackMenu,
+  recipePool.value.length ? recipePool.value : [...fallbackMenu, fallbackBreakfast],
 )
 
 const tasteConfigs = [
@@ -743,6 +757,7 @@ onMounted(async () => {
 
 /* Pantry */
 .pantry-section { padding: 0 40px 120px; }
+.dessert-section { padding: 0 40px 120px; }
 .week-section { padding: 0 40px 120px; }
 .pantry-layout {
   display: grid;
@@ -834,6 +849,7 @@ onMounted(async () => {
   .weather-section { padding: 20px 20px 0; }
   .moments { padding: 0 20px 80px; }
   .taste-section,
+  .dessert-section,
   .week-section,
   .pantry-section { padding: 0 20px 80px; }
   .community { margin: 0 20px 80px; padding: 36px 28px; }

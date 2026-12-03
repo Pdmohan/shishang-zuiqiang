@@ -61,7 +61,7 @@ frontend/
 ├── components/TasteExplorer.vue    # 首页口味坐标
 ├── components/IngredientRadar.vue  # 首页食材分类
 ├── components/DailyNote.vue        # 首页轮播小贴士
-├── components/WeeklyMenuBoard.vue  # 首页一周便当灵感
+├── components/WeeklyMenuBoard.vue  # 首页一周早餐/午餐/晚餐灵感
 ├── components/RecipeSpotlight.vue  # 菜谱页主厨精选
 ├── components/RecipeFlavorProfile.vue # 菜谱详情口味坐标
 ├── components/RecipePairingBoard.vue  # 菜谱详情一桌搭配
@@ -84,6 +84,7 @@ frontend/
 ├── components/HealthProfileForm.vue # 健康档案设置
 ├── components/HealthPlanBoard.vue  # 最近饮食复盘与健康饭单
 ├── components/WeatherFoodDuo.vue   # 地区风味与天气舒适餐双模块
+├── components/DessertSpotlight.vue # 首页甜品收尾推荐
 ├── utils/recipeTheme.ts            # 菜系渐变配色
 ├── utils/ingredientAmount.ts       # 食材用量按人数换算
 ├── utils/ingredientSubstitutes.ts  # 食材替换建议
@@ -166,7 +167,7 @@ php -S 127.0.0.1:8000 -t public
 - 一周便当、主厨精选、口味坐标、四季菜场、收藏菜单和厨房人格都带有独立的切换或错峰动画。
 - 菜谱详情搭配模块会读取菜谱库，按主菜类型自动挑选主食、汤羹与小菜，避免使用不匹配的菜品图片。
 - 菜谱详情人数步进器会在 1–20 人份之间换算数字用量，克数、毫升和勺数等会同步更新，`适量 / 少许` 保持原样。
-- 全站线性进度条会在原有渐变上叠加流动斜纹；`prefers-reduced-motion: reduce` 下保留静态条纹并停止动画。
+- 全站线性进度条会在原有渐变上叠加流动斜纹；菜谱备料与做法进度按红、蓝、绿三态变化，全部完成时进入高亮脉冲状态；`prefers-reduced-motion: reduce` 下保留静态条纹并停止动画。
 - `prefers-reduced-motion: reduce` 下会关闭入场与轮播动画。
 
 ### 本地缓存与日志

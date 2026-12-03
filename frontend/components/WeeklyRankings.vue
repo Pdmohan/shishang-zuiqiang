@@ -108,7 +108,7 @@ const weekLabel = new Intl.DateTimeFormat('zh-CN', { month: 'short', day: 'numer
 .ranking-head p:not(.panel-kicker) {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ranking-week {
@@ -121,7 +121,7 @@ const weekLabel = new Intl.DateTimeFormat('zh-CN', { month: 'short', day: 'numer
 .ranking-state {
   padding: 20px 0;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .ranking-list {
@@ -163,7 +163,7 @@ const weekLabel = new Intl.DateTimeFormat('zh-CN', { month: 'short', day: 'numer
 .ranking-category {
   display: block;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .ranking-row strong {
@@ -180,7 +180,7 @@ const weekLabel = new Intl.DateTimeFormat('zh-CN', { month: 'short', day: 'numer
   flex-wrap: wrap;
   gap: 6px;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .ranking-score {

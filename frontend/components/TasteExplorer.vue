@@ -141,7 +141,7 @@ defineProps<{
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

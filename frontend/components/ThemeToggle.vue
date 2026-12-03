@@ -104,7 +104,7 @@ onBeforeUnmount(() => document.removeEventListener('click', closeOnOutsideClick)
   margin: 0 0 8px;
   padding: 0 8px;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -145,7 +145,7 @@ onBeforeUnmount(() => document.removeEventListener('click', closeOnOutsideClick)
   padding: 10px 8px 2px;
   border-top: 1px solid var(--line);
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 </style>

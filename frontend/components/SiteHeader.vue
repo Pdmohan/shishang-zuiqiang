@@ -80,7 +80,7 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
   border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
 }
@@ -164,7 +164,7 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
     width: 100%;
     justify-content: center;
     gap: 2px;
-    font-size: 11px;
+  font-size: 12px;
   }
 
   .site-nav a {

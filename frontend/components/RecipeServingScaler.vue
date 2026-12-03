@@ -169,7 +169,7 @@ function sanitizeInput(event: Event) {
   margin: 0 0 4px;
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -183,7 +183,7 @@ function sanitizeInput(event: Event) {
 .scaler-copy p:not(.panel-kicker) {
   margin: 5px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -251,7 +251,7 @@ function sanitizeInput(event: Event) {
 
 .serving-input span {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .scaler-side {
@@ -275,7 +275,7 @@ function sanitizeInput(event: Event) {
   background: transparent;
   color: var(--faint);
   font: inherit;
-  font-size: 9px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -303,7 +303,7 @@ function sanitizeInput(event: Event) {
 
 .ratio-line span {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 

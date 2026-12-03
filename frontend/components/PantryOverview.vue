@@ -70,14 +70,14 @@ function iconFor(id: string): string {
 
 .overview-head span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .overview-head small {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .overview-grid {
@@ -98,7 +98,7 @@ function iconFor(id: string): string {
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   text-align: left;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -125,7 +125,7 @@ function iconFor(id: string): string {
 .overview-item strong {
   color: var(--faint);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   font-weight: 400;
 }

@@ -227,7 +227,7 @@ function categoryName(id: string): string {
   max-width: 420px;
   margin: 9px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -249,7 +249,7 @@ function categoryName(id: string): string {
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   text-align: left;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -271,7 +271,7 @@ function categoryName(id: string): string {
   grid-column: 2;
   color: var(--faint);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
 }
 
@@ -285,7 +285,7 @@ function categoryName(id: string): string {
   padding-top: 13px;
   border-top: 1px solid var(--line);
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -309,7 +309,7 @@ function categoryName(id: string): string {
 
 .harvest-head > span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
 }
 
@@ -322,7 +322,7 @@ function categoryName(id: string): string {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -380,7 +380,7 @@ function categoryName(id: string): string {
   margin-top: 2px;
   overflow: hidden;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -396,7 +396,7 @@ function categoryName(id: string): string {
   margin-top: auto;
   padding-top: 13px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .harvest-foot a {

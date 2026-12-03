@@ -813,7 +813,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   border-radius: 999px;
   background: rgba(11, 12, 10, 0.36);
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   backdrop-filter: blur(10px);
 }
@@ -821,7 +821,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 .hero-archive {
   color: rgba(255, 255, 255, 0.45);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -883,7 +883,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   border-radius: 999px;
   background: rgba(11, 12, 10, 0.34);
   color: rgba(255, 255, 255, 0.78);
-  font-size: 11px;
+  font-size: 12px;
   backdrop-filter: blur(10px);
 }
 
@@ -996,7 +996,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   background: var(--gold-soft);
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
   font-weight: 400;
   letter-spacing: 0.03em;
@@ -1014,7 +1014,7 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
@@ -1102,7 +1102,7 @@ html[data-theme="light"] .progress-block.tone-done {
 .prep-scale-copy {
   margin-left: 8px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .prep-scale-copy.adjusted {
@@ -1119,7 +1119,7 @@ html[data-theme="light"] .progress-block.tone-done {
   border-radius: 999px;
   background: color-mix(in srgb, var(--progress-color) 10%, transparent);
   color: var(--progress-color);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -1204,7 +1204,7 @@ html[data-theme="light"] .progress-block.tone-done {
 
 .group-head span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ingredient-list {
@@ -1310,7 +1310,7 @@ html[data-theme="light"] .progress-block.tone-done {
   margin-top: 2px;
   overflow: hidden;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1323,7 +1323,7 @@ html[data-theme="light"] .progress-block.tone-done {
 
 .ingredient-amount {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
   transition: color 0.25s ease;
 }
@@ -1441,7 +1441,7 @@ html[data-theme="light"] .progress-block.tone-done {
 
 .step-copy small {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -1533,7 +1533,7 @@ html[data-theme="light"] .progress-block.tone-done {
 
 .cooking-mode-row > span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .cooked-notice {
@@ -1555,7 +1555,7 @@ html[data-theme="light"] .progress-block.tone-done {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -1609,7 +1609,7 @@ html[data-theme="light"] .progress-block.tone-done {
   bottom: 7px;
   color: var(--faint);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
 }
 

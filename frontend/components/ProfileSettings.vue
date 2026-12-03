@@ -280,7 +280,7 @@ function resetForm() {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .settings-form {
@@ -314,14 +314,14 @@ function resetForm() {
 .setting-label p {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
 .setting-label em,
 .field em {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 400;
 }
@@ -440,7 +440,7 @@ function resetForm() {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -472,7 +472,7 @@ function resetForm() {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -566,7 +566,7 @@ function resetForm() {
   padding-top: 16px;
   border-top: 1px solid var(--line);
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 

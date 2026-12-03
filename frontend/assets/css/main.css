@@ -73,6 +73,17 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* 可读性下限：相对字号缩小时也不会低于 12px */
+small,
+.small {
+  font-size: max(12px, 0.857142857em);
+}
+
+h6,
+.h6 {
+  font-size: max(12px, 0.625rem);
+}
+
 ::selection {
   background: var(--accent);
   color: var(--on-accent);

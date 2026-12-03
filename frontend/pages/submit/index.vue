@@ -550,7 +550,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   margin: 0 0 4px;
   color: var(--accent);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -565,7 +565,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   max-width: 520px;
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -578,7 +578,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -621,7 +621,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
 
 .form-head > span {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .form-grid {
@@ -662,13 +662,13 @@ useHead({ title: '投稿菜谱 · 食上最强' })
 
 .photo-drop strong {
   color: var(--text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .photo-drop small {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .photo-spin {
@@ -712,7 +712,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
 
 .photo-meta span {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .photo-meta button {
@@ -722,7 +722,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 9px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -743,7 +743,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
 .field > span,
 .section-head p {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .field > span em {
@@ -766,7 +766,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .field textarea,
@@ -809,7 +809,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 8px;
+  font-size: 12px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -868,7 +868,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
 .form-error,
 .form-success {
   margin: 12px 0 0;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .form-error {
@@ -891,7 +891,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -916,7 +916,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 8px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -925,7 +925,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   border: 1px dashed var(--line-strong);
   border-radius: 12px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .submission-list {
@@ -943,21 +943,21 @@ useHead({ title: '投稿菜谱 · 食上最强' })
 .submission-item strong {
   display: block;
   margin-top: 5px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .submission-item small {
   display: block;
   margin-top: 3px;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .status {
   display: inline-flex;
   padding: 3px 6px;
   border-radius: 999px;
-  font-size: 7px;
+  font-size: 12px;
 }
 
 .status.pending {
@@ -981,14 +981,14 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   gap: 3px;
   margin-top: 7px;
   color: var(--accent);
-  font-size: 8px;
+  font-size: 12px;
   text-decoration: none;
 }
 
 .submission-item p {
   margin: 6px 0 0;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1008,7 +1008,7 @@ useHead({ title: '投稿菜谱 · 食上最强' })
 
 .review-note p {
   margin: 0;
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.6;
 }
 

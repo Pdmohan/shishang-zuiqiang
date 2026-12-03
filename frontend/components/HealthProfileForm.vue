@@ -232,12 +232,12 @@ watch(
 .form-head p:not(.panel-kicker) {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .form-state {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -262,7 +262,7 @@ watch(
 .sex-field > span,
 .block-label {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .metric-grid input {
@@ -276,7 +276,7 @@ watch(
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .metric-grid input:focus {
@@ -297,7 +297,7 @@ watch(
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 9px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -350,12 +350,12 @@ watch(
 
 .activity-option strong {
   color: var(--text);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .activity-option small {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -375,7 +375,7 @@ watch(
 .form-message {
   margin: 0;
   color: var(--accent);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .form-message.error {
@@ -394,7 +394,7 @@ watch(
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }

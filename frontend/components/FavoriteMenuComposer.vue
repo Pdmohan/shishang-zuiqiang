@@ -307,13 +307,13 @@ onBeforeUnmount(() => {
 .composer-head p:not(.panel-kicker) {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .composer-count {
   flex: none;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .composer-body {
@@ -348,7 +348,7 @@ onBeforeUnmount(() => {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
@@ -398,7 +398,7 @@ onBeforeUnmount(() => {
   padding: 0 11px;
   border-radius: 999px;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -426,7 +426,7 @@ onBeforeUnmount(() => {
 
 .composer-note {
   color: var(--gold);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .menu-sheet {
@@ -449,7 +449,7 @@ onBeforeUnmount(() => {
   padding-bottom: 11px;
   border-bottom: 1px solid var(--line);
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
 }
 
@@ -477,7 +477,7 @@ onBeforeUnmount(() => {
 .sheet-no {
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
 }
 
@@ -496,13 +496,13 @@ onBeforeUnmount(() => {
 
 .sheet-list small {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .sheet-empty {
   margin: 16px 0 0;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -514,7 +514,7 @@ onBeforeUnmount(() => {
   margin-top: auto;
   padding-top: 14px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .sheet-foot-actions {
@@ -545,7 +545,7 @@ onBeforeUnmount(() => {
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 9px;
+  font-size: 12px;
   cursor: pointer;
 }
 

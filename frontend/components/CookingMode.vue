@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: filter 0.2s ease, transform 0.2s ease;
@@ -220,7 +220,7 @@ onBeforeUnmount(() => {
   margin: 0 0 4px;
   color: var(--accent);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.12em;
 }
@@ -299,7 +299,7 @@ onBeforeUnmount(() => {
 
 .cook-step-meta em {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -314,7 +314,7 @@ onBeforeUnmount(() => {
 .cook-hint {
   margin: 30px 0 0;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .cook-mode-foot {

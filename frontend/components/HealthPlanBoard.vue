@@ -405,7 +405,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
   margin: 0 0 5px;
   color: var(--accent);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -419,7 +419,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
 .board-head p:not(.panel-kicker) {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .shuffle-button {
@@ -434,7 +434,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -461,7 +461,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
 
 .overview-card > span {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .overview-card strong {
@@ -476,7 +476,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
 .overview-card strong em {
   color: var(--faint);
   font-family: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -484,7 +484,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
   margin-top: auto;
   padding-top: 10px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .overview-card.attention {
@@ -520,7 +520,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
 
 .recent-head > span {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .recent-body {
@@ -544,13 +544,13 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
 
 .recent-tag span {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .recent-tag strong {
   color: var(--faint);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   font-weight: 400;
 }
@@ -576,7 +576,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
   border-left: 2px solid var(--gold);
   background: var(--gold-soft);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.75;
 }
 
@@ -613,7 +613,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
 .plan-day header small {
   margin-left: 5px;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .plan-day header em {
@@ -621,7 +621,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
   border-radius: 999px;
   background: var(--gold-soft);
   color: var(--gold);
-  font-size: 7px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -643,7 +643,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
   align-items: center;
   gap: 4px;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .meal-dishes {
@@ -669,14 +669,14 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
 
 .meal-dishes strong {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .meal-dishes small {
   display: block;
   margin-top: 2px;
   color: var(--faint);
-  font-size: 7px;
+  font-size: 12px;
 }
 
 .meal-dishes :deep(.iconify) {
@@ -690,7 +690,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
   margin-top: auto;
   padding-top: 9px;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .health-disclaimer {
@@ -699,7 +699,7 @@ const weeklyPlan = computed<PlannedDay[]>(() => {
   gap: 6px;
   margin: 14px 0 0;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.6;
 }
 

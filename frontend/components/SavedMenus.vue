@@ -100,13 +100,13 @@ async function handleRemove(plan: MenuPlan) {
 .saved-head p:not(.panel-kicker) {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .saved-count {
   flex: none;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .saved-state,
@@ -153,7 +153,7 @@ async function handleRemove(plan: MenuPlan) {
 
 .saved-time {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .saved-chips {
@@ -168,13 +168,13 @@ async function handleRemove(plan: MenuPlan) {
   border: 1px solid var(--line-strong, var(--line));
   border-radius: 999px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .saved-note {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -192,7 +192,7 @@ async function handleRemove(plan: MenuPlan) {
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease;
 }

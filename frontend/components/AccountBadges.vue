@@ -142,7 +142,7 @@ const unlockedCount = computed(() =>
 
 .badges-head > span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .badge-grid {
@@ -192,14 +192,14 @@ const unlockedCount = computed(() =>
 
 .badge strong {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .badge p {
   margin: 3px 0 0;
   overflow: hidden;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

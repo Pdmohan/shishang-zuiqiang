@@ -128,7 +128,7 @@ function categoryName(id: string): string {
   margin: 0 0 4px;
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -142,7 +142,7 @@ function categoryName(id: string): string {
 .lab-head p:not(.panel-kicker) {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .lab-head button {
@@ -157,7 +157,7 @@ function categoryName(id: string): string {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -207,7 +207,7 @@ function categoryName(id: string): string {
 
 .lab-role {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.06em;
 }
 
@@ -220,7 +220,7 @@ function categoryName(id: string): string {
 
 .lab-card small {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .lab-card-enter-active,

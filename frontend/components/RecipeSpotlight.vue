@@ -177,7 +177,7 @@ watch(
   border-radius: 999px;
   background: rgba(7, 8, 6, 0.16);
   color: rgba(255, 255, 255, 0.72);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -204,7 +204,7 @@ watch(
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.62);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .spotlight-actions {
@@ -223,7 +223,7 @@ watch(
   padding: 0 14px;
   border-radius: 999px;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -315,7 +315,7 @@ watch(
   bottom: 2px;
   color: rgba(255, 255, 255, 0.34);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   line-height: 1.5;
   text-align: right;
@@ -332,7 +332,7 @@ watch(
   padding-top: 17px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.36);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.06em;
 }
 

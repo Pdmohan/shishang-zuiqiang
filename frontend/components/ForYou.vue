@@ -176,7 +176,7 @@ const recommendations = computed<RecommendedRecipe[]>(() => {
 
 .foryou-category {
   color: color-mix(in srgb, var(--tone-glow) 82%, white);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -211,7 +211,7 @@ const recommendations = computed<RecommendedRecipe[]>(() => {
   border-radius: 999px;
   background: rgba(8, 9, 7, 0.18);
   color: rgba(255, 255, 255, 0.68);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .foryou-card footer {
@@ -223,7 +223,7 @@ const recommendations = computed<RecommendedRecipe[]>(() => {
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.48);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .foryou-card-enter-active,

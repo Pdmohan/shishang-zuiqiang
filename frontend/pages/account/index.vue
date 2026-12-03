@@ -36,6 +36,10 @@
               <dd>{{ user.preferences.maxTime ? `${user.preferences.maxTime} 分钟内` : '不限' }}</dd>
             </div>
             <div>
+              <dt>健康档案</dt>
+              <dd>{{ user.health.height && user.health.weight ? '已设置' : '待补充' }}</dd>
+            </div>
+            <div>
               <dt>账号状态</dt>
               <dd>已登录 · 本地会话</dd>
             </div>
@@ -45,6 +49,10 @@
             <NuxtLink to="/favorites" class="primary-button">
               <UIcon name="i-ri-heart-3-line" size="17" />
               查看收藏
+            </NuxtLink>
+            <NuxtLink to="/health" class="secondary-button">
+              <UIcon name="i-ri-heart-pulse-line" size="17" />
+              健康规划
             </NuxtLink>
             <button type="button" class="secondary-button" :disabled="pending" @click="handleLogout">
               <UIcon name="i-ri-logout-box-r-line" size="17" />

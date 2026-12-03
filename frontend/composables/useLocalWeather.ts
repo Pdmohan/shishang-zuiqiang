@@ -1,12 +1,18 @@
-import { weatherCodeInfo, weatherComfortProfile } from '~/utils/weather'
+import {
+  uapiWeatherCode,
+  uapiWeatherInfo,
+  weatherCodeInfo,
+  weatherComfortProfile,
+  windPowerToKmh,
+} from '~/utils/weather'
 import type { WeatherKind } from '~/utils/weather'
 
 export interface WeatherLocation {
   city: string
   region: string
   country: string
-  latitude: number
-  longitude: number
+  latitude?: number
+  longitude?: number
   source: 'ip' | 'gps' | 'manual'
 }
 
@@ -15,11 +21,26 @@ export interface LocalWeather {
   apparent: number
   humidity: number
   wind: number
+  windText: string
   code: number
   label: string
   icon: string
   kind: WeatherKind
   updatedAt: string
+}
+
+interface UapiWeatherResponse {
+  province?: string
+  city?: string
+  district?: string
+  weather?: string
+  weather_icon?: string | number
+  temperature?: number
+  feels_like?: number
+  humidity?: number
+  wind_direction?: string
+  wind_power?: string
+  report_time?: string
 }
 
 interface IpLocationResponse {
@@ -58,7 +79,8 @@ interface WeatherResponse {
   }
 }
 
-const CACHE_KEY = 'sszq-local-weather:v1'
+const UAPI_BASE = 'https://uapis.cn/api/v1'
+const CACHE_KEY = 'sszq-local-weather:v2'
 const CACHE_TTL = 30 * 60 * 1000
 
 function fetchWithTimeout(url: string, timeout = 8000): Promise<Response> {
@@ -66,6 +88,11 @@ function fetchWithTimeout(url: string, timeout = 8000): Promise<Response> {
   const timer = setTimeout(() => controller.abort(), timeout)
 
   return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer))
+}
+
+function numeric(value: unknown, fallback: number): number {
+  const number = typeof value === 'number' ? value : Number(value)
+  return Number.isFinite(number) ? number : fallback
 }
 
 function readCache(): { location: WeatherLocation, weather: LocalWeather } | null {
@@ -82,6 +109,21 @@ function readCache(): { location: WeatherLocation, weather: LocalWeather } | nul
   } catch {
     return null
   }
+}
+
+async function fetchUapiWeather(params: URLSearchParams): Promise<UapiWeatherResponse> {
+  params.set('extended', 'true')
+  params.set('lang', 'zh')
+
+  const response = await fetchWithTimeout(`${UAPI_BASE}/misc/weather?${params}`)
+  if (!response.ok) throw new Error('uapi weather unavailable')
+
+  const payload = await response.json() as UapiWeatherResponse
+  if (!Number.isFinite(numeric(payload.temperature, Number.NaN))) {
+    throw new Error('uapi weather invalid')
+  }
+
+  return payload
 }
 
 export function useLocalWeather() {
@@ -105,7 +147,70 @@ export function useLocalWeather() {
     }
   }
 
-  async function loadWeather(nextLocation: WeatherLocation) {
+  function applyUapiWeather(nextLocation: WeatherLocation, payload: UapiWeatherResponse) {
+    const temperature = numeric(payload.temperature, 0)
+    const apparent = numeric(payload.feels_like, temperature)
+    const humidity = numeric(payload.humidity, 0)
+    const wind = windPowerToKmh(payload.wind_power || '')
+    const info = uapiWeatherInfo(payload.weather || '', String(payload.weather_icon || ''))
+    const code = uapiWeatherCode(payload.weather || '', String(payload.weather_icon || ''))
+    const comfort = weatherComfortProfile(code, temperature, apparent, humidity, wind)
+
+    location.value = nextLocation
+    weather.value = {
+      temperature: Math.round(temperature),
+      apparent: Math.round(apparent),
+      humidity: Math.round(humidity),
+      wind,
+      windText: [payload.wind_direction, payload.wind_power].filter(Boolean).join(' · ') || '风力暂缺',
+      code,
+      label: info.label,
+      icon: info.icon,
+      kind: comfort.kind,
+      updatedAt: new Date().toISOString(),
+    }
+  }
+
+  function locationFromUapi(
+    payload: UapiWeatherResponse,
+    source: WeatherLocation['source'],
+    coordinates?: { latitude: number, longitude: number },
+  ): WeatherLocation {
+    const region = payload.province?.trim() || ''
+
+    return {
+      city: payload.city?.trim() || payload.district?.trim() || '当前位置',
+      region,
+      country: region ? '中国' : '',
+      latitude: coordinates?.latitude,
+      longitude: coordinates?.longitude,
+      source,
+    }
+  }
+
+  async function loadUapiAuto() {
+    const payload = await fetchUapiWeather(new URLSearchParams())
+    if (!payload.city && !payload.district) throw new Error('uapi location missing')
+
+    applyUapiWeather(locationFromUapi(payload, 'ip'), payload)
+    persist()
+  }
+
+  async function loadUapiByCity(
+    city: string,
+    source: WeatherLocation['source'],
+    coordinates?: { latitude: number, longitude: number },
+  ) {
+    const payload = await fetchUapiWeather(new URLSearchParams({ city }))
+    applyUapiWeather(locationFromUapi(payload, source, coordinates), payload)
+    persist()
+  }
+
+  async function loadOpenMeteo(nextLocation: WeatherLocation) {
+    if (nextLocation.latitude === undefined || nextLocation.longitude === undefined) {
+      throw new Error('coordinates unavailable')
+    }
+
     const params = new URLSearchParams({
       latitude: String(nextLocation.latitude),
       longitude: String(nextLocation.longitude),
@@ -120,6 +225,7 @@ export function useLocalWeather() {
     if (!payload.current) throw new Error('weather unavailable')
 
     const codeInfo = weatherCodeInfo(payload.current.weather_code)
+    const wind = Math.round(payload.current.wind_speed_10m)
     const comfort = weatherComfortProfile(
       payload.current.weather_code,
       payload.current.temperature_2m,
@@ -133,7 +239,8 @@ export function useLocalWeather() {
       temperature: Math.round(payload.current.temperature_2m),
       apparent: Math.round(payload.current.apparent_temperature),
       humidity: Math.round(payload.current.relative_humidity_2m),
-      wind: Math.round(payload.current.wind_speed_10m),
+      wind,
+      windText: `${wind} km/h`,
       code: payload.current.weather_code,
       label: codeInfo.label,
       icon: codeInfo.icon,
@@ -143,7 +250,7 @@ export function useLocalWeather() {
     persist()
   }
 
-  async function detectByIp() {
+  async function detectByOpenMeteo() {
     const response = await fetchWithTimeout('https://ipwho.is/')
     if (!response.ok) throw new Error('location unavailable')
 
@@ -152,7 +259,7 @@ export function useLocalWeather() {
       throw new Error('location unavailable')
     }
 
-    await loadWeather({
+    await loadOpenMeteo({
       city: payload.city || '当前位置',
       region: payload.region || '',
       country: payload.country || '',
@@ -160,6 +267,17 @@ export function useLocalWeather() {
       longitude: payload.longitude,
       source: 'ip',
     })
+  }
+
+  async function detectByIp() {
+    try {
+      await loadUapiAuto()
+      return
+    } catch {
+      // UAPI unavailable, fall back to the previous source.
+    }
+
+    await detectByOpenMeteo()
   }
 
   async function ensureWeather() {
@@ -209,13 +327,23 @@ export function useLocalWeather() {
         `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=zh`,
       )
       const geo = reverse.ok ? await reverse.json() as ReverseGeocodeResponse : {}
+      const city = geo.city || geo.locality || ''
+      const coordinates = { latitude, longitude }
 
-      await loadWeather({
-        city: geo.city || geo.locality || '当前位置',
+      if (city) {
+        try {
+          await loadUapiByCity(city, 'gps', coordinates)
+          return
+        } catch {
+          // Fall back to coordinate-based weather below.
+        }
+      }
+
+      await loadOpenMeteo({
+        city: city || '当前位置',
         region: geo.principalSubdivision || '',
         country: geo.countryName || '',
-        latitude,
-        longitude,
+        ...coordinates,
         source: 'gps',
       })
     } catch {
@@ -233,6 +361,13 @@ export function useLocalWeather() {
     error.value = null
 
     try {
+      try {
+        await loadUapiByCity(keyword, 'manual')
+        return true
+      } catch {
+        // UAPI may not cover every international city; Open-Meteo is the fallback.
+      }
+
       const response = await fetchWithTimeout(
         `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(keyword)}&count=1&language=zh&format=json`,
       )
@@ -245,7 +380,7 @@ export function useLocalWeather() {
         return false
       }
 
-      await loadWeather({
+      await loadOpenMeteo({
         city: result.name,
         region: result.admin1 || '',
         country: result.country || '',

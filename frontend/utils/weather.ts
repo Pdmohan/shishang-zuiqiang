@@ -25,6 +25,59 @@ export function weatherCodeInfo(code: number): WeatherCodeInfo {
   return { label: '天气变化', icon: 'i-ri-cloud-line' }
 }
 
+export function uapiWeatherInfo(weather: string, iconCode: string): WeatherCodeInfo {
+  const description = weather.trim() || '天气变化'
+  const iconNumber = Number.parseInt(iconCode, 10)
+
+  if (/雷/.test(description) || (iconNumber >= 302 && iconNumber <= 304)) {
+    return { label: description, icon: 'i-ri-thunderstorms-line' }
+  }
+
+  if (/雪|雨夹雪|霰|冰雹/.test(description) || (iconNumber >= 400 && iconNumber <= 499)) {
+    return { label: description, icon: 'i-ri-snowy-line' }
+  }
+
+  if (/雨|阵雨|暴雨|毛毛雨|冻雨/.test(description) || (iconNumber >= 300 && iconNumber <= 399)) {
+    return { label: description, icon: 'i-ri-rainy-line' }
+  }
+
+  if (/雾|霾|沙|尘/.test(description) || (iconNumber >= 500 && iconNumber <= 515)) {
+    return { label: description, icon: 'i-ri-mist-line' }
+  }
+
+  if (/晴/.test(description)) {
+    return { label: description, icon: 'i-ri-sun-line' }
+  }
+
+  return { label: description, icon: 'i-ri-cloud-line' }
+}
+
+export function uapiWeatherCode(weather: string, iconCode: string): number {
+  const description = weather.trim()
+  const iconNumber = Number.parseInt(iconCode, 10)
+
+  if (/雷/.test(description) || (iconNumber >= 302 && iconNumber <= 304)) return 95
+  if (/雪|雨夹雪|霰|冰雹/.test(description) || (iconNumber >= 400 && iconNumber <= 499)) return 71
+  if (/雨|阵雨|暴雨|毛毛雨|冻雨/.test(description) || (iconNumber >= 300 && iconNumber <= 399)) return 61
+  if (/雾|霾|沙|尘/.test(description) || (iconNumber >= 500 && iconNumber <= 515)) return 45
+  if (/阴/.test(description) || iconNumber === 104) return 3
+  if (/多云|少云/.test(description) || iconNumber === 101 || iconNumber === 102 || iconNumber === 103) return 2
+  return 0
+}
+
+export function windPowerToKmh(windPower: string): number {
+  const levels = windPower.match(/\d+/g)?.map(Number)
+  if (levels?.length) {
+    const level = Math.max(...levels)
+    const table = [0, 1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118]
+    return table[Math.min(level, table.length - 1)]
+  }
+
+  if (/微/.test(windPower)) return 12
+  if (/大/.test(windPower)) return 35
+  return 18
+}
+
 export function weatherComfortProfile(
   code: number,
   temperature: number,

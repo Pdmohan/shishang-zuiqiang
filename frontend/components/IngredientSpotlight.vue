@@ -189,14 +189,14 @@ watch(
 
 .season-tag {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.06em;
 }
 
 .spotlight-item small {
   margin-top: 14px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .spotlight-item strong {
@@ -220,7 +220,7 @@ watch(
   margin-top: auto;
   padding-top: 12px;
   color: var(--accent);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .spotlight-card-enter-active,

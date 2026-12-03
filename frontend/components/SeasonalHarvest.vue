@@ -322,7 +322,7 @@ function categoryName(id: string): string {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 9px;
+  font-size: 10px;
   cursor: pointer;
 }
 
@@ -380,7 +380,7 @@ function categoryName(id: string): string {
   margin-top: 2px;
   overflow: hidden;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -396,7 +396,7 @@ function categoryName(id: string): string {
   margin-top: auto;
   padding-top: 13px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .harvest-foot a {

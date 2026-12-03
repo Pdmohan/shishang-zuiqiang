@@ -148,7 +148,7 @@ function openRandom() {
 
 .insight-facts span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .insight-actions {
@@ -199,7 +199,7 @@ function openRandom() {
 .bars-title {
   margin: 0 0 18px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }

@@ -430,7 +430,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 9px;
+  font-size: 11px;
   cursor: pointer;
 }
 
@@ -444,13 +444,13 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .selected-label {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .selected-box p {
   margin: 6px 0 0;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .selected-chips {
@@ -470,7 +470,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: var(--gold-soft);
   color: var(--gold);
   font: inherit;
-  font-size: 8px;
+  font-size: 10px;
   cursor: pointer;
 }
 
@@ -480,7 +480,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .quick-row > span {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.08em;
 }
 
@@ -499,7 +499,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: transparent;
   color: var(--faint);
   font: inherit;
-  font-size: 8px;
+  font-size: 10px;
   cursor: pointer;
 }
 
@@ -534,7 +534,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .fridge-search input::placeholder {
@@ -570,7 +570,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: 9px;
+  font-size: 11px;
   text-align: left;
   cursor: pointer;
 }
@@ -611,7 +611,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .results-head > span {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .results-empty {
@@ -644,7 +644,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   max-width: 480px;
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -662,7 +662,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 9px;
+  font-size: 11px;
   cursor: pointer;
 }
 
@@ -719,7 +719,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .card-category {
   color: var(--tone-glow);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .card-top h3 {
@@ -731,7 +731,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 .card-top p {
   margin: 4px 0 0;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .card-summary {
@@ -739,7 +739,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   overflow: hidden;
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.6;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -753,7 +753,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .match-block > span {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .match-chips {
@@ -768,7 +768,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 8%, transparent);
   color: var(--accent);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .missing-block {
@@ -781,7 +781,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   border-radius: 9px;
   background: var(--gold-soft);
   color: var(--gold);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .missing-block.ready {
@@ -796,7 +796,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   margin-top: auto;
   padding-top: 12px;
   color: var(--tone-glow);
-  font-size: 9px;
+  font-size: 11px;
   text-decoration: none;
 }
 

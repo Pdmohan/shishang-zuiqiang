@@ -279,12 +279,22 @@ const fallbackMenu: MenuRecipe[] = [
   { id: 'hongshao-paigu', name: '红烧排骨', category: 'meat', categoryName: '荤菜与炖煮', time: 60, taste: '咸甜', summary: '慢炖到软糯的一锅硬菜。' },
 ]
 
+const fallbackBreakfast: MenuRecipe = {
+  id: 'jidan-bing',
+  name: '手抓饼鸡蛋卷',
+  category: 'breakfast',
+  categoryName: '早餐',
+  time: 15,
+  taste: '咸香',
+  summary: '外酥里软，卷上鸡蛋和生菜就是一份热乎早餐。',
+}
+
 const recipePool = ref<MenuRecipe[]>([])
 const menuRecipes = ref<MenuRecipe[]>(fallbackMenu)
 const stats = ref({ recipes: 0, ingredients: 0, categories: 0 })
 const ingredientCategories = ref<Array<{ id: string, name: string, count: number }>>([])
 const weekRecipes = computed<MenuRecipe[]>(() =>
-  recipePool.value.length ? recipePool.value : fallbackMenu,
+  recipePool.value.length ? recipePool.value : [...fallbackMenu, fallbackBreakfast],
 )
 
 const tasteConfigs = [

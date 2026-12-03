@@ -1,5 +1,5 @@
-const CACHE_NAME = 'sszq-shell-v1'
-const APP_SHELL = ['/', '/recipes', '/ingredients', '/explore', '/manifest.webmanifest', '/icon.svg']
+const CACHE_NAME = 'sszq-shell-v2'
+const APP_SHELL = ['/', '/recipes', '/ingredients', '/explore', '/health', '/manifest.webmanifest', '/icon.svg']
 const SAFE_API = ['/api/recipes.php', '/api/ingredients.php', '/api/canteens.php']
 
 self.addEventListener('install', (event) => {

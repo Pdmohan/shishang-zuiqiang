@@ -1,3 +1,13 @@
+export interface HealthProfile {
+  height: number | null
+  weight: number | null
+  age: number | null
+  sex: 'female' | 'male' | 'other'
+  activity: 'low' | 'light' | 'moderate' | 'high'
+  goal: 'balanced' | 'lose' | 'gain'
+  diet: string[]
+}
+
 export interface AuthUser {
   id: string
   username: string
@@ -12,6 +22,7 @@ export interface AuthUser {
     taste: string
     maxTime: number | null
   }
+  health: HealthProfile
 }
 
 export interface ProfileUpdate {
@@ -23,6 +34,7 @@ export interface ProfileUpdate {
     taste: string
     maxTime: number | null
   }
+  health?: HealthProfile
 }
 
 interface AuthResponse {

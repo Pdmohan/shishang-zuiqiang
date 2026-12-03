@@ -63,6 +63,14 @@
 <script setup lang="ts">
 const features = [
   {
+    to: '/health',
+    icon: 'i-ri-heart-pulse-line',
+    kicker: 'Balanced for you',
+    title: '健康饮食',
+    description: '结合身体档案、饮食目标和最近做饭记录，生成更平衡的一周饭单。',
+    cta: '查看健康规划',
+  },
+  {
     to: '/fridge',
     icon: 'i-ri-fridge-line',
     kicker: 'Cook what you have',

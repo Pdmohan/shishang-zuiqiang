@@ -54,6 +54,15 @@
       "preferences": {
         "taste": "香辣",
         "maxTime": 30
+      },
+      "health": {
+        "height": 170,
+        "weight": 60,
+        "age": 20,
+        "sex": "female",
+        "activity": "light",
+        "goal": "balanced",
+        "diet": ["low-oil", "low-sugar"]
       }
     }
   }
@@ -73,6 +82,15 @@
   "preferences": {
     "taste": "香辣",
     "maxTime": 30
+  },
+  "health": {
+    "height": 170,
+    "weight": 60,
+    "age": 20,
+    "sex": "female",
+    "activity": "light",
+    "goal": "balanced",
+    "diet": ["low-oil", "low-sugar"]
   }
 }
 ```
@@ -80,6 +98,10 @@
 - 头像表情和配色由前端预设选项提供，后端使用白名单校验。
 - `taste` 支持：空字符串、酸甜、香辣、清爽、鲜香。
 - `maxTime` 支持：`null`、20、30、45。
+- `health` 可省略；省略时保留账号原有健康档案，兼容旧版个人设置表单。
+- `height`：`null` 或 120–230 厘米；`weight`：`null` 或 30–200 千克；`age`：`null` 或 12–100 岁。
+- `sex`：`female` / `male` / `other`；`activity`：`low` / `light` / `moderate` / `high`；`goal`：`balanced` / `lose` / `gain`。
+- `diet` 支持：`low-oil`、`low-sugar`、`low-salt`、`no-spicy`、`no-seafood`。
 - 更新成功后返回最新 `user`；未登录返回 `401`，字段不合法返回 `422`。
 
 ### `POST /api/auth/logout.php`

@@ -78,9 +78,12 @@ frontend/
 ├── components/RecipeReviews.vue    # 评价与评分
 ├── components/SavedMenus.vue       # 收藏页的已保存菜单
 ├── components/AccountBadges.vue    # 账号徽章
+├── components/HealthProfileForm.vue # 健康档案设置
+├── components/HealthPlanBoard.vue  # 最近饮食复盘与健康饭单
 ├── utils/recipeTheme.ts            # 菜系渐变配色
 ├── utils/ingredientAmount.ts       # 食材用量按人数换算
 ├── utils/ingredientSubstitutes.ts  # 食材替换建议
+├── utils/health.ts                 # BMI、参考能量与健康选项
 ├── pages/account/index.vue     # 登录、注册与账号资料
 ├── pages/index.vue             # 校园美食首页
 ├── pages/explore/index.vue     # 新功能探索入口
@@ -89,6 +92,7 @@ frontend/
 ├── pages/canteens/index.vue    # 食堂窗口
 ├── pages/meetups/index.vue     # 拼饭广场
 ├── pages/submit/index.vue      # 用户投稿菜谱
+├── pages/health/index.vue      # 健康饮食规划
 ├── plugins/pwa.client.ts       # 生产环境 Service Worker 注册
 ├── public/manifest.webmanifest # PWA manifest
 ├── public/sw.js                # 离线缓存

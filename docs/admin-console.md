@@ -3,6 +3,7 @@
 后台用于维护菜谱与食材数据，直接读写 `backend/data/` 下的 JSON 文件，保存后前台刷新即可看到变化。
 
 - 页面入口：`/admin`
+- 界面样式：后台单独使用 [Tabler](https://www.bootmb.com/themes/tabler/)（Bootstrap 5 后台模板，MIT）的 `tabler.min.css`，文件放在 `frontend/public/vendor/tabler/`，仅在 `/admin` 页面通过 `useHead` 挂载，前台页面不受影响；主题跟随站点的深浅色（`data-bs-theme`）
 - 接口入口：`GET/POST /api/admin.php?action=xxx`，由 `backend/src/Http/Controllers/AdminController.php` 分发到 `Admin/` 下的页面、内容、账号、审核四个控制器
 - 数据读写：`App\Services\FoodRepository`（写）与 `App\Services\FoodCatalog`（前台只读）
 

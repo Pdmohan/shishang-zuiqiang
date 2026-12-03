@@ -1,648 +1,774 @@
 <template>
-  <div class="admin">
-    <header class="admin-top">
-      <div class="admin-top-inner">
-        <div class="admin-brand">
-          <span class="admin-mark">食</span>
-          <div class="admin-brand-text">
+  <div class="page admin-shell" :data-bs-theme="isDark ? 'dark' : 'light'">
+    <!-- 左侧导航（Tabler 垂直导航） -->
+    <aside class="navbar navbar-vertical navbar-expand-lg admin-side" :class="{ 'admin-side-open': sideOpen }">
+      <div class="container-fluid">
+        <h1 class="navbar-brand navbar-brand-autodark admin-brand">
+          <span class="admin-brand-mark">食</span>
+          <span class="admin-brand-text">
             <strong>内容管理后台</strong>
-            <span>食上最强 · 数据维护</span>
+            <small>食上最强 · 数据维护</small>
+          </span>
+        </h1>
+
+        <div class="navbar-collapse" :class="{ show: sideOpen }">
+          <ul class="navbar-nav pt-lg-2">
+            <li
+              v-for="item in modules"
+              :key="item.id"
+              class="nav-item"
+              :class="{ active: active === item.id }"
+            >
+              <a
+                class="nav-link"
+                href="#"
+                :aria-current="active === item.id ? 'page' : undefined"
+                @click.prevent="switchModule(item.id)"
+              >
+                <span class="nav-link-icon"><UIcon :name="item.icon" size="18" /></span>
+                <span class="nav-link-title">{{ item.name }}</span>
+                <span v-if="item.id === 'overview' && (overview?.issues ?? 0) > 0" class="badge bg-red-lt ms-auto">{{ overview?.issues }}</span>
+                <span v-if="item.id === 'submissions' && pendingSubmissions.length" class="badge bg-orange-lt ms-auto">{{ pendingSubmissions.length }}</span>
+              </a>
+            </li>
+          </ul>
+
+          <!-- 图标名是动态绑定的，这里静态登记一次，保证打包进客户端图标集 -->
+          <span class="d-none" aria-hidden="true">
+            <UIcon name="i-ri-dashboard-line" />
+            <UIcon name="i-ri-book-open-line" />
+            <UIcon name="i-ri-leaf-line" />
+            <UIcon name="i-ri-user-3-line" />
+            <UIcon name="i-ri-history-line" />
+            <UIcon name="i-ri-quill-pen-line" />
+          </span>
+
+          <div v-if="overview" class="admin-side-stats mt-auto">
+            <div class="admin-side-stat"><span>菜谱</span><strong>{{ overview.recipes }}</strong></div>
+            <div class="admin-side-stat"><span>食材</span><strong>{{ overview.ingredients }}</strong></div>
+            <div class="admin-side-stat"><span>今日操作</span><strong>{{ overview.todayActions ?? 0 }}</strong></div>
+            <div class="admin-side-stat">
+              <span>数据体检</span>
+              <strong :class="overview.auditOk ? 'text-green' : 'text-orange'">{{ overview.auditOk ? '通过' : `${overview.issues} 项` }}</strong>
+            </div>
           </div>
-        </div>
-        <div class="admin-top-actions">
-          <a class="admin-ghost" href="/" target="_blank" rel="noopener">
-            <UIcon name="i-ri-external-link-line" size="15" />
-            查看前台
-          </a>
-          <button v-if="user" type="button" class="admin-user" @click="logout(user)">
-            <span class="admin-avatar">{{ user.displayName.slice(0, 1) }}</span>
-            <span class="admin-user-name">{{ user.displayName }}</span>
-            <UIcon name="i-ri-logout-box-r-line" size="15" />
-          </button>
+
+          <p class="admin-side-note">
+            数据直接写入 <code>backend/data/</code>，保存后前台刷新即可看到。
+          </p>
         </div>
       </div>
-    </header>
+    </aside>
 
-    <div class="admin-body">
-      <aside class="admin-side">
-        <nav class="admin-nav" aria-label="后台模块">
-          <button
-            v-for="item in modules"
-            :key="item.id"
-            type="button"
-            class="admin-nav-item"
-            :class="{ active: active === item.id }"
-            :aria-current="active === item.id ? 'page' : undefined"
-            @click="switchModule(item.id)"
-          >
-            <UIcon :name="item.icon" size="17" />
-            <span>{{ item.name }}</span>
-            <em v-if="item.id === 'overview' && (overview?.issues ?? 0) > 0" class="admin-nav-badge">{{ overview?.issues }}</em>
-            <em v-if="item.id === 'submissions' && pendingSubmissions.length" class="admin-nav-badge">{{ pendingSubmissions.length }}</em>
+    <div class="page-wrapper">
+      <!-- 顶栏 -->
+      <header class="navbar navbar-expand-lg d-print-none admin-topbar">
+        <div class="container-xl">
+          <button class="navbar-toggler" type="button" aria-label="展开菜单" @click="sideOpen = !sideOpen">
+            <UIcon name="i-ri-menu-line" size="22" />
           </button>
-        </nav>
 
-        <div v-if="overview" class="admin-stat">
-          <div class="admin-stat-row"><span>菜谱</span><strong>{{ overview.recipes }}</strong></div>
-          <div class="admin-stat-row"><span>食材</span><strong>{{ overview.ingredients }}</strong></div>
-          <div class="admin-stat-row">
-            <span>今日操作</span>
-            <strong>{{ overview.todayActions ?? 0 }}</strong>
-          </div>
-          <div class="admin-stat-row">
-            <span>数据体检</span>
-            <strong :class="overview.auditOk ? 'ok' : 'warn'">{{ overview.auditOk ? '通过' : `${overview.issues} 项` }}</strong>
-          </div>
-        </div>
-
-        <p class="admin-side-note">
-          数据直接写入 <code>backend/data/</code>，保存后前台刷新即可看到。
-        </p>
-      </aside>
-
-      <main class="admin-main">
-        <div v-if="authState === 'checking'" class="admin-empty">正在检查登录状态…</div>
-
-        <div v-else-if="authState === 'forbidden'" class="admin-lock">
-          <UIcon name="i-ri-shield-check-line" size="34" />
-          <h1>没有后台权限</h1>
-          <p>
-            当前账号<template v-if="user">（@{{ user.username }}）</template>不是管理员。
-            管理员可以在「用户管理」里把账号角色改为管理员。
-          </p>
-          <div class="admin-lock-actions">
-            <NuxtLink to="/" class="admin-primary">回首页</NuxtLink>
-            <button type="button" class="admin-ghost" @click="openAuthModal('login')">换个账号登录</button>
+          <div class="navbar-nav flex-row order-md-last ms-auto align-items-center gap-2">
+            <a class="btn btn-sm btn-outline-secondary" href="/" target="_blank" rel="noopener">
+              <UIcon name="i-ri-external-link-line" size="15" />
+              <span>查看前台</span>
+            </a>
+            <button v-if="user" type="button" class="btn btn-sm btn-ghost-secondary admin-user-btn" @click="logout(user)">
+              <span class="admin-avatar">{{ user.displayName.slice(0, 1) }}</span>
+              <span class="admin-user-name">{{ user.displayName }}</span>
+              <UIcon name="i-ri-logout-box-r-line" size="15" />
+            </button>
           </div>
         </div>
+      </header>
 
-        <div v-else-if="authState === 'denied'" class="admin-lock">
-          <UIcon name="i-ri-lock-2-line" size="34" />
-          <h1>需要登录</h1>
-          <p>后台管理沿用前台账号，请先登录再进入。</p>
-          <div class="admin-lock-actions">
-            <NuxtLink to="/" class="admin-primary">回首页登录</NuxtLink>
-            <button type="button" class="admin-ghost" @click="openAuthModal('login')">打开登录弹窗</button>
+      <div class="page-body">
+        <div class="container-xl">
+          <div v-if="authState === 'checking'" class="card">
+            <div class="card-body text-secondary">正在检查登录状态…</div>
           </div>
-        </div>
 
-        <template v-else>
-          <!-- 概览 -->
-          <section v-if="active === 'overview'">
-            <PageTitle
-              eyebrow="Overview"
-              title="数据总览"
-              desc="一眼看清菜谱、食材与分类的分布，并随时做一次数据体检。"
-            />
-
-            <div v-if="overview" class="admin-cards">
-              <article v-for="card in overviewCards" :key="card.label" class="admin-card">
-                <span class="admin-card-label">{{ card.label }}</span>
-                <strong class="admin-card-value">{{ card.value }}</strong>
-                <span class="admin-card-hint">{{ card.hint }}</span>
-              </article>
-            </div>
-
-            <div class="admin-columns">
-              <section class="admin-panel">
-                <h2 class="admin-panel-title">菜谱分类分布</h2>
-                <ul class="admin-bars">
-                  <li v-for="item in overview?.recipesPerCategory ?? []" :key="item.id">
-                    <span class="admin-bar-label">{{ item.name }}</span>
-                    <span class="admin-bar-track">
-                      <i :style="{ width: barWidth(item.count, maxRecipeCount) }" />
-                    </span>
-                    <span class="admin-bar-value">{{ item.count }}</span>
-                  </li>
-                </ul>
-              </section>
-
-              <section class="admin-panel">
-                <h2 class="admin-panel-title">食材分类分布</h2>
-                <ul class="admin-bars">
-                  <li v-for="item in overview?.ingredientsPerCategory ?? []" :key="item.id">
-                    <span class="admin-bar-label">{{ item.name }}</span>
-                    <span class="admin-bar-track">
-                      <i :style="{ width: barWidth(item.count, maxIngredientCount) }" />
-                    </span>
-                    <span class="admin-bar-value">{{ item.count }}</span>
-                  </li>
-                </ul>
-              </section>
-            </div>
-
-            <section class="admin-panel">
-              <div class="admin-panel-head">
-                <h2 class="admin-panel-title">数据体检</h2>
-                <button type="button" class="admin-ghost" :disabled="auditLoading" @click="runAudit">
-                  {{ auditLoading ? '检查中…' : '重新检查' }}
-                </button>
-              </div>
-
-              <p v-if="audit?.ok" class="admin-ok">
-                <UIcon name="i-ri-shield-check-line" size="16" />
-                全部通过：没有发现失效引用或重复 id。
+          <div v-else-if="authState === 'forbidden'" class="card admin-lock">
+            <div class="card-body text-center py-5">
+              <div class="admin-lock-icon"><UIcon name="i-ri-shield-check-line" size="34" /></div>
+              <h2 class="mt-3">没有后台权限</h2>
+              <p class="text-secondary mb-4">
+                当前账号<template v-if="user">（@{{ user.username }}）</template>不是管理员。
+                管理员可以在「用户管理」里把账号角色改为管理员。
               </p>
+              <div class="btn-list justify-content-center">
+                <NuxtLink to="/" class="btn btn-primary">回首页</NuxtLink>
+                <button type="button" class="btn btn-outline-secondary" @click="openAuthModal('login')">换个账号登录</button>
+              </div>
+            </div>
+          </div>
 
-              <ul v-else-if="audit?.issues.length" class="admin-issues">
-                <li v-for="(issue, index) in audit.issues" :key="index" :class="issue.level">
-                  <span class="admin-issue-level">{{ issue.level === 'error' ? '错误' : '提示' }}</span>
-                  <span>{{ issue.message }}</span>
-                </li>
-              </ul>
+          <div v-else-if="authState === 'denied'" class="card admin-lock">
+            <div class="card-body text-center py-5">
+              <div class="admin-lock-icon"><UIcon name="i-ri-lock-2-line" size="34" /></div>
+              <h2 class="mt-3">需要登录</h2>
+              <p class="text-secondary mb-4">后台管理沿用前台账号，请先登录再进入。</p>
+              <div class="btn-list justify-content-center">
+                <NuxtLink to="/" class="btn btn-primary">回首页登录</NuxtLink>
+                <button type="button" class="btn btn-outline-secondary" @click="openAuthModal('login')">打开登录弹窗</button>
+              </div>
+            </div>
+          </div>
 
-              <p v-else class="admin-muted">尚未检查。</p>
-
-              <div class="admin-cleanup">
-                <div>
-                  <strong>清理失效引用</strong>
-                  <p class="admin-muted">
-                    菜谱被删除后，个别账号的收藏或菜单里可能还留着它的 id。这里一次性清干净，后台统计才会和用户看到的一致。
-                  </p>
+          <template v-else>
+            <!-- 概览 -->
+            <section v-if="active === 'overview'">
+              <div class="page-header mb-3">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <div class="page-pretitle">Overview</div>
+                    <h2 class="page-title">数据总览</h2>
+                    <div class="text-secondary mt-1">一眼看清菜谱、食材与分类的分布，并随时做一次数据体检。</div>
+                  </div>
                 </div>
-                <button type="button" class="admin-ghost" :disabled="cleanupLoading" @click="runCleanup">
-                  {{ cleanupLoading ? '清理中…' : '立即清理' }}
-                </button>
               </div>
-            </section>
-          </section>
 
-          <!-- 菜谱管理 -->
-          <section v-else-if="active === 'recipes'">
-            <PageTitle
-              eyebrow="Recipes"
-              title="菜谱管理"
-              desc="新增、修改、删除菜谱，并可从食材库挑选配料。"
-            >
-              <template #actions>
-                <button type="button" class="admin-primary" @click="startCreateRecipe">新建菜谱</button>
-              </template>
-            </PageTitle>
-
-            <div class="admin-toolbar">
-              <div class="admin-chips">
-                <button
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: recipeFilter.category === '' }"
-                  @click="setRecipeCategory('')"
-                >全部</button>
-                <button
-                  v-for="item in recipeCategories"
-                  :key="item.id"
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: recipeFilter.category === item.id }"
-                  @click="setRecipeCategory(item.id)"
-                >{{ item.name }}</button>
+              <div v-if="overview" class="row row-deck row-cards">
+                <div v-for="card in overviewCards" :key="card.label" class="col-6 col-lg-3">
+                  <div class="card">
+                    <div class="card-body">
+                      <div class="subheader">{{ card.label }}</div>
+                      <div class="h1 mb-2">{{ card.value }}</div>
+                      <div class="text-secondary">{{ card.hint }}</div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <input
-                v-model.trim="recipeFilter.keyword"
-                type="search"
-                class="admin-search"
-                placeholder="搜索菜名 / 口味 / 简介"
-                @input="debouncedLoadRecipes"
-              >
-            </div>
 
-            <div v-if="recipesLoading" class="admin-empty">加载中…</div>
-            <div v-else-if="!recipes.length" class="admin-empty">没有匹配的菜谱。</div>
-
-            <div v-else class="admin-table-wrap">
-              <table class="admin-table">
-                <thead>
-                  <tr>
-                    <th>菜名</th>
-                    <th>分类</th>
-                    <th>难度</th>
-                    <th class="num">耗时</th>
-                    <th class="num">食材</th>
-                    <th class="num">步骤</th>
-                    <th class="num">操作</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="item in recipes" :key="item.id">
-                    <td>
-                      <strong>{{ item.name }}</strong>
-                      <span class="admin-id">{{ item.id }}</span>
-                    </td>
-                    <td>{{ item.categoryName }}</td>
-                    <td>{{ difficultyText[item.difficulty] ?? item.difficulty }}</td>
-                    <td class="num">{{ item.time }} 分</td>
-                    <td class="num">{{ item.ingredientCount }}</td>
-                    <td class="num">{{ item.stepCount }}</td>
-                    <td class="num">
-                      <div class="admin-row-actions">
-                        <button type="button" class="admin-link" @click="editRecipe(item.id)">编辑</button>
-                        <button type="button" class="admin-link danger" @click="removeRecipe(item)">删除</button>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- 食材管理 -->
-          <section v-else-if="active === 'ingredients'">
-            <PageTitle
-              eyebrow="Ingredients"
-              title="食材管理"
-              desc="维护食材的当季、储存与挑选要点；被菜谱引用的食材不能直接删除。"
-            >
-              <template #actions>
-                <button type="button" class="admin-primary" @click="startCreateIngredient">新建食材</button>
-              </template>
-            </PageTitle>
-
-            <div class="admin-toolbar">
-              <div class="admin-chips">
-                <button
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: ingredientFilter.category === '' }"
-                  @click="setIngredientCategory('')"
-                >全部</button>
-                <button
-                  v-for="item in ingredientCategories"
-                  :key="item.id"
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: ingredientFilter.category === item.id }"
-                  @click="setIngredientCategory(item.id)"
-                >{{ item.name }}</button>
-              </div>
-              <input
-                v-model.trim="ingredientFilter.keyword"
-                type="search"
-                class="admin-search"
-                placeholder="搜索食材名称 / 索引"
-                @input="debouncedLoadIngredients"
-              >
-            </div>
-
-            <div v-if="ingredientsLoading" class="admin-empty">加载中…</div>
-            <div v-else-if="!ingredients.length" class="admin-empty">没有匹配的食材。</div>
-
-            <div v-else class="admin-table-wrap">
-              <table class="admin-table">
-                <thead>
-                  <tr>
-                    <th>食材</th>
-                    <th>分类</th>
-                    <th>当季</th>
-                    <th class="num">被引用</th>
-                    <th class="num">操作</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="item in ingredients" :key="item.id">
-                    <td>
-                      <strong>{{ item.name }}</strong>
-                      <span class="admin-id">{{ item.id }}</span>
-                    </td>
-                    <td>{{ ingredientCategoryName(item.category) }}</td>
-                    <td class="admin-cell-clip">{{ item.season }}</td>
-                    <td class="num">
-                      <span class="admin-badge" :class="{ used: (item.usedBy ?? 0) > 0 }">{{ item.usedBy ?? 0 }}</span>
-                    </td>
-                    <td class="num">
-                      <div class="admin-row-actions">
-                        <button type="button" class="admin-link" @click="editIngredient(item.id)">编辑</button>
-                        <button type="button" class="admin-link danger" @click="removeIngredient(item)">删除</button>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- 用户管理 -->
-          <section v-else-if="active === 'users'">
-            <PageTitle
-              eyebrow="Users"
-              title="用户管理"
-              desc="维护登录账号的昵称、用户名与密码，并查看当前在线情况。"
-            >
-              <template #actions>
-                <button type="button" class="admin-primary" @click="startCreateUser">新建账号</button>
-              </template>
-            </PageTitle>
-
-            <div class="admin-toolbar">
-              <div class="admin-chips">
-                <button
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: userFilter.state === '' }"
-                  @click="setUserState('')"
-                >全部</button>
-                <button
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: userFilter.state === 'online' }"
-                  @click="setUserState('online')"
-                >在线</button>
-                <button
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: userFilter.state === 'offline' }"
-                  @click="setUserState('offline')"
-                >离线</button>
-              </div>
-              <input
-                v-model.trim="userFilter.keyword"
-                type="search"
-                class="admin-search"
-                placeholder="搜索用户名 / 昵称"
-                @input="debouncedLoadUsers"
-              >
-            </div>
-
-            <div v-if="userSummary" class="admin-user-summary">
-              <span>共 <strong>{{ userSummary.total }}</strong> 个账号</span>
-              <span class="dot">·</span>
-              <span>管理员 <strong>{{ userSummary.admins }}</strong> 个</span>
-              <span class="dot">·</span>
-              <span>当前在线 <strong class="ok">{{ userSummary.online }}</strong></span>
-              <span class="dot">·</span>
-              <span>活动会话 <strong>{{ userSummary.sessions }}</strong> 个</span>
-            </div>
-
-            <p v-if="userSummary?.roleSource === 'whitelist'" class="admin-side-note admin-role-note">
-              当前用环境变量 <code>ADMIN_USERNAMES</code> 指定管理员名单，因此这里的角色标签只是展示；要按角色授权请去掉该变量。
-            </p>
-
-            <div v-if="usersLoading" class="admin-empty">加载中…</div>
-            <div v-else-if="!users.length" class="admin-empty">没有匹配的账号。</div>
-
-            <div v-else class="admin-table-wrap">
-              <table class="admin-table wide">
-                <thead>
-                  <tr>
-                    <th>账号</th>
-                    <th>用户名</th>
-                    <th>状态</th>
-                    <th>最近活动</th>
-                    <th>加入时间</th>
-                    <th class="num">收藏 / 菜单</th>
-                    <th class="num">操作</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="item in users" :key="item.id">
-                    <td>
-                      <div class="admin-user-cell">
-                        <UserAvatar :emoji="item.avatarEmoji" :color="item.avatarColor" :size="30" />
-                        <div class="admin-user-meta">
-                          <strong>
-                            {{ item.displayName }}
-                            <span v-if="item.isSelf" class="admin-badge self">本人</span>
-                            <span class="admin-badge" :class="item.role === 'admin' ? 'role-admin' : 'role-user'">
-                              {{ item.role === 'admin' ? '管理员' : '普通' }}
-                            </span>
-                          </strong>
-                          <span class="admin-id">{{ item.id }}</span>
+              <div class="row row-cards mt-1">
+                <div class="col-lg-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">菜谱分类分布</h3>
+                    </div>
+                    <div class="card-body">
+                      <div v-for="item in overview?.recipesPerCategory ?? []" :key="item.id" class="admin-bar-row">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <span class="text-secondary">{{ item.name }}</span>
+                          <strong>{{ item.count }}</strong>
+                        </div>
+                        <div class="progress progress-sm">
+                          <div
+                            class="progress-bar"
+                            role="progressbar"
+                            :style="{ width: barWidth(item.count, maxRecipeCount) }"
+                            :aria-valuenow="item.count"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                          />
                         </div>
                       </div>
-                    </td>
-                    <td>
-                      <span class="admin-user-name-cell">@{{ item.username }}</span>
-                      <span v-if="item.bio" class="admin-user-bio">{{ item.bio }}</span>
-                    </td>
-                    <td>
-                      <span class="admin-badge" :class="item.online ? 'online' : ''">
-                        {{ userState(item) }}
-                      </span>
-                    </td>
-                    <td class="nowrap">{{ lastSeenText(item.lastSeenAt) }}</td>
-                    <td class="nowrap">
-                      {{ joinedText(item.createdAt) }}
-                      <span v-if="preferenceText(item)" class="admin-user-pref">{{ preferenceText(item) }}</span>
-                    </td>
-                    <td class="num">
-                      <span class="admin-count-pair">
-                        <span :class="item.favorites > 0 ? 'admin-count' : 'admin-count zero'">{{ item.favorites }}</span>
-                        <i aria-hidden="true">/</i>
-                        <span :class="item.menus > 0 ? 'admin-count menu' : 'admin-count zero'">{{ item.menus }}</span>
-                      </span>
-                    </td>
-                    <td class="num">
-                      <div class="admin-row-actions admin-row-actions-wide">
-                        <button type="button" class="admin-link" @click="editUser(item)">编辑</button>
-                        <span class="admin-row-sep" aria-hidden="true" />
-                        <button type="button" class="admin-link neutral" @click="resetUserPassword(item)">重置密码</button>
-                        <span class="admin-row-sep" aria-hidden="true" />
-                        <button
-                          type="button"
-                          class="admin-link danger"
-                          :disabled="item.isSelf"
-                          @click="removeUser(item)"
-                        >删除</button>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p class="admin-side-note admin-users-note">
-              收藏与菜单都按账号保存在服务端，这里是真实数量；未登录时点的心形只存在本机，登录后会自动合并进账号。
-            </p>
-          </section>
-
-          <!-- 操作日志 -->
-          <section v-else-if="active === 'logs'">
-            <PageTitle
-              eyebrow="Activity"
-              title="操作日志"
-              desc="后台对菜谱、食材与账号的每一次改动都记在这里，出问题能追到人和时间。"
-            >
-              <template #actions>
-                <button type="button" class="admin-ghost" :disabled="opLogsLoading" @click="loadOpLogs()">
-                  <UIcon name="i-ri-refresh-line" size="15" />
-                  刷新
-                </button>
-              </template>
-            </PageTitle>
-
-            <div class="admin-toolbar">
-              <div class="admin-chips">
-                <button
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: opLogFilter.category === '' }"
-                  @click="setOpLogCategory('')"
-                >全部</button>
-                <button
-                  v-for="item in opLogCategoryFacets"
-                  :key="item.id"
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: opLogFilter.category === item.id }"
-                  @click="setOpLogCategory(item.id)"
-                >
-                  {{ item.label }}
-                  <em v-if="item.count > 0">{{ item.count }}</em>
-                </button>
-              </div>
-              <input
-                v-model.trim="opLogFilter.keyword"
-                type="search"
-                class="admin-search"
-                placeholder="搜索操作人 / 对象"
-                @input="debouncedLoadOpLogs"
-              >
-            </div>
-
-            <div class="admin-toolbar admin-toolbar-sub">
-              <div class="admin-chips">
-                <button
-                  v-for="range in opLogRanges"
-                  :key="range.days"
-                  type="button"
-                  class="admin-chip small"
-                  :class="{ active: opLogFilter.days === range.days }"
-                  @click="setOpLogDays(range.days)"
-                >{{ range.label }}</button>
-              </div>
-              <span class="admin-log-hint">日志按月存放，保留最近 12 个月</span>
-            </div>
-
-            <div v-if="opLogPage" class="admin-user-summary">
-              <span>范围内 <strong>{{ opLogPage.summary.total }}</strong> 条</span>
-              <span class="dot">·</span>
-              <span>今日 <strong class="ok">{{ opLogPage.summary.today }}</strong></span>
-              <span class="dot">·</span>
-              <span>近 7 天 <strong>{{ opLogPage.summary.week }}</strong></span>
-              <span class="dot">·</span>
-              <span>操作人 <strong>{{ opLogPage.summary.actors }}</strong> 位</span>
-            </div>
-
-            <div v-if="opLogsLoading && !opLogs.length" class="admin-empty">加载中…</div>
-            <div v-else-if="!opLogs.length" class="admin-empty">这段时间还没有操作记录。</div>
-
-            <ol v-else class="admin-log-list">
-              <li v-for="entry in opLogs" :key="entry.id" class="admin-log-item">
-                <span class="admin-log-dot" :class="entry.category" aria-hidden="true" />
-                <div class="admin-log-body">
-                  <div class="admin-log-head">
-                    <strong class="admin-log-actor">{{ entry.actor.displayName }}</strong>
-                    <span class="admin-log-summary">{{ entry.summary }}</span>
-                    <time class="admin-log-time">{{ auditTime(entry.at) }}</time>
-                  </div>
-                  <div class="admin-log-meta">
-                    <span class="admin-log-tag" :class="entry.category">{{ entry.categoryLabel }}</span>
-                    <span v-if="entry.actor.username">@{{ entry.actor.username }}</span>
-                    <span v-if="entry.ip" class="admin-log-ip">{{ entry.ip }}</span>
-                    <span v-if="entry.changes.length" class="admin-log-changes">
-                      <em v-for="field in entry.changes" :key="field">{{ field }}</em>
-                    </span>
+                    </div>
                   </div>
                 </div>
-              </li>
-            </ol>
 
-            <div v-if="opLogPage?.hasMore" class="admin-log-more">
-              <button type="button" class="admin-ghost" :disabled="opLogsLoading" @click="loadMoreOpLogs">
-                {{ opLogsLoading ? '加载中…' : `加载更多（还有 ${opLogPage.total - opLogs.length} 条）` }}
-              </button>
-            </div>
-          </section>
-
-          <!-- 投稿审核 -->
-          <section v-else-if="active === 'submissions'">
-            <PageTitle
-              eyebrow="Submissions"
-              title="投稿审核"
-              desc="审核用户提交的菜谱。通过后会直接写入菜谱库，退回时可以留下修改建议。"
-            >
-              <template #actions>
-                <button type="button" class="admin-ghost" :disabled="submissionsLoading" @click="loadSubmissions">
-                  {{ submissionsLoading ? '刷新中…' : '刷新列表' }}
-                </button>
-              </template>
-            </PageTitle>
-
-            <div class="admin-toolbar">
-              <div class="admin-chips">
-                <button
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: submissionFilter === 'pending' }"
-                  @click="submissionFilter = 'pending'"
-                >待审核 {{ pendingSubmissions.length }}</button>
-                <button
-                  type="button"
-                  class="admin-chip"
-                  :class="{ active: submissionFilter === 'all' }"
-                  @click="submissionFilter = 'all'"
-                >全部 {{ submissions.length }}</button>
+                <div class="col-lg-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">食材分类分布</h3>
+                    </div>
+                    <div class="card-body">
+                      <div v-for="item in overview?.ingredientsPerCategory ?? []" :key="item.id" class="admin-bar-row">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <span class="text-secondary">{{ item.name }}</span>
+                          <strong>{{ item.count }}</strong>
+                        </div>
+                        <div class="progress progress-sm">
+                          <div
+                            class="progress-bar"
+                            role="progressbar"
+                            :style="{ width: barWidth(item.count, maxIngredientCount) }"
+                            :aria-valuenow="item.count"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <span class="admin-muted">通过后会自动生成不会冲突的菜谱 id</span>
-            </div>
 
-            <div v-if="submissionsLoading" class="admin-empty">加载中…</div>
-            <div v-else-if="!filteredSubmissions.length" class="admin-empty">当前没有待处理的投稿。</div>
-
-            <div v-else class="admin-submission-list">
-              <article v-for="item in filteredSubmissions" :key="item.id" class="admin-submission-card">
-                <header>
-                  <div>
-                    <span class="admin-submission-status" :class="item.status">{{ submissionStatus(item.status) }}</span>
-                    <h3>{{ item.recipe.name }}</h3>
-                    <p>{{ item.authorName }} · {{ joinedText(item.createdAt) }}</p>
-                  </div>
-                  <span class="admin-id">{{ item.id }}</span>
-                </header>
-
-                <p class="admin-submission-summary">{{ item.recipe.summary }}</p>
-
-                <dl class="admin-submission-facts">
-                  <div><dt>分类</dt><dd>{{ submissionCategoryName(item.recipe.category) }}</dd></div>
-                  <div><dt>耗时</dt><dd>{{ item.recipe.time }} 分钟</dd></div>
-                  <div><dt>份量</dt><dd>{{ item.recipe.servings }} 人份</dd></div>
-                  <div><dt>食材</dt><dd>{{ item.recipe.ingredients.length }} 种</dd></div>
-                  <div><dt>步骤</dt><dd>{{ item.recipe.steps.length }} 步</dd></div>
-                </dl>
-
-                <details class="admin-submission-detail">
-                  <summary>查看食材与步骤</summary>
-                  <div class="admin-submission-detail-body">
-                    <ul>
-                      <li v-for="ingredient in item.recipe.ingredients" :key="`${ingredient.id}-${ingredient.amount}`">
-                        <strong>{{ ingredientName(ingredient.id) }}</strong>
-                        <span>{{ ingredient.amount }} · {{ ingredient.role === 'main' ? '主料' : '辅料' }}</span>
-                      </li>
-                    </ul>
-                    <ol>
-                      <li v-for="(step, index) in item.recipe.steps" :key="index">{{ step }}</li>
-                    </ol>
-                  </div>
-                </details>
-
-                <footer>
-                  <p v-if="item.reviewedBy" class="admin-submission-reviewer">
-                    {{ item.status === 'approved' ? '收录人' : '退回人' }}：{{ item.reviewedBy }} · {{ joinedText(item.updatedAt) }}
-                  </p>
-                  <p v-if="item.reviewNote" class="admin-submission-review">{{ item.reviewNote }}</p>
-                  <NuxtLink v-if="item.recipeId" :to="`/recipes/${item.recipeId}`" target="_blank" class="admin-link">
-                    查看已收录菜谱
-                  </NuxtLink>
-                  <div v-if="item.status === 'pending'" class="admin-submission-actions">
-                    <button type="button" class="admin-link danger" @click="rejectSubmission(item)">退回</button>
-                    <button type="button" class="admin-primary" :disabled="submissionPendingId === item.id" @click="approveSubmission(item)">
-                      {{ submissionPendingId === item.id ? '处理中…' : '通过并收录' }}
+              <div class="card mt-3">
+                <div class="card-header">
+                  <h3 class="card-title">数据体检</h3>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" :disabled="auditLoading" @click="runAudit">
+                      {{ auditLoading ? '检查中…' : '重新检查' }}
                     </button>
                   </div>
-                </footer>
-              </article>
-            </div>
-          </section>
-        </template>
-      </main>
+                </div>
+                <div class="card-body">
+                  <div v-if="audit?.ok" class="alert alert-success mb-0">
+                    <div class="d-flex align-items-center gap-2">
+                      <UIcon name="i-ri-shield-check-line" size="17" />
+                      全部通过：没有发现失效引用或重复 id。
+                    </div>
+                  </div>
+
+                  <ul v-else-if="audit?.issues.length" class="list-unstyled mb-0">
+                    <li v-for="(issue, index) in audit.issues" :key="index" class="admin-issue-row">
+                      <span class="badge" :class="issue.level === 'error' ? 'bg-danger' : 'bg-warning'">
+                        {{ issue.level === 'error' ? '错误' : '提示' }}
+                      </span>
+                      <span>{{ issue.message }}</span>
+                    </li>
+                  </ul>
+
+                  <p v-else class="text-secondary mb-0">尚未检查。</p>
+                </div>
+                <div class="card-footer d-flex flex-wrap align-items-center gap-3">
+                  <div class="flex-fill">
+                    <strong>清理失效引用</strong>
+                    <div class="text-secondary small mt-1">
+                      菜谱被删除后，个别账号的收藏或菜单里可能还留着它的 id。这里一次性清干净，后台统计才会和用户看到的一致。
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-outline-secondary" :disabled="cleanupLoading" @click="runCleanup">
+                    {{ cleanupLoading ? '清理中…' : '立即清理' }}
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 菜谱管理 -->
+            <section v-else-if="active === 'recipes'">
+              <div class="page-header mb-3">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <div class="page-pretitle">Recipes</div>
+                    <h2 class="page-title">菜谱管理</h2>
+                    <div class="text-secondary mt-1">新增、修改、删除菜谱，并可从食材库挑选配料。</div>
+                  </div>
+                  <div class="col-auto ms-auto d-print-none">
+                    <button type="button" class="btn btn-primary" @click="startCreateRecipe">
+                      <UIcon name="i-ri-add-line" size="16" class="me-1" />
+                      新建菜谱
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header admin-card-header">
+                  <div class="btn-list">
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      :class="recipeFilter.category === '' ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="setRecipeCategory('')"
+                    >全部</button>
+                    <button
+                      v-for="item in recipeCategories"
+                      :key="item.id"
+                      type="button"
+                      class="btn btn-sm"
+                      :class="recipeFilter.category === item.id ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="setRecipeCategory(item.id)"
+                    >{{ item.name }}</button>
+                  </div>
+                  <div class="ms-auto">
+                    <input
+                      v-model.trim="recipeFilter.keyword"
+                      type="search"
+                      class="form-control form-control-sm admin-search"
+                      placeholder="搜索菜名 / 口味 / 简介"
+                      @input="debouncedLoadRecipes"
+                    >
+                  </div>
+                </div>
+
+                <div v-if="recipesLoading" class="card-body text-secondary">加载中…</div>
+                <div v-else-if="!recipes.length" class="card-body text-secondary">没有匹配的菜谱。</div>
+
+                <div v-else class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                    <thead>
+                      <tr>
+                        <th>菜名</th>
+                        <th>分类</th>
+                        <th>难度</th>
+                        <th class="text-end">耗时</th>
+                        <th class="text-end">食材</th>
+                        <th class="text-end">步骤</th>
+                        <th class="text-end">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="item in recipes" :key="item.id">
+                        <td>
+                          <div class="admin-cell-main">{{ item.name }}</div>
+                          <div class="admin-id text-secondary">{{ item.id }}</div>
+                        </td>
+                        <td class="text-secondary">{{ item.categoryName }}</td>
+                        <td class="text-secondary">{{ difficultyText[item.difficulty] ?? item.difficulty }}</td>
+                        <td class="text-end text-secondary">{{ item.time }} 分</td>
+                        <td class="text-end text-secondary">{{ item.ingredientCount }}</td>
+                        <td class="text-end text-secondary">{{ item.stepCount }}</td>
+                        <td class="text-end">
+                          <div class="btn-list justify-content-end flex-nowrap">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" @click="editRecipe(item.id)">编辑</button>
+                            <button type="button" class="btn btn-sm btn-ghost-danger" @click="removeRecipe(item)">删除</button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- 食材管理 -->
+            <section v-else-if="active === 'ingredients'">
+              <div class="page-header mb-3">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <div class="page-pretitle">Ingredients</div>
+                    <h2 class="page-title">食材管理</h2>
+                    <div class="text-secondary mt-1">维护食材的当季、储存与挑选要点；被菜谱引用的食材不能直接删除。</div>
+                  </div>
+                  <div class="col-auto ms-auto d-print-none">
+                    <button type="button" class="btn btn-primary" @click="startCreateIngredient">
+                      <UIcon name="i-ri-add-line" size="16" class="me-1" />
+                      新建食材
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header admin-card-header">
+                  <div class="btn-list">
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      :class="ingredientFilter.category === '' ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="setIngredientCategory('')"
+                    >全部</button>
+                    <button
+                      v-for="item in ingredientCategories"
+                      :key="item.id"
+                      type="button"
+                      class="btn btn-sm"
+                      :class="ingredientFilter.category === item.id ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="setIngredientCategory(item.id)"
+                    >{{ item.name }}</button>
+                  </div>
+                  <div class="ms-auto">
+                    <input
+                      v-model.trim="ingredientFilter.keyword"
+                      type="search"
+                      class="form-control form-control-sm admin-search"
+                      placeholder="搜索食材名称 / 索引"
+                      @input="debouncedLoadIngredients"
+                    >
+                  </div>
+                </div>
+
+                <div v-if="ingredientsLoading" class="card-body text-secondary">加载中…</div>
+                <div v-else-if="!ingredients.length" class="card-body text-secondary">没有匹配的食材。</div>
+
+                <div v-else class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                    <thead>
+                      <tr>
+                        <th>食材</th>
+                        <th>分类</th>
+                        <th>当季</th>
+                        <th class="text-end">被引用</th>
+                        <th class="text-end">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="item in ingredients" :key="item.id">
+                        <td>
+                          <div class="admin-cell-main">{{ item.name }}</div>
+                          <div class="admin-id text-secondary">{{ item.id }}</div>
+                        </td>
+                        <td class="text-secondary">{{ ingredientCategoryName(item.category) }}</td>
+                        <td class="text-secondary admin-cell-clip">{{ item.season }}</td>
+                        <td class="text-end">
+                          <span class="badge" :class="(item.usedBy ?? 0) > 0 ? 'bg-green-lt' : 'bg-secondary-lt'">{{ item.usedBy ?? 0 }}</span>
+                        </td>
+                        <td class="text-end">
+                          <div class="btn-list justify-content-end flex-nowrap">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" @click="editIngredient(item.id)">编辑</button>
+                            <button type="button" class="btn btn-sm btn-ghost-danger" @click="removeIngredient(item)">删除</button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- 用户管理 -->
+            <section v-else-if="active === 'users'">
+              <div class="page-header mb-3">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <div class="page-pretitle">Users</div>
+                    <h2 class="page-title">用户管理</h2>
+                    <div class="text-secondary mt-1">维护登录账号的昵称、用户名与密码，并查看当前在线情况。</div>
+                  </div>
+                  <div class="col-auto ms-auto d-print-none">
+                    <button type="button" class="btn btn-primary" @click="startCreateUser">
+                      <UIcon name="i-ri-user-add-line" size="16" class="me-1" />
+                      新建账号
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header admin-card-header">
+                  <div class="btn-list">
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      :class="userFilter.state === '' ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="setUserState('')"
+                    >全部</button>
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      :class="userFilter.state === 'online' ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="setUserState('online')"
+                    >在线</button>
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      :class="userFilter.state === 'offline' ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="setUserState('offline')"
+                    >离线</button>
+                  </div>
+                  <div class="ms-auto">
+                    <input
+                      v-model.trim="userFilter.keyword"
+                      type="search"
+                      class="form-control form-control-sm admin-search"
+                      placeholder="搜索用户名 / 昵称"
+                      @input="debouncedLoadUsers"
+                    >
+                  </div>
+                </div>
+
+                <div v-if="userSummary" class="admin-summary">
+                  <span>共 <strong>{{ userSummary.total }}</strong> 个账号</span>
+                  <span class="admin-summary-dot">·</span>
+                  <span>管理员 <strong>{{ userSummary.admins }}</strong> 个</span>
+                  <span class="admin-summary-dot">·</span>
+                  <span>当前在线 <strong class="text-green">{{ userSummary.online }}</strong></span>
+                  <span class="admin-summary-dot">·</span>
+                  <span>活动会话 <strong>{{ userSummary.sessions }}</strong> 个</span>
+                </div>
+
+                <div v-if="userSummary?.roleSource === 'whitelist'" class="alert alert-info admin-inline-alert">
+                  当前用环境变量 <code>ADMIN_USERNAMES</code> 指定管理员名单，因此这里的角色标签只是展示；要按角色授权请去掉该变量。
+                </div>
+
+                <div v-if="usersLoading" class="card-body text-secondary">加载中…</div>
+                <div v-else-if="!users.length" class="card-body text-secondary">没有匹配的账号。</div>
+
+                <div v-else class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                    <thead>
+                      <tr>
+                        <th>账号</th>
+                        <th>用户名</th>
+                        <th>状态</th>
+                        <th>最近活动</th>
+                        <th>加入时间</th>
+                        <th class="text-end">收藏 / 菜单</th>
+                        <th class="text-end">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="item in users" :key="item.id">
+                        <td>
+                          <div class="admin-user-cell">
+                            <UserAvatar :emoji="item.avatarEmoji" :color="item.avatarColor" :size="30" />
+                            <div class="admin-user-meta">
+                              <div class="admin-cell-main">
+                                {{ item.displayName }}
+                                <span v-if="item.isSelf" class="badge bg-azure-lt">本人</span>
+                                <span class="badge" :class="item.role === 'admin' ? 'bg-primary-lt' : 'bg-secondary-lt'">
+                                  {{ item.role === 'admin' ? '管理员' : '普通' }}
+                                </span>
+                              </div>
+                              <div class="admin-id text-secondary">{{ item.id }}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="admin-cell-main">@{{ item.username }}</span>
+                          <div v-if="item.bio" class="admin-id text-secondary">{{ item.bio }}</div>
+                        </td>
+                        <td>
+                          <span class="badge" :class="item.online ? 'bg-success' : 'bg-secondary-lt'">
+                            {{ userState(item) }}
+                          </span>
+                        </td>
+                        <td class="text-secondary text-nowrap">{{ lastSeenText(item.lastSeenAt) }}</td>
+                        <td class="text-secondary text-nowrap">
+                          {{ joinedText(item.createdAt) }}
+                          <div v-if="preferenceText(item)" class="admin-id">{{ preferenceText(item) }}</div>
+                        </td>
+                        <td class="text-end">
+                          <span class="admin-count-pair">
+                            <span :class="item.favorites > 0 ? 'admin-count' : 'admin-count zero'">{{ item.favorites }}</span>
+                            <i aria-hidden="true">/</i>
+                            <span :class="item.menus > 0 ? 'admin-count menu' : 'admin-count zero'">{{ item.menus }}</span>
+                          </span>
+                        </td>
+                        <td class="text-end">
+                          <div class="btn-list justify-content-end flex-nowrap">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" @click="editUser(item)">编辑</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" @click="resetUserPassword(item)">重置密码</button>
+                            <button
+                              type="button"
+                              class="btn btn-sm btn-ghost-danger"
+                              :disabled="item.isSelf"
+                              @click="removeUser(item)"
+                            >删除</button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <p class="text-secondary small mt-3 mb-0">
+                收藏与菜单都按账号保存在服务端，这里是真实数量；未登录时点的心形只存在本机，登录后会自动合并进账号。
+              </p>
+            </section>
+
+            <!-- 操作日志 -->
+            <section v-else-if="active === 'logs'">
+              <div class="page-header mb-3">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <div class="page-pretitle">Activity</div>
+                    <h2 class="page-title">操作日志</h2>
+                    <div class="text-secondary mt-1">后台对菜谱、食材与账号的每一次改动都记在这里，出问题能追到人和时间。</div>
+                  </div>
+                  <div class="col-auto ms-auto d-print-none">
+                    <button type="button" class="btn btn-outline-secondary" :disabled="opLogsLoading" @click="loadOpLogs()">
+                      <UIcon name="i-ri-refresh-line" size="15" class="me-1" />
+                      刷新
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header admin-card-header">
+                  <div class="btn-list">
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      :class="opLogFilter.category === '' ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="setOpLogCategory('')"
+                    >全部</button>
+                    <button
+                      v-for="item in opLogCategoryFacets"
+                      :key="item.id"
+                      type="button"
+                      class="btn btn-sm"
+                      :class="opLogFilter.category === item.id ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="setOpLogCategory(item.id)"
+                    >
+                      {{ item.label }}
+                      <span v-if="item.count > 0" class="badge bg-primary-lt ms-1">{{ item.count }}</span>
+                    </button>
+                  </div>
+                  <div class="ms-auto">
+                    <input
+                      v-model.trim="opLogFilter.keyword"
+                      type="search"
+                      class="form-control form-control-sm admin-search"
+                      placeholder="搜索操作人 / 对象"
+                      @input="debouncedLoadOpLogs"
+                    >
+                  </div>
+                </div>
+
+                <div class="card-header admin-card-header admin-subtoolbar">
+                  <div class="btn-list">
+                    <button
+                      v-for="range in opLogRanges"
+                      :key="range.days"
+                      type="button"
+                      class="btn btn-sm"
+                      :class="opLogFilter.days === range.days ? 'btn-primary' : 'btn-ghost-secondary'"
+                      @click="setOpLogDays(range.days)"
+                    >{{ range.label }}</button>
+                  </div>
+                  <span class="ms-auto text-secondary small">日志按月存放，保留最近 12 个月</span>
+                </div>
+
+                <div v-if="opLogPage" class="admin-summary">
+                  <span>范围内 <strong>{{ opLogPage.summary.total }}</strong> 条</span>
+                  <span class="admin-summary-dot">·</span>
+                  <span>今日 <strong class="text-green">{{ opLogPage.summary.today }}</strong></span>
+                  <span class="admin-summary-dot">·</span>
+                  <span>近 7 天 <strong>{{ opLogPage.summary.week }}</strong></span>
+                  <span class="admin-summary-dot">·</span>
+                  <span>操作人 <strong>{{ opLogPage.summary.actors }}</strong> 位</span>
+                </div>
+
+                <div v-if="opLogsLoading && !opLogs.length" class="card-body text-secondary">加载中…</div>
+                <div v-else-if="!opLogs.length" class="card-body text-secondary">这段时间还没有操作记录。</div>
+
+                <div v-else class="list-group list-group-flush admin-log-list">
+                  <div v-for="entry in opLogs" :key="entry.id" class="list-group-item">
+                    <div class="d-flex gap-3">
+                      <span class="admin-log-dot" :class="entry.category" aria-hidden="true" />
+                      <div class="flex-fill min-w-0">
+                        <div class="d-flex flex-wrap align-items-baseline gap-2">
+                          <strong>{{ entry.actor.displayName }}</strong>
+                          <span class="text-secondary">{{ entry.summary }}</span>
+                          <time class="ms-auto text-secondary small text-nowrap">{{ auditTime(entry.at) }}</time>
+                        </div>
+                        <div class="admin-log-meta">
+                          <span class="badge" :class="entry.category === 'recipe' ? 'bg-primary-lt' : entry.category === 'ingredient' ? 'bg-green-lt' : entry.category === 'user' ? 'bg-azure-lt' : 'bg-secondary-lt'">{{ entry.categoryLabel }}</span>
+                          <span v-if="entry.actor.username">@{{ entry.actor.username }}</span>
+                          <span v-if="entry.ip">{{ entry.ip }}</span>
+                          <span v-if="entry.changes.length" class="admin-log-changes">
+                            <em v-for="field in entry.changes" :key="field">{{ field }}</em>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div v-if="opLogPage?.hasMore" class="card-footer text-center">
+                  <button type="button" class="btn btn-outline-secondary" :disabled="opLogsLoading" @click="loadMoreOpLogs">
+                    {{ opLogsLoading ? '加载中…' : `加载更多（还有 ${opLogPage.total - opLogs.length} 条）` }}
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 投稿审核 -->
+            <section v-else-if="active === 'submissions'">
+              <div class="page-header mb-3">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <div class="page-pretitle">Submissions</div>
+                    <h2 class="page-title">投稿审核</h2>
+                    <div class="text-secondary mt-1">审核用户提交的菜谱。通过后会直接写入菜谱库，退回时可以留下修改建议。</div>
+                  </div>
+                  <div class="col-auto ms-auto d-print-none">
+                    <button type="button" class="btn btn-outline-secondary" :disabled="submissionsLoading" @click="loadSubmissions">
+                      {{ submissionsLoading ? '刷新中…' : '刷新列表' }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card mb-3">
+                <div class="card-header admin-card-header">
+                  <div class="btn-list">
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      :class="submissionFilter === 'pending' ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="submissionFilter = 'pending'"
+                    >待审核 {{ pendingSubmissions.length }}</button>
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      :class="submissionFilter === 'all' ? 'btn-primary' : 'btn-outline-secondary'"
+                      @click="submissionFilter = 'all'"
+                    >全部 {{ submissions.length }}</button>
+                  </div>
+                  <span class="ms-auto text-secondary small">通过后会自动生成不会冲突的菜谱 id</span>
+                </div>
+              </div>
+
+              <div v-if="submissionsLoading" class="card">
+                <div class="card-body text-secondary">加载中…</div>
+              </div>
+              <div v-else-if="!filteredSubmissions.length" class="card">
+                <div class="card-body text-secondary">当前没有待处理的投稿。</div>
+              </div>
+
+              <div v-else class="row row-cards">
+                <div v-for="item in filteredSubmissions" :key="item.id" class="col-12 col-xl-6">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <div>
+                        <span class="badge admin-submission-status" :class="item.status">{{ submissionStatus(item.status) }}</span>
+                        <h3 class="card-title mt-2 mb-1">{{ item.recipe.name }}</h3>
+                        <div class="text-secondary small">{{ item.authorName }} · {{ joinedText(item.createdAt) }}</div>
+                      </div>
+                      <div class="card-actions">
+                        <span class="admin-id text-secondary">{{ item.id }}</span>
+                      </div>
+                    </div>
+
+                    <div class="card-body">
+                      <p class="text-secondary">{{ item.recipe.summary }}</p>
+
+                      <dl class="admin-submission-facts">
+                        <div><dt>分类</dt><dd>{{ submissionCategoryName(item.recipe.category) }}</dd></div>
+                        <div><dt>耗时</dt><dd>{{ item.recipe.time }} 分钟</dd></div>
+                        <div><dt>份量</dt><dd>{{ item.recipe.servings }} 人份</dd></div>
+                        <div><dt>食材</dt><dd>{{ item.recipe.ingredients.length }} 种</dd></div>
+                        <div><dt>步骤</dt><dd>{{ item.recipe.steps.length }} 步</dd></div>
+                      </dl>
+
+                      <details class="admin-submission-detail">
+                        <summary>查看食材与步骤</summary>
+                        <div class="admin-submission-detail-body">
+                          <ul>
+                            <li v-for="ingredient in item.recipe.ingredients" :key="`${ingredient.id}-${ingredient.amount}`">
+                              <strong>{{ ingredientName(ingredient.id) }}</strong>
+                              <span>{{ ingredient.amount }} · {{ ingredient.role === 'main' ? '主料' : '辅料' }}</span>
+                            </li>
+                          </ul>
+                          <ol>
+                            <li v-for="(step, index) in item.recipe.steps" :key="index">{{ step }}</li>
+                          </ol>
+                        </div>
+                      </details>
+                    </div>
+
+                    <div class="card-footer">
+                      <p v-if="item.reviewedBy" class="text-secondary small mb-2">
+                        {{ item.status === 'approved' ? '收录人' : '退回人' }}：{{ item.reviewedBy }} · {{ joinedText(item.updatedAt) }}
+                      </p>
+                      <div v-if="item.reviewNote" class="alert alert-warning py-2 mb-2">
+                        {{ item.reviewNote }}
+                      </div>
+                      <div class="d-flex flex-wrap align-items-center gap-2">
+                        <NuxtLink v-if="item.recipeId" :to="`/recipes/${item.recipeId}`" target="_blank" class="btn btn-sm btn-outline-secondary">
+                          查看已收录菜谱
+                        </NuxtLink>
+                        <div v-if="item.status === 'pending'" class="btn-list ms-auto">
+                          <button type="button" class="btn btn-sm btn-outline-danger" @click="rejectSubmission(item)">退回</button>
+                          <button type="button" class="btn btn-sm btn-primary" :disabled="submissionPendingId === item.id" @click="approveSubmission(item)">
+                            {{ submissionPendingId === item.id ? '处理中…' : '通过并收录' }}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </template>
+        </div>
+      </div>
     </div>
 
     <!-- 菜谱编辑抽屉 -->
@@ -653,32 +779,32 @@
             <p class="admin-drawer-kicker">{{ recipeEditor.isNew ? 'New recipe' : 'Edit recipe' }}</p>
             <h2>{{ recipeEditor.isNew ? '新建菜谱' : recipeEditor.form.name || '编辑菜谱' }}</h2>
           </div>
-          <button type="button" class="admin-icon-btn" aria-label="关闭" @click="closeRecipeEditor">
+          <button type="button" class="btn btn-sm btn-ghost-secondary" aria-label="关闭" @click="closeRecipeEditor">
             <UIcon name="i-ri-close-line" size="18" />
           </button>
         </header>
 
         <div class="admin-drawer-body">
-          <div v-if="recipeEditor.error" class="admin-alert">{{ recipeEditor.error }}</div>
+          <div v-if="recipeEditor.error" class="alert alert-danger">{{ recipeEditor.error }}</div>
 
           <div class="admin-form-grid">
             <label class="admin-field">
               <span>菜名 <em>*</em></span>
-              <input v-model.trim="recipeEditor.form.name" type="text" placeholder="例如：西红柿炒鸡蛋">
+              <input v-model.trim="recipeEditor.form.name" type="text" class="form-control" placeholder="例如：西红柿炒鸡蛋">
             </label>
             <label class="admin-field">
               <span>菜谱 id <em>*</em></span>
-              <input v-model.trim="recipeEditor.form.id" type="text" placeholder="xihongshi-chao-jidan" :disabled="!recipeEditor.isNew">
+              <input v-model.trim="recipeEditor.form.id" type="text" class="form-control" placeholder="xihongshi-chao-jidan" :disabled="!recipeEditor.isNew">
             </label>
             <label class="admin-field">
               <span>分类 <em>*</em></span>
-              <select v-model="recipeEditor.form.category">
+              <select v-model="recipeEditor.form.category" class="form-select">
                 <option v-for="item in recipeCategories" :key="item.id" :value="item.id">{{ item.name }}</option>
               </select>
             </label>
             <label class="admin-field">
               <span>难度 <em>*</em></span>
-              <select v-model="recipeEditor.form.difficulty">
+              <select v-model="recipeEditor.form.difficulty" class="form-select">
                 <option value="easy">新手友好</option>
                 <option value="medium">需要些功夫</option>
                 <option value="hard">挑战进阶</option>
@@ -686,78 +812,79 @@
             </label>
             <label class="admin-field">
               <span>耗时（分钟）<em>*</em></span>
-              <input v-model.number="recipeEditor.form.time" type="number" min="1" max="600">
+              <input v-model.number="recipeEditor.form.time" type="number" min="1" max="600" class="form-control">
             </label>
             <label class="admin-field">
               <span>人份 <em>*</em></span>
-              <input v-model.number="recipeEditor.form.servings" type="number" min="1" max="20">
+              <input v-model.number="recipeEditor.form.servings" type="number" min="1" max="20" class="form-control">
             </label>
             <label class="admin-field full">
               <span>口味 <em>*</em></span>
-              <input v-model.trim="recipeEditor.form.taste" type="text" placeholder="例如：酸甜、咸鲜微辣">
+              <input v-model.trim="recipeEditor.form.taste" type="text" class="form-control" placeholder="例如：酸甜、咸鲜微辣">
             </label>
             <label class="admin-field full">
               <span>简介 <em>*</em></span>
-              <textarea v-model.trim="recipeEditor.form.summary" rows="2" placeholder="一句话说明这道菜的特点" />
+              <textarea v-model.trim="recipeEditor.form.summary" rows="2" class="form-control" placeholder="一句话说明这道菜的特点" />
             </label>
           </div>
 
           <section class="admin-form-section">
             <div class="admin-form-section-head">
               <h3>食材</h3>
-              <button type="button" class="admin-link" @click="addRecipeIngredient">+ 添加一行</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" @click="addRecipeIngredient">+ 添加一行</button>
             </div>
             <div v-for="(row, index) in recipeEditor.form.ingredients" :key="index" class="admin-ing-row">
-              <select v-model="row.id">
+              <select v-model="row.id" class="form-select">
                 <option value="">选择食材</option>
                 <optgroup v-for="group in ingredientOptions" :key="group.id" :label="group.name">
                   <option v-for="opt in group.items" :key="opt.id" :value="opt.id">{{ opt.name }}</option>
                 </optgroup>
               </select>
-              <input v-model.trim="row.amount" type="text" placeholder="用量，如 200 克">
-              <select v-model="row.role">
+              <input v-model.trim="row.amount" type="text" class="form-control" placeholder="用量，如 200 克">
+              <select v-model="row.role" class="form-select">
                 <option value="main">主料</option>
                 <option value="seasoning">辅料/调味</option>
               </select>
-              <button type="button" class="admin-icon-btn" aria-label="删除这一行" @click="recipeEditor.form.ingredients.splice(index, 1)">
+              <button type="button" class="btn btn-sm btn-ghost-danger" aria-label="删除这一行" @click="recipeEditor.form.ingredients.splice(index, 1)">
                 <UIcon name="i-ri-delete-bin-line" size="15" />
               </button>
             </div>
-            <p v-if="!recipeEditor.form.ingredients.length" class="admin-muted">还没有食材，点击右上角添加。</p>
+            <p v-if="!recipeEditor.form.ingredients.length" class="text-secondary small mb-0">还没有食材，点击右上角添加。</p>
           </section>
 
           <section class="admin-form-section">
             <div class="admin-form-section-head">
               <h3>制作步骤</h3>
-              <button type="button" class="admin-link" @click="recipeEditor.form.steps.push('')">+ 添加步骤</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" @click="recipeEditor.form.steps.push('')">+ 添加步骤</button>
             </div>
             <div v-for="(_, index) in recipeEditor.form.steps" :key="index" class="admin-step-row">
               <span class="admin-step-no">{{ String(index + 1).padStart(2, '0') }}</span>
-              <textarea v-model="recipeEditor.form.steps[index]" rows="2" placeholder="描述这一步要做什么" />
-              <button type="button" class="admin-icon-btn" aria-label="删除这一步" @click="recipeEditor.form.steps.splice(index, 1)">
+              <textarea v-model="recipeEditor.form.steps[index]" rows="2" class="form-control" placeholder="描述这一步要做什么" />
+              <button type="button" class="btn btn-sm btn-ghost-danger" aria-label="删除这一步" @click="recipeEditor.form.steps.splice(index, 1)">
                 <UIcon name="i-ri-delete-bin-line" size="15" />
               </button>
             </div>
-            <p v-if="!recipeEditor.form.steps.length" class="admin-muted">还没有步骤，点击右上角添加。</p>
+            <p v-if="!recipeEditor.form.steps.length" class="text-secondary small mb-0">还没有步骤，点击右上角添加。</p>
           </section>
 
           <section class="admin-form-section">
             <div class="admin-form-section-head">
               <h3>小贴士</h3>
-              <button type="button" class="admin-link" @click="recipeEditor.form.tips.push('')">+ 添加贴士</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" @click="recipeEditor.form.tips.push('')">+ 添加贴士</button>
             </div>
             <div v-for="(_, index) in recipeEditor.form.tips" :key="index" class="admin-tip-row">
-              <textarea v-model="recipeEditor.form.tips[index]" rows="1" placeholder="可选，例如：番茄先炒出汁" />
-              <button type="button" class="admin-icon-btn" aria-label="删除这条贴士" @click="recipeEditor.form.tips.splice(index, 1)">
+              <textarea v-model="recipeEditor.form.tips[index]" rows="1" class="form-control" placeholder="可选，例如：番茄先炒出汁" />
+              <button type="button" class="btn btn-sm btn-ghost-danger" aria-label="删除这条贴士" @click="recipeEditor.form.tips.splice(index, 1)">
                 <UIcon name="i-ri-delete-bin-line" size="15" />
               </button>
             </div>
+            <p v-if="!recipeEditor.form.tips.length" class="text-secondary small mb-0">还没有贴士，点击右上角添加。</p>
           </section>
         </div>
 
         <footer class="admin-drawer-foot">
-          <button type="button" class="admin-ghost" @click="closeRecipeEditor">取消</button>
-          <button type="button" class="admin-primary" :disabled="recipeEditor.saving" @click="saveRecipe">
+          <button type="button" class="btn btn-outline-secondary" @click="closeRecipeEditor">取消</button>
+          <button type="button" class="btn btn-primary" :disabled="recipeEditor.saving" @click="saveRecipe">
             {{ recipeEditor.saving ? '保存中…' : '保存菜谱' }}
           </button>
         </footer>
@@ -772,40 +899,40 @@
             <p class="admin-drawer-kicker">{{ ingredientEditor.isNew ? 'New ingredient' : 'Edit ingredient' }}</p>
             <h2>{{ ingredientEditor.isNew ? '新建食材' : ingredientEditor.form.name || '编辑食材' }}</h2>
           </div>
-          <button type="button" class="admin-icon-btn" aria-label="关闭" @click="closeIngredientEditor">
+          <button type="button" class="btn btn-sm btn-ghost-secondary" aria-label="关闭" @click="closeIngredientEditor">
             <UIcon name="i-ri-close-line" size="18" />
           </button>
         </header>
 
         <div class="admin-drawer-body">
-          <div v-if="ingredientEditor.error" class="admin-alert">{{ ingredientEditor.error }}</div>
+          <div v-if="ingredientEditor.error" class="alert alert-danger">{{ ingredientEditor.error }}</div>
 
           <div class="admin-form-grid">
             <label class="admin-field">
               <span>名称 <em>*</em></span>
-              <input v-model.trim="ingredientEditor.form.name" type="text" placeholder="例如：番茄">
+              <input v-model.trim="ingredientEditor.form.name" type="text" class="form-control" placeholder="例如：番茄">
             </label>
             <label class="admin-field">
               <span>食材 id <em>*</em></span>
-              <input v-model.trim="ingredientEditor.form.id" type="text" placeholder="fanqie" :disabled="!ingredientEditor.isNew">
+              <input v-model.trim="ingredientEditor.form.id" type="text" class="form-control" placeholder="fanqie" :disabled="!ingredientEditor.isNew">
             </label>
             <label class="admin-field full">
               <span>分类 <em>*</em></span>
-              <select v-model="ingredientEditor.form.category">
+              <select v-model="ingredientEditor.form.category" class="form-select">
                 <option v-for="item in ingredientCategories" :key="item.id" :value="item.id">{{ item.name }}</option>
               </select>
             </label>
             <label class="admin-field full">
               <span>当季 <em>*</em></span>
-              <input v-model.trim="ingredientEditor.form.season" type="text" placeholder="例如：夏秋">
+              <input v-model.trim="ingredientEditor.form.season" type="text" class="form-control" placeholder="例如：夏秋">
             </label>
             <label class="admin-field full">
               <span>储存 <em>*</em></span>
-              <input v-model.trim="ingredientEditor.form.storage" type="text" placeholder="例如：常温存放，成熟后冷藏">
+              <input v-model.trim="ingredientEditor.form.storage" type="text" class="form-control" placeholder="例如：常温存放，成熟后冷藏">
             </label>
             <label class="admin-field full">
               <span>挑选 <em>*</em></span>
-              <textarea v-model.trim="ingredientEditor.form.pick" rows="2" placeholder="如何挑到好的" />
+              <textarea v-model.trim="ingredientEditor.form.pick" rows="2" class="form-control" placeholder="如何挑到好的" />
             </label>
           </div>
 
@@ -817,13 +944,13 @@
                 <span>{{ item.amount }} · {{ item.role === 'main' ? '主料' : '辅料' }}</span>
               </li>
             </ul>
-            <p class="admin-muted">改名会影响 id 引用，请谨慎；删除前需先调整这些菜谱。</p>
+            <p class="text-secondary small mb-0">改名会影响 id 引用，请谨慎；删除前需先调整这些菜谱。</p>
           </div>
         </div>
 
         <footer class="admin-drawer-foot">
-          <button type="button" class="admin-ghost" @click="closeIngredientEditor">取消</button>
-          <button type="button" class="admin-primary" :disabled="ingredientEditor.saving" @click="saveIngredient">
+          <button type="button" class="btn btn-outline-secondary" @click="closeIngredientEditor">取消</button>
+          <button type="button" class="btn btn-primary" :disabled="ingredientEditor.saving" @click="saveIngredient">
             {{ ingredientEditor.saving ? '保存中…' : '保存食材' }}
           </button>
         </footer>
@@ -838,50 +965,50 @@
             <p class="admin-drawer-kicker">{{ userEditor.isNew ? 'New account' : 'Edit account' }}</p>
             <h2>{{ userEditor.isNew ? '新建账号' : (userEditor.form.displayName || '编辑账号') }}</h2>
           </div>
-          <button type="button" class="admin-icon-btn" aria-label="关闭" @click="closeUserEditor">
+          <button type="button" class="btn btn-sm btn-ghost-secondary" aria-label="关闭" @click="closeUserEditor">
             <UIcon name="i-ri-close-line" size="18" />
           </button>
         </header>
 
         <div class="admin-drawer-body">
-          <div v-if="userEditor.error" class="admin-alert">{{ userEditor.error }}</div>
+          <div v-if="userEditor.error" class="alert alert-danger">{{ userEditor.error }}</div>
 
           <div class="admin-form-grid">
             <label class="admin-field full">
               <span>昵称 <em>*</em></span>
-              <input v-model.trim="userEditor.form.displayName" type="text" placeholder="2–20 个字符">
+              <input v-model.trim="userEditor.form.displayName" type="text" class="form-control" placeholder="2–20 个字符">
             </label>
             <label class="admin-field full">
               <span>用户名 <em>*</em></span>
-              <input v-model.trim="userEditor.form.username" type="text" placeholder="3–24 位字母、数字或下划线">
+              <input v-model.trim="userEditor.form.username" type="text" class="form-control" placeholder="3–24 位字母、数字或下划线">
             </label>
             <label class="admin-field full">
               <span>角色</span>
-              <select v-model="userEditor.form.role">
+              <select v-model="userEditor.form.role" class="form-select">
                 <option value="user">普通用户 · 只能使用前台</option>
                 <option value="admin">管理员 · 可进入后台</option>
               </select>
             </label>
             <label v-if="userEditor.isNew" class="admin-field full">
               <span>初始密码 <em>*</em></span>
-              <input v-model="userEditor.form.password" type="password" placeholder="至少 8 位">
+              <input v-model="userEditor.form.password" type="password" class="form-control" placeholder="至少 8 位">
             </label>
           </div>
 
           <div v-if="!userEditor.isNew" class="admin-ref-box">
             <h3>修改说明</h3>
-            <p class="admin-muted">
+            <p class="text-secondary small mb-2">
               改名只影响昵称与用户名的显示，不会改动密码。需要更换密码请回到列表使用「重置密码」。
             </p>
-            <p class="admin-muted">
+            <p class="text-secondary small mb-0">
               管理员可以进入后台；不允许取消自己的权限，也不允许把最后一个管理员降级。
             </p>
           </div>
         </div>
 
         <footer class="admin-drawer-foot">
-          <button type="button" class="admin-ghost" @click="closeUserEditor">取消</button>
-          <button type="button" class="admin-primary" :disabled="userEditor.saving" @click="saveUser">
+          <button type="button" class="btn btn-outline-secondary" @click="closeUserEditor">取消</button>
+          <button type="button" class="btn btn-primary" :disabled="userEditor.saving" @click="saveUser">
             {{ userEditor.saving ? '保存中…' : '保存账号' }}
           </button>
         </footer>
@@ -933,6 +1060,8 @@ const { openAuthModal } = useAuthModal()
 const router = useRouter()
 
 const active = ref<ModuleId>('overview')
+const sideOpen = ref(false)
+const { isDark } = useTheme()
 const authState = ref<AuthState>('checking')
 const toast = ref<{ message: string, type: 'ok' | 'error' } | null>(null)
 
@@ -1756,844 +1885,406 @@ async function logout(account: { displayName: string }) {
   router.push('/')
 }
 
-useHead({ title: '内容管理后台 · 食上最强' })
+useHead({
+  title: '内容管理后台 · 食上最强',
+  link: [
+    { rel: 'stylesheet', href: '/vendor/tabler/tabler.min.css' },
+  ],
+})
 </script>
 
 <style scoped>
-.admin {
-  --admin-radius: 14px;
+/* Tabler（Bootstrap 5）后台外壳：只覆盖必要的间距与自定义组件，其余交给模板 CSS */
+.admin-shell {
+  --tblr-primary: #3a7d44;
+  --tblr-primary-rgb: 58, 125, 68;
+  --tblr-primary-darken: #336e3c;
+  --tblr-primary-lt: #eaf4ec;
+  --tblr-primary-lt-rgb: 234, 244, 236;
+
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
+  max-width: none;
+  margin: 0;
+  background: var(--tblr-body-bg);
+  color: var(--tblr-body-color);
 }
 
-/* 顶栏 */
-.admin-top {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(14px);
+.admin-shell[data-bs-theme='dark'] {
+  --tblr-primary: #4c9a5a;
+  --tblr-primary-rgb: 76, 154, 90;
+  --tblr-primary-darken: #439552;
+  --tblr-primary-lt: rgba(76, 154, 90, 0.18);
+  --tblr-primary-lt-rgb: 76, 154, 90;
 }
 
-.admin-top-inner {
+/* 侧栏 */
+.admin-side {
+  display: flex;
+  flex-direction: column;
+  background: var(--tblr-bg-surface);
+  border-right: var(--tblr-border-width) solid var(--tblr-border-color);
+  padding-bottom: 0;
+  overscroll-behavior: contain;
+}
+
+.admin-side > .container-fluid {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+.admin-side .navbar-nav {
+  flex-direction: column;
+  flex-grow: 1;
+  align-items: stretch;
+}
+
+.admin-brand {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: 1360px;
-  height: 68px;
-  margin: 0 auto;
-  padding: 0 24px;
+  gap: 10px;
+  margin: 0;
+  padding: 16px 20px;
+  border: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-decoration: none;
 }
 
-.admin-brand { display: flex; align-items: center; gap: 12px; }
-
-.admin-mark {
+.admin-brand-mark {
   display: grid;
   width: 34px;
   height: 34px;
+  flex: none;
   place-items: center;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #0b0c0a;
+  border-radius: 8px;
+  background: #d5ed8b;
+  color: #1b1d17;
   font-size: 16px;
   font-weight: 800;
 }
 
-.admin-brand-text { display: flex; flex-direction: column; line-height: 1.35; }
-.admin-brand-text strong { font-size: 15px; letter-spacing: 0.02em; }
-.admin-brand-text span { color: var(--muted); font-size: 12px; }
+.admin-brand-text { display: flex; flex-direction: column; min-width: 0; }
+.admin-brand-text strong { font-size: 14px; letter-spacing: 0.01em; }
+.admin-brand-text small { color: var(--tblr-secondary); font-size: 11px; }
 
-.admin-top-actions { display: flex; align-items: center; gap: 10px; }
-
-.admin-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+.admin-side .navbar-collapse {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 8px 12px;
 }
 
-.admin-ghost:hover { border-color: var(--accent); background: var(--surface-soft); }
-.admin-ghost:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.admin-user {
-  display: inline-flex;
+.admin-side .nav-link {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 12px 0 5px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface-soft);
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
+  justify-content: flex-start;
+  gap: 10px;
+  border-radius: var(--tblr-border-radius);
+  color: var(--tblr-body-color);
+  font-size: 13.5px;
+  padding: 8px 12px;
 }
+
+.admin-side .nav-link:hover { background: var(--tblr-bg-surface-secondary); }
+
+.admin-side .nav-item.active > .nav-link {
+  background: var(--tblr-primary-lt);
+  color: var(--tblr-primary);
+  font-weight: 600;
+}
+
+.admin-side .nav-link-icon { display: inline-flex; flex: none; color: inherit; }
+.admin-side .nav-link-title { flex: 1 1 auto; min-width: 0; }
+.admin-side .badge { font-size: 11px; }
+
+.admin-side-stats {
+  margin: 12px 4px 8px;
+  padding: 10px 12px;
+  border: var(--tblr-border-width) solid var(--tblr-border-color);
+  border-radius: var(--tblr-border-radius-lg);
+  background: var(--tblr-bg-surface-secondary);
+}
+
+.admin-side-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 12.5px;
+  color: var(--tblr-secondary);
+}
+
+.admin-side-stat strong { color: var(--tblr-body-color); font-size: 13px; }
+
+.admin-side-note {
+  margin: 4px 8px 0;
+  color: var(--tblr-secondary);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.admin-side-note code {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--tblr-bg-surface-secondary);
+  color: var(--tblr-body-color);
+  font-size: 11px;
+}
+
+/* 顶栏 */
+.admin-topbar {
+  min-height: 3.5rem;
+  padding: 0;
+  border-bottom: var(--tblr-border-width) solid var(--tblr-border-color);
+  background: var(--tblr-bg-surface);
+}
+
+.admin-topbar .container-xl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 3.5rem;
+}
+
+.admin-user-btn { display: inline-flex; align-items: center; gap: 8px; padding-left: 6px; }
+.admin-user-name { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .admin-avatar {
   display: grid;
   width: 24px;
   height: 24px;
+  flex: none;
   place-items: center;
   border-radius: 50%;
-  background: var(--accent);
-  color: #0b0c0a;
+  background: var(--tblr-primary-lt);
+  color: var(--tblr-primary);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
-.admin-user-name { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 页面头 */
+.admin-shell .page-header { margin-bottom: 0; }
+.admin-shell .page-pretitle { color: var(--tblr-secondary); font-size: 11px; letter-spacing: 0.08em; }
+.admin-shell .page-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
 
-/* 布局 */
-.admin-body {
-  display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
-  gap: 32px;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 32px 24px 96px;
-}
+/* 卡片头里的筛选条 */
+.admin-card-header { flex-wrap: wrap; gap: 10px; }
+.admin-subtoolbar { border-top: 0; padding-top: 0; }
+.admin-card-header .btn-list { flex-wrap: wrap; gap: 6px; }
 
-.admin-side {
-  position: sticky;
-  top: 100px;
-  align-self: start;
+.admin-search { width: 220px; max-width: 100%; }
+
+/* 卡片内小字 */
+.admin-cell-main { font-weight: 600; line-height: 1.4; }
+.admin-id { font-size: 11.5px; }
+.admin-cell-clip { max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.admin-user-cell { display: flex; align-items: center; gap: 10px; }
+.admin-user-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.admin-user-meta .badge { margin-left: 4px; }
+
+.admin-count-pair { display: inline-flex; align-items: baseline; gap: 5px; font-size: 13px; }
+.admin-count-pair i { color: var(--tblr-secondary); font-style: normal; font-size: 11px; }
+.admin-count { color: var(--tblr-body-color); font-weight: 600; }
+.admin-count.menu { color: var(--tblr-primary); }
+.admin-count.zero { color: var(--tblr-secondary); font-weight: 400; }
+
+.admin-summary {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.admin-nav { display: flex; flex-direction: column; gap: 4px; }
-
-.admin-nav-item {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 11px 14px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 14px;
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.admin-nav-item:hover { color: var(--text); background: var(--surface-soft); }
-
-.admin-nav-item.active {
-  border-color: var(--line-strong);
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 700;
-}
-
-.admin-nav-badge {
-  margin-left: auto;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #0b0c0a;
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 700;
-}
-
-.admin-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--admin-radius);
-  background: var(--surface-soft);
-}
-
-.admin-stat-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
-.admin-stat-row span { color: var(--muted); }
-.admin-stat-row strong { font-size: 15px; }
-.admin-stat-row strong.ok { color: var(--accent); }
-.admin-stat-row strong.warn { color: #e8a85f; }
-
-.admin-side-note {
-  margin: 0;
-  padding: 0 4px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.admin-side-note code {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--surface);
-  font-size: 11px;
-}
-
-/* 主区 */
-.admin-main { min-width: 0; }
-
-.admin-cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.admin-card {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--admin-radius);
-  background: var(--surface-soft);
+  padding: 10px 20px;
+  border-bottom: var(--tblr-border-width) solid var(--tblr-border-color);
+  color: var(--tblr-secondary);
+  font-size: 12.5px;
 }
 
-.admin-card-label { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; }
-.admin-card-value { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
-.admin-card-hint { color: var(--muted); font-size: 12px; }
+.admin-summary strong { color: var(--tblr-body-color); }
+.admin-summary-dot { opacity: 0.5; }
 
-.admin-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+.admin-inline-alert { margin: 12px 20px; font-size: 12.5px; }
+
+/* 分布条 */
+.admin-bar-row + .admin-bar-row { margin-top: 14px; }
+.admin-bar-row .progress { height: 8px; }
+.admin-bar-row .progress-bar { background: var(--tblr-primary); }
+
+.admin-issue-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; font-size: 13px; }
+.admin-issue-row .badge { flex: none; margin-top: 1px; }
+
+.admin-lock-icon {
+  display: inline-grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tblr-bg-surface-secondary);
+  color: var(--tblr-secondary);
 }
 
-.admin-panel {
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--admin-radius);
-  background: var(--surface-soft);
-}
-
-.admin-panel + .admin-panel { margin-top: 0; }
-.admin-columns + .admin-panel { margin-top: 0; }
-
-.admin-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.admin-panel-title { margin: 0 0 16px; font-size: 15px; font-weight: 700; }
-.admin-panel-head .admin-panel-title { margin-bottom: 0; }
-
-.admin-bars { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
-
-.admin-bars li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 34px; align-items: center; gap: 12px; }
-.admin-bar-label { color: var(--muted); font-size: 13px; }
-.admin-bar-track { height: 6px; border-radius: 999px; background: var(--surface); overflow: hidden; }
-.admin-bar-track i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.6s ease; }
-.admin-bar-value { text-align: right; font-size: 13px; font-weight: 700; }
-
-.admin-ok {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: var(--accent);
-  font-size: 14px;
-}
-
-.admin-issues { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
-
-.admin-issues li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--surface);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.admin-issue-level {
+/* 操作日志 */
+.admin-log-list .list-group-item { padding: 12px 20px; }
+.admin-log-dot {
+  width: 8px;
+  height: 8px;
   flex: none;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: rgba(232, 168, 95, 0.18);
-  color: #e8a85f;
-  font-size: 11px;
-  font-weight: 700;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--tblr-secondary);
 }
 
-.admin-issues li.error .admin-issue-level { background: rgba(232, 95, 95, 0.18); color: #e85f5f; }
+.admin-log-dot.recipe { background: #0054a6; }
+.admin-log-dot.ingredient { background: #2fb344; }
+.admin-log-dot.user { background: #4299e1; }
+.admin-log-dot.system { background: #f76707; }
 
-/* 工具栏 */
-.admin-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.admin-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-
-.admin-chip {
-  height: 32px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.admin-chip:hover { color: var(--text); border-color: var(--line-strong); }
-
-.admin-chip.active {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #0b0c0a;
-  font-weight: 700;
-}
-
-.admin-search {
-  width: 240px;
-  height: 36px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
-}
-
-.admin-search:focus { border-color: var(--accent); }
-.admin-search::placeholder { color: var(--muted); }
-
-/* 表格 */
-.admin-table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--admin-radius);
-  background: var(--surface-soft);
-}
-
-.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-
-.admin-table th {
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-align: left;
-  white-space: nowrap;
-}
-
-.admin-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.admin-table tbody tr:last-child td { border-bottom: 0; }
-.admin-table tbody tr { transition: background 0.2s ease; }
-.admin-table tbody tr:hover { background: var(--surface); }
-
-.admin-table .num { text-align: right; white-space: nowrap; }
-.admin-table td.nowrap { white-space: nowrap; }
-.admin-table.wide { min-width: 720px; }
-.admin-table.wide th, .admin-table.wide td { padding-left: 12px; padding-right: 12px; }
-.admin-table.wide .admin-link { padding: 4px 6px; }
-.admin-count-pair { display: inline-flex; align-items: baseline; gap: 4px; }
-.admin-count-pair i { color: var(--muted); font-style: normal; opacity: 0.5; }
-.admin-table td strong { display: block; font-weight: 600; }
-
-.admin-id {
-  display: block;
-  margin-top: 3px;
-  color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-}
-
-.admin-cell-clip { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-.admin-badge {
-  display: inline-block;
-  min-width: 24px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  text-align: center;
-}
-
-.admin-badge.used { background: rgba(232, 168, 95, 0.16); color: #e8a85f; }
-.admin-badge.online { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
-.admin-badge.self { margin-left: 6px; background: var(--surface); color: var(--muted); font-weight: 600; }
-.admin-badge.self + * { margin-left: 0; }
-.admin-badge.role-admin { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
-.admin-badge.role-user { background: var(--surface); color: var(--muted); font-weight: 600; }
-
-/* 数据体检底部的清理入口 */
-.admin-cleanup {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--line);
-}
-
-.admin-cleanup strong { display: block; margin-bottom: 4px; font-size: 13px; }
-.admin-cleanup p { margin: 0; font-size: 12px; line-height: 1.6; }
-.admin-cleanup button { flex: 0 0 auto; }
-.admin-role-note { margin: -8px 0 16px; font-size: 12px; }
-
-/* 用户管理 */
-.admin-user-summary {
+.admin-log-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-size: 13px;
+  margin-top: 5px;
+  color: var(--tblr-secondary);
+  font-size: 11.5px;
 }
 
-.admin-user-summary strong { color: var(--text); font-weight: 700; }
-.admin-user-summary strong.ok { color: var(--accent); }
-.admin-user-summary .dot { opacity: 0.4; }
+.admin-log-meta .badge { color: var(--tblr-body-color); font-weight: 500; }
 
-.admin-users-note { margin-top: 20px; }
+.admin-log-changes { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 
-/* 投稿审核 */
-.admin-submission-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+.admin-log-changes em {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--tblr-bg-surface-secondary);
+  color: var(--tblr-secondary);
+  font-style: normal;
 }
 
-.admin-submission-card {
-  display: flex;
-  flex-direction: column;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface-soft);
-}
-
-.admin-submission-card header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.admin-submission-status {
-  display: inline-flex;
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: var(--gold-soft);
-  color: var(--gold);
-  font-size: 10px;
-}
-
-.admin-submission-status.approved {
-  background: rgba(213, 237, 139, 0.1);
-  color: var(--accent);
-}
-
-.admin-submission-status.rejected {
-  background: rgba(232, 95, 95, 0.1);
-  color: #e88888;
-}
-
-.admin-submission-card h3 {
-  margin: 8px 0 0;
-  font-size: 18px;
-}
-
-.admin-submission-card header p {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.admin-submission-summary {
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.65;
-}
-
+/* 投稿卡片 */
 .admin-submission-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  margin: 14px 0 0;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  gap: 8px 22px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--tblr-border-radius);
+  background: var(--tblr-bg-surface-secondary);
 }
 
-.admin-submission-facts div {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-}
+.admin-submission-facts div { display: flex; align-items: baseline; gap: 6px; }
+.admin-submission-facts dt { color: var(--tblr-secondary); font-weight: 400; font-size: 11.5px; }
+.admin-submission-facts dd { margin: 0; font-size: 13px; font-weight: 600; }
 
-.admin-submission-facts dt {
-  color: var(--faint);
-  font-size: 10px;
-}
-
-.admin-submission-facts dd {
-  margin: 0;
-  font-size: 11px;
-}
-
-.admin-submission-detail {
-  margin-top: 10px;
-}
-
-.admin-submission-detail summary {
-  color: var(--accent);
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.admin-submission-detail-body {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 18px;
-  margin-top: 10px;
-  padding: 12px;
-  border-radius: 10px;
-  background: var(--surface);
-}
-
+.admin-submission-detail { border-top: var(--tblr-border-width) dashed var(--tblr-border-color); padding-top: 10px; }
+.admin-submission-detail > summary { cursor: pointer; color: var(--tblr-primary); font-size: 12.5px; }
+.admin-submission-detail-body { margin-top: 10px; font-size: 12.5px; }
 .admin-submission-detail-body ul,
-.admin-submission-detail-body ol {
-  display: grid;
-  gap: 5px;
-  margin: 0;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.55;
-}
+.admin-submission-detail-body ol { margin: 0 0 10px; padding-left: 18px; }
+.admin-submission-detail-body li { margin-bottom: 4px; line-height: 1.6; }
+.admin-submission-detail-body li span { margin-left: 6px; color: var(--tblr-secondary); }
 
-.admin-submission-detail-body ul {
-  padding-left: 0;
-  list-style: none;
-}
-
-.admin-submission-detail-body li strong {
-  margin-right: 6px;
-  color: var(--text);
-}
-
-.admin-submission-card footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 14px;
-}
-
-.admin-submission-reviewer {
-  margin: 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.55;
-}
-
-.admin-submission-review {
-  margin: 0;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.55;
-}
-
-.admin-submission-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: auto;
-}
-
-.admin-user-cell { display: flex; align-items: center; gap: 10px; }
-.admin-user-meta { display: flex; flex-direction: column; min-width: 0; }
-.admin-user-meta strong { display: flex; align-items: center; }
-.admin-user-name-cell { display: block; }
-.admin-user-bio {
-  display: block;
-  max-width: 220px;
-  margin-top: 4px;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.admin-user-pref {
-  display: block;
-  margin-top: 3px;
-  color: var(--accent);
-  font-size: 11px;
-}
-
-.admin-count {
-  display: inline-block;
-  min-width: 26px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--gold-soft, rgba(232, 168, 95, 0.16));
-  color: var(--gold, #e8a85f);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-.admin-count.zero { background: transparent; color: var(--muted); opacity: 0.5; }
-.admin-count.menu {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
-}
-
-.admin-link:disabled { opacity: 0.4; cursor: not-allowed; }
-.admin-link.neutral { color: var(--muted); }
-.admin-link.neutral:hover { background: var(--surface); color: var(--text); }
-
-.admin-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
-.admin-row-actions-wide { gap: 2px; }
-.admin-row-sep {
-  width: 1px;
-  height: 12px;
-  background: var(--line-strong);
-  opacity: 0.5;
-}
-
-.admin-link {
-  padding: 4px 8px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.admin-link:hover { background: var(--surface); }
-.admin-link.danger { color: #e8a85f; }
-
-.admin-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 36px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #0b0c0a;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: filter 0.2s ease;
-}
-
-.admin-primary:hover { filter: brightness(1.06); }
-.admin-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-
-.admin-empty { padding: 56px 0; color: var(--muted); font-size: 14px; text-align: center; }
-.admin-muted { margin: 0; color: var(--muted); font-size: 13px; }
-
-/* 未登录 */
-.admin-lock {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  max-width: 420px;
-  margin: 96px auto 0;
-  padding: 48px 32px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface-soft);
-  text-align: center;
-}
-
-.admin-lock h1 { margin: 0; font-size: 22px; }
-.admin-lock p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-.admin-lock-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.admin-submission-status.approved { background: var(--tblr-success-lt); color: #1f7a30; }
+.admin-submission-status.pending { background: #fff3e0; color: #a15200; }
+.admin-submission-status.rejected { background: #fdebeb; color: #a52a2a; }
 
 /* 抽屉 */
 .admin-drawer-mask {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 1050;
   display: flex;
   justify-content: flex-end;
-  background: rgba(6, 7, 5, 0.55);
+  background: rgba(4, 10, 17, 0.5);
   backdrop-filter: blur(2px);
 }
 
 .admin-drawer {
   display: flex;
   flex-direction: column;
-  width: min(720px, 100%);
+  width: min(760px, 100%);
   height: 100%;
-  background: var(--bg-elevated);
-  border-left: 1px solid var(--line-strong);
-  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.35);
-  animation: drawer-in 0.24s ease;
+  background: var(--tblr-bg-surface);
+  color: var(--tblr-body-color);
+  box-shadow: -8px 0 40px rgba(4, 10, 17, 0.18);
+  animation: admin-drawer-in 0.22s ease;
 }
 
-.admin-drawer.narrow { width: min(520px, 100%); }
+.admin-drawer.narrow { width: min(480px, 100%); }
 
-@keyframes drawer-in {
-  from { transform: translateX(28px); opacity: 0.6; }
-  to { transform: none; opacity: 1; }
+@keyframes admin-drawer-in {
+  from { transform: translateX(24px); opacity: 0.4; }
+  to { transform: translateX(0); opacity: 1; }
 }
 
 .admin-drawer-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
-  padding: 22px 26px;
-  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: var(--tblr-border-width) solid var(--tblr-border-color);
 }
 
+.admin-drawer-head h2 { margin: 2px 0 0; font-size: 1.05rem; font-weight: 700; }
+
 .admin-drawer-kicker {
-  margin: 0 0 4px;
-  color: var(--accent);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 12px;
-  font-style: italic;
-  letter-spacing: 0.12em;
+  margin: 0;
+  color: var(--tblr-primary);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.admin-drawer-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
-
-.admin-icon-btn {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.admin-icon-btn:hover { color: var(--text); border-color: var(--line-strong); }
-
-.admin-drawer-body { flex: 1; overflow-y: auto; padding: 24px 26px; }
+.admin-drawer-body { flex: 1 1 auto; overflow-y: auto; padding: 18px 20px; }
 
 .admin-drawer-foot {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
-  padding: 16px 26px;
-  border-top: 1px solid var(--line);
-  background: var(--bg-elevated);
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: var(--tblr-border-width) solid var(--tblr-border-color);
+  background: var(--tblr-bg-surface-secondary);
 }
 
-.admin-alert {
-  margin-bottom: 18px;
-  padding: 12px 14px;
-  border: 1px solid rgba(232, 95, 95, 0.35);
-  border-radius: 10px;
-  background: rgba(232, 95, 95, 0.1);
-  color: #e88888;
-  font-size: 13px;
-  line-height: 1.6;
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
 }
 
-/* 表单 */
-.admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-
-.admin-field { display: flex; flex-direction: column; gap: 6px; }
+.admin-field { display: flex; flex-direction: column; gap: 5px; margin: 0; }
 .admin-field.full { grid-column: 1 / -1; }
-.admin-field > span { color: var(--muted); font-size: 12px; letter-spacing: 0.04em; }
-.admin-field > span em { color: #e8a85f; font-style: normal; }
+.admin-field > span { color: var(--tblr-secondary); font-size: 12px; }
+.admin-field > span em { color: var(--tblr-danger); font-style: normal; }
 
-.admin-field input,
-.admin-field select,
-.admin-field textarea,
-.admin-ing-row input,
-.admin-ing-row select,
-.admin-step-row textarea,
-.admin-tip-row textarea {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface-soft);
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-  outline: none;
-  box-sizing: border-box;
-  transition: border-color 0.2s ease;
+.admin-form-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: var(--tblr-border-width) solid var(--tblr-border-color);
 }
-
-.admin-field input:focus,
-.admin-field select:focus,
-.admin-field textarea:focus,
-.admin-ing-row input:focus,
-.admin-ing-row select:focus,
-.admin-step-row textarea:focus,
-.admin-tip-row textarea:focus { border-color: var(--accent); }
-
-.admin-field input:disabled { opacity: 0.55; cursor: not-allowed; }
-.admin-field textarea { resize: vertical; line-height: 1.6; }
-
-.admin-form-section { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
 
 .admin-form-section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
-.admin-form-section-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+.admin-form-section-head h3 { margin: 0; font-size: 13.5px; font-weight: 700; }
 
 .admin-ing-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 110px 30px;
+  grid-template-columns: 1.4fr 1fr 0.9fr auto;
   gap: 8px;
   align-items: center;
   margin-bottom: 8px;
@@ -2601,198 +2292,113 @@ useHead({ title: '内容管理后台 · 食上最强' })
 
 .admin-step-row {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 30px;
+  grid-template-columns: 28px 1fr auto;
   gap: 8px;
   align-items: start;
   margin-bottom: 8px;
 }
 
 .admin-step-no {
-  padding-top: 9px;
-  color: var(--accent);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 14px;
-  font-style: italic;
+  display: grid;
+  height: 32px;
+  place-items: center;
+  border-radius: var(--tblr-border-radius);
+  background: var(--tblr-primary-lt);
+  color: var(--tblr-primary);
+  font-size: 11.5px;
+  font-weight: 700;
 }
 
-.admin-tip-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 30px;
-  gap: 8px;
-  align-items: start;
-  margin-bottom: 8px;
-}
+.admin-shell[data-bs-theme='dark'] .admin-step-no { color: #a7d9af; }
+
+.admin-tip-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; margin-bottom: 8px; }
 
 .admin-ref-box {
-  margin-top: 22px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface-soft);
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: var(--tblr-border-width) dashed var(--tblr-border-color);
+  border-radius: var(--tblr-border-radius-lg);
+  background: var(--tblr-bg-surface-secondary);
 }
 
-.admin-ref-box h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; }
-.admin-ref-box ul { display: flex; flex-direction: column; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.admin-ref-box h3 { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; }
+.admin-ref-box ul { margin: 0 0 8px; padding-left: 16px; font-size: 12.5px; }
+.admin-ref-box li { margin-bottom: 3px; }
+.admin-ref-box li span { margin-left: 6px; color: var(--tblr-secondary); }
 
-.admin-ref-box li {
-  display: flex;
+/* 表格：末列留白，避免按钮贴边 */
+.admin-shell .card-table > :not(caption) > * > *:last-child { padding-right: 1.5rem; }
+.admin-shell .card-table td .btn-list { justify-content: flex-end; }
+
+/* 行内图标按钮 */
+.admin-ing-row > .btn,
+.admin-step-row > .btn,
+.admin-tip-row > .btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
+  justify-content: center;
 }
 
-.admin-ref-box li span { color: var(--muted); font-size: 12px; }
+.admin-ing-row > .btn:hover,
+.admin-step-row > .btn:hover,
+.admin-tip-row > .btn:hover { background: var(--tblr-bg-surface-secondary); }
 
-/* 提示 */
+/* 侧栏滚动条（Tabler 默认 scroll，会常显） */
+.admin-side.navbar-vertical { overflow-y: auto !important; }
+
+/* 提示条 */
 .admin-toast {
   position: fixed;
-  right: 24px;
   bottom: 24px;
-  z-index: 80;
-  padding: 12px 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: var(--bg-elevated);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  left: 50%;
+  z-index: 1060;
+  padding: 9px 18px;
+  border-radius: var(--tblr-border-radius-lg);
+  background: var(--tblr-dark);
+  color: #fff;
   font-size: 13px;
-  animation: toast-in 0.22s ease;
+  box-shadow: var(--tblr-shadow-card);
+  transform: translateX(-50%);
 }
 
-.admin-toast.ok { border-color: rgba(213, 237, 139, 0.4); color: var(--accent); }
-.admin-toast.error { border-color: rgba(232, 95, 95, 0.4); color: #e88888; }
-
-@keyframes toast-in {
-  from { transform: translateY(8px); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
+.admin-toast.error { background: var(--tblr-danger); }
 
 /* 响应式 */
-@media (max-width: 1100px) {
-  .admin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .admin-columns { grid-template-columns: 1fr; }
-  .admin-submission-list { grid-template-columns: 1fr; }
+@media (min-width: 992px) {
+  .admin-side .navbar-collapse { padding-bottom: 14px; }
 }
 
-@media (max-width: 900px) {
-  .admin-body { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px 80px; }
-  .admin-side { position: static; }
-  .admin-nav { flex-direction: row; flex-wrap: wrap; }
-  .admin-stat { display: none; }
-  .admin-side-note { display: none; }
+@media (max-width: 991.98px) {
+  .admin-side {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    width: 15rem;
+    max-height: 100vh;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .admin-side.admin-side-open {
+    transform: translateX(0);
+    box-shadow: 0 0 0 100vmax rgba(4, 10, 17, 0.42);
+  }
+
+  .admin-side .navbar-collapse:not(.show) { display: none; }
   .admin-search { width: 100%; }
+}
+
+@media (max-width: 575.98px) {
   .admin-form-grid { grid-template-columns: 1fr; }
-  .admin-ing-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .admin-table th, .admin-table td { padding: 12px; }
-  .admin-submission-detail-body { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 640px) {
-  .admin-top-inner { padding: 0 14px; height: 60px; }
-  .admin-brand-text span { display: none; }
-  .admin-cards { grid-template-columns: 1fr; }
-  .admin-drawer-body { padding: 18px 16px; }
-  .admin-drawer-head, .admin-drawer-foot { padding-left: 16px; padding-right: 16px; }
-  .admin-toast { right: 14px; left: 14px; bottom: 14px; text-align: center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .admin-drawer, .admin-toast { animation: none; }
-  .admin-bar-track i { transition: none; }
-}
-
-/* 操作日志 */
-.admin-toolbar-sub { margin-top: -6px; }
-
-.admin-chip.small { height: 28px; padding: 0 12px; font-size: 12px; }
-.admin-chip em { margin-left: 6px; font-style: normal; font-size: 11px; opacity: 0.72; }
-
-.admin-log-hint { color: var(--muted); font-size: 12px; }
-
-.admin-log-list {
-  margin: 0;
-  padding: 2px 0;
-  border: 1px solid var(--line);
-  border-radius: var(--admin-radius);
-  background: var(--surface-soft);
-  list-style: none;
-}
-
-.admin-log-item {
-  display: flex;
-  gap: 14px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--line);
-  transition: background 0.2s ease;
-}
-
-.admin-log-item:last-child { border-bottom: 0; }
-.admin-log-item:hover { background: var(--surface); }
-
-.admin-log-dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  margin-top: 7px;
-  border-radius: 50%;
-  background: var(--muted);
-}
-
-.admin-log-dot.recipe { background: #e8a85f; }
-.admin-log-dot.ingredient { background: #7fb069; }
-.admin-log-dot.user { background: #6b9bd1; }
-
-.admin-log-body { flex: 1; min-width: 0; }
-
-.admin-log-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-}
-
-.admin-log-actor { flex: none; font-size: 13px; font-weight: 700; }
-.admin-log-summary { flex: 1; min-width: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
-
-.admin-log-time {
-  flex: none;
-  color: var(--muted);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.admin-log-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.admin-log-tag { padding: 1px 8px; border-radius: 999px; background: var(--surface); font-weight: 600; }
-.admin-log-tag.recipe { color: #e8a85f; background: rgba(232, 168, 95, 0.14); }
-.admin-log-tag.ingredient { color: #7fb069; background: rgba(127, 176, 105, 0.14); }
-.admin-log-tag.user { color: #6b9bd1; background: rgba(107, 155, 209, 0.14); }
-
-.admin-log-ip { font-variant-numeric: tabular-nums; }
-
-.admin-log-changes { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-.admin-log-changes em {
-  padding: 1px 8px;
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 11px;
-  font-style: normal;
-}
-
-.admin-log-more { display: flex; justify-content: center; margin-top: 18px; }
-
-@media (max-width: 640px) {
-  .admin-log-item { padding: 14px 14px; gap: 10px; }
-  .admin-log-time { width: 100%; }
+  .admin-ing-row { grid-template-columns: 1fr 1fr; }
+  .admin-step-row { grid-template-columns: 22px 1fr auto; }
+  .admin-drawer-body { padding: 14px; }
+  .admin-drawer-head, .admin-drawer-foot { padding: 12px 14px; }
 }
 </style>

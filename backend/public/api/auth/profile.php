@@ -28,8 +28,8 @@ $preferencesInput = is_array($input['preferences'] ?? null) ? $input['preference
 $taste = (string) ($preferencesInput['taste'] ?? '');
 $maxTimeInput = $preferencesInput['maxTime'] ?? null;
 $maxTime = $maxTimeInput === null || $maxTimeInput === '' ? null : (int) $maxTimeInput;
-$displayNameLength = function_exists('mb_strlen') ? mb_strlen($displayName) : strlen($displayName);
-$bioLength = function_exists('mb_strlen') ? mb_strlen($bio) : strlen($bio);
+$displayNameLength = JsonApi::textLength($displayName);
+$bioLength = JsonApi::textLength($bio);
 
 $errors = [];
 $allowedEmojis = ['食', '🍜', '🍚', '🥟', '🍰', '🍵', '🐱', '🌿', '✨'];

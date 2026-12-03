@@ -38,6 +38,7 @@
             <UIcon :name="item.icon" size="17" />
             <span>{{ item.name }}</span>
             <em v-if="item.id === 'overview' && (overview?.issues ?? 0) > 0" class="admin-nav-badge">{{ overview?.issues }}</em>
+            <em v-if="item.id === 'submissions' && pendingSubmissions.length" class="admin-nav-badge">{{ pendingSubmissions.length }}</em>
           </button>
         </nav>
 
@@ -550,6 +551,93 @@
               </button>
             </div>
           </section>
+
+          <!-- 投稿审核 -->
+          <section v-else-if="active === 'submissions'">
+            <PageTitle
+              eyebrow="Submissions"
+              title="投稿审核"
+              desc="审核用户提交的菜谱。通过后会直接写入菜谱库，退回时可以留下修改建议。"
+            >
+              <template #actions>
+                <button type="button" class="admin-ghost" :disabled="submissionsLoading" @click="loadSubmissions">
+                  {{ submissionsLoading ? '刷新中…' : '刷新列表' }}
+                </button>
+              </template>
+            </PageTitle>
+
+            <div class="admin-toolbar">
+              <div class="admin-chips">
+                <button
+                  type="button"
+                  class="admin-chip"
+                  :class="{ active: submissionFilter === 'pending' }"
+                  @click="submissionFilter = 'pending'"
+                >待审核 {{ pendingSubmissions.length }}</button>
+                <button
+                  type="button"
+                  class="admin-chip"
+                  :class="{ active: submissionFilter === 'all' }"
+                  @click="submissionFilter = 'all'"
+                >全部 {{ submissions.length }}</button>
+              </div>
+              <span class="admin-muted">通过后会自动生成不会冲突的菜谱 id</span>
+            </div>
+
+            <div v-if="submissionsLoading" class="admin-empty">加载中…</div>
+            <div v-else-if="!filteredSubmissions.length" class="admin-empty">当前没有待处理的投稿。</div>
+
+            <div v-else class="admin-submission-list">
+              <article v-for="item in filteredSubmissions" :key="item.id" class="admin-submission-card">
+                <header>
+                  <div>
+                    <span class="admin-submission-status" :class="item.status">{{ submissionStatus(item.status) }}</span>
+                    <h3>{{ item.recipe.name }}</h3>
+                    <p>{{ item.authorName }} · {{ joinedText(item.createdAt) }}</p>
+                  </div>
+                  <span class="admin-id">{{ item.id }}</span>
+                </header>
+
+                <p class="admin-submission-summary">{{ item.recipe.summary }}</p>
+
+                <dl class="admin-submission-facts">
+                  <div><dt>分类</dt><dd>{{ submissionCategoryName(item.recipe.category) }}</dd></div>
+                  <div><dt>耗时</dt><dd>{{ item.recipe.time }} 分钟</dd></div>
+                  <div><dt>份量</dt><dd>{{ item.recipe.servings }} 人份</dd></div>
+                  <div><dt>食材</dt><dd>{{ item.recipe.ingredients.length }} 种</dd></div>
+                  <div><dt>步骤</dt><dd>{{ item.recipe.steps.length }} 步</dd></div>
+                </dl>
+
+                <details class="admin-submission-detail">
+                  <summary>查看食材与步骤</summary>
+                  <div class="admin-submission-detail-body">
+                    <ul>
+                      <li v-for="ingredient in item.recipe.ingredients" :key="`${ingredient.id}-${ingredient.amount}`">
+                        <strong>{{ ingredient.id }}</strong>
+                        <span>{{ ingredient.amount }} · {{ ingredient.role === 'main' ? '主料' : '辅料' }}</span>
+                      </li>
+                    </ul>
+                    <ol>
+                      <li v-for="(step, index) in item.recipe.steps" :key="index">{{ step }}</li>
+                    </ol>
+                  </div>
+                </details>
+
+                <footer>
+                  <p v-if="item.reviewNote" class="admin-submission-review">{{ item.reviewNote }}</p>
+                  <NuxtLink v-if="item.recipeId" :to="`/recipes/${item.recipeId}`" target="_blank" class="admin-link">
+                    查看已收录菜谱
+                  </NuxtLink>
+                  <div v-if="item.status === 'pending'" class="admin-submission-actions">
+                    <button type="button" class="admin-link danger" @click="rejectSubmission(item)">退回</button>
+                    <button type="button" class="admin-primary" :disabled="submissionPendingId === item.id" @click="approveSubmission(item)">
+                      {{ submissionPendingId === item.id ? '处理中…' : '通过并收录' }}
+                    </button>
+                  </div>
+                </footer>
+              </article>
+            </div>
+          </section>
         </template>
       </main>
     </div>
@@ -812,12 +900,13 @@ import type {
   AdminRecipe,
   AdminRecipeIngredient,
   AdminRecipeSummary,
+  AdminSubmission,
   AdminUser,
   AdminUserSummary,
 } from '~/composables/useAdminApi'
 import type { AuthUser } from '~/composables/useAuth'
 
-type ModuleId = 'overview' | 'recipes' | 'ingredients' | 'users' | 'logs'
+type ModuleId = 'overview' | 'recipes' | 'ingredients' | 'users' | 'logs' | 'submissions'
 type AuthState = 'checking' | 'denied' | 'forbidden' | 'ready'
 
 const modules: Array<{ id: ModuleId, name: string, icon: string }> = [
@@ -826,6 +915,7 @@ const modules: Array<{ id: ModuleId, name: string, icon: string }> = [
   { id: 'ingredients', name: '食材管理', icon: 'i-ri-leaf-line' },
   { id: 'users', name: '用户管理', icon: 'i-ri-user-3-line' },
   { id: 'logs', name: '操作日志', icon: 'i-ri-history-line' },
+  { id: 'submissions', name: '投稿审核', icon: 'i-ri-quill-pen-line' },
 ]
 
 const difficultyText: Record<string, string> = {
@@ -870,6 +960,18 @@ const opLogPage = ref<AdminAuditPage | null>(null)
 const opLogsLoading = ref(false)
 const opLogFilter = reactive({ category: '' as '' | AdminAuditCategory, keyword: '', days: 7 as number })
 let opLogTimer: number | undefined
+
+const submissions = ref<AdminSubmission[]>([])
+const submissionsLoading = ref(false)
+const submissionFilter = ref<'pending' | 'all'>('pending')
+const submissionPendingId = ref('')
+
+const pendingSubmissions = computed(() =>
+  submissions.value.filter((item: AdminSubmission) => item.status === 'pending'),
+)
+const filteredSubmissions = computed(() =>
+  submissionFilter.value === 'pending' ? pendingSubmissions.value : submissions.value,
+)
 
 const maxRecipeCount = computed(() => Math.max(1, ...(overview.value?.recipesPerCategory ?? []).map((item: { count: number }) => item.count)))
 const maxIngredientCount = computed(() => Math.max(1, ...(overview.value?.ingredientsPerCategory ?? []).map((item: { count: number }) => item.count)))
@@ -918,6 +1020,7 @@ async function bootstrap() {
     if (!user.value) await refresh().catch(() => {})
     // 进入后台即做一次体检，避免展示空白状态
     audit.value = await admin.audit().catch(() => null)
+    await loadSubmissions().catch(() => {})
   } catch (error: unknown) {
     const status = (error as { statusCode?: number, response?: { status?: number } })?.statusCode
       ?? (error as { response?: { status?: number } })?.response?.status
@@ -933,7 +1036,7 @@ onMounted(async () => {
   const params = new URLSearchParams(window.location.search)
   const wanted = params.get('module') as ModuleId | null
 
-  if (wanted && ['overview', 'recipes', 'ingredients', 'users', 'logs'].includes(wanted)) {
+  if (wanted && ['overview', 'recipes', 'ingredients', 'users', 'logs', 'submissions'].includes(wanted)) {
     await switchModule(wanted)
   }
 
@@ -969,6 +1072,7 @@ async function switchModule(id: ModuleId) {
   if (id === 'ingredients' && !ingredients.value.length) await loadIngredients()
   if (id === 'users') await loadUsers()
   if (id === 'logs') await loadOpLogs()
+  if (id === 'submissions') await loadSubmissions()
 }
 
 async function runAudit() {
@@ -1347,6 +1451,61 @@ async function loadUsers() {
     showToast('读取账号列表失败。', 'error')
   } finally {
     usersLoading.value = false
+  }
+}
+
+async function loadSubmissions() {
+  submissionsLoading.value = true
+
+  try {
+    const response = await admin.submissions()
+    submissions.value = response.data
+  } catch {
+    showToast('读取投稿列表失败。', 'error')
+  } finally {
+    submissionsLoading.value = false
+  }
+}
+
+function submissionStatus(status: AdminSubmission['status']): string {
+  if (status === 'approved') return '已收录'
+  if (status === 'rejected') return '已退回'
+  return '待审核'
+}
+
+function submissionCategoryName(id: string): string {
+  return recipeCategories.value.find((category: AdminCategory) => category.id === id)?.name ?? id
+}
+
+async function approveSubmission(item: AdminSubmission) {
+  if (!window.confirm(`确认收录「${item.recipe.name}」到菜谱库？`)) return
+
+  submissionPendingId.value = item.id
+
+  try {
+    const response = await admin.approveSubmission(item.id)
+    showToast(`已收录为菜谱：${response.data.recipeId}`)
+    await Promise.all([loadSubmissions(), loadRecipes().catch(() => {})])
+    overview.value = await admin.overview().catch(() => overview.value)
+  } catch (error: unknown) {
+    const message = (error as { data?: { message?: string } })?.data?.message
+    showToast(typeof message === 'string' ? message : '收录失败，请稍后再试。', 'error')
+  } finally {
+    submissionPendingId.value = ''
+  }
+}
+
+async function rejectSubmission(item: AdminSubmission) {
+  const note = window.prompt('退回原因（会显示给投稿人）', '请补充更清楚的食材用量或步骤。')
+  if (note === null) return
+
+  try {
+    await admin.rejectSubmission(item.id, note)
+    showToast('投稿已退回。')
+    await loadSubmissions()
+  } catch (error: unknown) {
+    const message = (error as { data?: { message?: string } })?.data?.message
+    showToast(typeof message === 'string' ? message : '退回失败，请稍后再试。', 'error')
   }
 }
 
@@ -1988,6 +2147,156 @@ useHead({ title: '内容管理后台 · 食上最强' })
 
 .admin-users-note { margin-top: 20px; }
 
+/* 投稿审核 */
+.admin-submission-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-submission-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-soft);
+}
+
+.admin-submission-card header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.admin-submission-status {
+  display: inline-flex;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.admin-submission-status.approved {
+  background: rgba(213, 237, 139, 0.1);
+  color: var(--accent);
+}
+
+.admin-submission-status.rejected {
+  background: rgba(232, 95, 95, 0.1);
+  color: #e88888;
+}
+
+.admin-submission-card h3 {
+  margin: 8px 0 0;
+  font-size: 18px;
+}
+
+.admin-submission-card header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.admin-submission-summary {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.admin-submission-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-submission-facts div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.admin-submission-facts dt {
+  color: var(--faint);
+  font-size: 10px;
+}
+
+.admin-submission-facts dd {
+  margin: 0;
+  font-size: 11px;
+}
+
+.admin-submission-detail {
+  margin-top: 10px;
+}
+
+.admin-submission-detail summary {
+  color: var(--accent);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.admin-submission-detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 18px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.admin-submission-detail-body ul,
+.admin-submission-detail-body ol {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.admin-submission-detail-body ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.admin-submission-detail-body li strong {
+  margin-right: 6px;
+  color: var(--text);
+}
+
+.admin-submission-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.admin-submission-review {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.admin-submission-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
 .admin-user-cell { display: flex; align-items: center; gap: 10px; }
 .admin-user-meta { display: flex; flex-direction: column; min-width: 0; }
 .admin-user-meta strong { display: flex; align-items: center; }
@@ -2315,6 +2624,7 @@ useHead({ title: '内容管理后台 · 食上最强' })
 @media (max-width: 1100px) {
   .admin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-columns { grid-template-columns: 1fr; }
+  .admin-submission-list { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -2327,6 +2637,7 @@ useHead({ title: '内容管理后台 · 食上最强' })
   .admin-form-grid { grid-template-columns: 1fr; }
   .admin-ing-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .admin-table th, .admin-table td { padding: 12px; }
+  .admin-submission-detail-body { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {

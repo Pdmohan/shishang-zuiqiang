@@ -1,0 +1,15 @@
+export default defineNuxtPlugin(() => {
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
+
+  const register = () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // 离线缓存失败时不影响在线使用
+    })
+  }
+
+  if (document.readyState === 'complete') {
+    register()
+  } else {
+    window.addEventListener('load', register, { once: true })
+  }
+})

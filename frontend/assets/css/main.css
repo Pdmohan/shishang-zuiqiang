@@ -29,6 +29,7 @@
   --wordmark-start: rgba(242, 239, 231, 0.14);
   --wordmark-end: rgba(242, 239, 231, 0.01);
   --shadow: rgba(0, 0, 0, 0.28);
+  --progress-stripe: color-mix(in srgb, var(--on-accent) 18%, transparent);
   font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
   background: var(--bg);
 }
@@ -61,6 +62,7 @@ html[data-theme="light"] {
   --wordmark-start: rgba(27, 29, 23, 0.12);
   --wordmark-end: rgba(27, 29, 23, 0.01);
   --shadow: rgba(27, 29, 23, 0.12);
+  --progress-stripe: color-mix(in srgb, var(--on-accent) 22%, transparent);
 }
 
 body {
@@ -291,6 +293,57 @@ body {
   text-align: center;
 }
 
+/* 全站线性进度条：保留原有渐变，再叠加一层缓慢移动的斜纹。 */
+.prep-progress > span,
+.method-progress > span,
+.cook-progress > span,
+.bar-track > i,
+.tile-bar > i,
+.flavor-track > i,
+.distribution-row b,
+.admin-bar-track > i {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.prep-progress > span::after,
+.method-progress > span::after,
+.cook-progress > span::after,
+.bar-track > i::after,
+.tile-bar > i::after,
+.flavor-track > i::after,
+.distribution-row b::after,
+.admin-bar-track > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background-image: linear-gradient(
+    45deg,
+    var(--progress-stripe) 25%,
+    transparent 25%,
+    transparent 50%,
+    var(--progress-stripe) 50%,
+    var(--progress-stripe) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 0.72rem 0.72rem;
+  animation: progress-stripes-ltr 1s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes progress-stripes-ltr {
+  from {
+    background-position: 0.72rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
 @media (max-width: 700px) {
   .site-shell {
     padding: 0 20px;
@@ -312,6 +365,17 @@ body {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .prep-progress > span::after,
+  .method-progress > span::after,
+  .cook-progress > span::after,
+  .bar-track > i::after,
+  .tile-bar > i::after,
+  .flavor-track > i::after,
+  .distribution-row b::after,
+  .admin-bar-track > i::after {
+    animation: none;
   }
 }
 

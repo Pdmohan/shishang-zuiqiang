@@ -49,6 +49,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 | 食材管理 | `?module=ingredients` | 按分类与关键词筛选、新增、编辑、删除食材 |
 | 用户管理 | `?module=users` | 查看账号、角色、在线状态、收藏数与菜单数，新增、改昵称/用户名/角色、重置密码、删除 |
 | 操作日志 | `?module=logs` | 查看谁在什么时候改了哪条菜谱/食材/账号，支持按类别、时间、关键词筛选 |
+| 投稿审核 | `?module=submissions` | 查看用户投稿、通过并写入菜谱库，或填写原因退回 |
 
 页面还支持深链直接打开编辑面板，便于排查：`/admin?edit=<菜谱id>`、`/admin?editIngredient=<食材id>`。
 
@@ -101,6 +102,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 | `audit` | 数据一致性体检 |
 | `audit-log` | 操作日志分页列表，支持 `category`（recipe/ingredient/user/system）、`keyword`、`days`、`actor`、`limit`、`offset` |
 | `users` | 账号列表（含角色、在线状态、最近活动、是否本人），支持 `keyword` 过滤（传「在线」/「离线」按状态筛） |
+| `submissions` | 全部用户投稿与待审核数量 |
 | `data-cleanup` | 仅 POST：清理收藏与菜单里指向已删除菜谱的失效引用 |
 
 ### 写入（POST JSON）
@@ -114,6 +116,8 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 | `user-save` | `id`（为空则新建）、`username`、`displayName`、`role`（`admin` / `user`）、`password`（仅新建时必填） |
 | `user-password` | `id`、`password`（8–72 字符） |
 | `user-delete` | `id`（不能是当前登录账号，否则 `409`） |
+| `submission-approve` | `id`；生成唯一菜谱 id 后写入菜谱库 |
+| `submission-reject` | `id`、`note`（会显示给投稿人） |
 
 `originalId` 用于修改场景；为空表示新增。修改 `id` 时会同步迁移记录。
 
@@ -139,6 +143,14 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 - 所有写操作会写入两层日志：
   - `backend/storage/logs/app-YYYY-MM-DD.log`：运行流水（`LocalLogger`，排查报错用）；
   - `backend/storage/audit/YYYY-MM.jsonl`：可读的操作日志（后台「操作日志」模块展示）。
+
+## 投稿审核
+
+- 投稿保存在 `backend/storage/community/community.json`，状态为 `pending` / `approved` / `rejected`。
+- 后台只允许处理 `pending` 投稿，重复操作返回 `409`。
+- 通过时自动生成 `user-<hash>` 形式的菜谱 id，并检查与现有菜谱不冲突。
+- 退回时保留审核备注，投稿人可在 `/submit` 查看并重新投稿。
+- 审核操作会写入本地审计日志，不记录投稿正文。
 
 ## 界面说明
 

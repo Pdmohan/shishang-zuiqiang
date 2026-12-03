@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/src/Http/JsonApi.php';
 require_once dirname(__DIR__, 2) . '/src/Services/AuditStore.php';
+require_once dirname(__DIR__, 2) . '/src/Services/CommunityStore.php';
 require_once dirname(__DIR__, 2) . '/src/Services/FoodRepository.php';
 require_once dirname(__DIR__, 2) . '/src/Services/FavoriteStore.php';
 require_once dirname(__DIR__, 2) . '/src/Services/MenuPlanStore.php';
@@ -15,6 +16,7 @@ require_once dirname(__DIR__, 2) . '/src/Support/SessionInspector.php';
 
 use App\Http\JsonApi;
 use App\Services\AuditStore;
+use App\Services\CommunityStore;
 use App\Services\FavoriteStore;
 use App\Services\FoodRepository;
 use App\Services\MenuPlanStore;
@@ -39,6 +41,7 @@ $writeActions = [
     'ingredient-save', 'ingredient-delete',
     'user-save', 'user-password', 'user-delete',
     'data-cleanup',
+    'submission-approve', 'submission-reject',
 ];
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
@@ -960,6 +963,121 @@ switch ($action) {
         );
 
         JsonApi::send(200, ['status' => 'ok', 'message' => '账号已删除。']);
+
+    case 'submissions':
+        $submissions = (new CommunityStore())->submissions();
+        $pending = count(array_filter(
+            $submissions,
+            static fn (array $item): bool => ($item['status'] ?? '') === 'pending',
+        ));
+
+        JsonApi::send(200, [
+            'status' => 'ok',
+            'pending' => $pending,
+            'data' => $submissions,
+        ]);
+
+    case 'submission-approve':
+        $input = JsonApi::readJsonBody();
+        $id = trim((string) ($input['id'] ?? ''));
+        $store = new CommunityStore();
+        $submission = null;
+
+        foreach ($store->submissions() as $item) {
+            if (($item['id'] ?? '') === $id) {
+                $submission = $item;
+                break;
+            }
+        }
+
+        if ($submission === null) {
+            JsonApi::send(404, ['status' => 'error', 'message' => '投稿不存在。']);
+        }
+
+        if (($submission['status'] ?? '') !== 'pending') {
+            JsonApi::send(409, ['status' => 'error', 'message' => '这条投稿已经处理过了。']);
+        }
+
+        $draft = is_array($submission['recipe'] ?? null) ? $submission['recipe'] : [];
+        $baseId = 'user-' . substr(sha1((string) $submission['id'] . (string) ($draft['name'] ?? '')), 0, 10);
+        $recipeId = $baseId;
+        $suffix = 2;
+
+        while ($repository->findRecipe($recipeId) !== null) {
+            $recipeId = $baseId . '-' . $suffix;
+            $suffix++;
+        }
+
+        try {
+            $repository->saveRecipe([
+                'id' => $recipeId,
+                'name' => (string) ($draft['name'] ?? ''),
+                'category' => (string) ($draft['category'] ?? ''),
+                'difficulty' => (string) ($draft['difficulty'] ?? 'easy'),
+                'time' => (int) ($draft['time'] ?? 0),
+                'servings' => (int) ($draft['servings'] ?? 1),
+                'taste' => (string) ($draft['taste'] ?? ''),
+                'summary' => (string) ($draft['summary'] ?? ''),
+                'ingredients' => is_array($draft['ingredients'] ?? null) ? $draft['ingredients'] : [],
+                'steps' => is_array($draft['steps'] ?? null) ? $draft['steps'] : [],
+                'tips' => is_array($draft['tips'] ?? null) ? $draft['tips'] : [],
+            ]);
+        } catch (\Throwable) {
+            JsonApi::send(500, ['status' => 'error', 'message' => '菜谱写入失败，请检查数据。']);
+        }
+
+        $store->updateSubmission($id, static function (array $item) use ($recipeId): array {
+            $item['status'] = 'approved';
+            $item['recipeId'] = $recipeId;
+            $item['reviewNote'] = '';
+            $item['updatedAt'] = gmdate(DATE_ATOM);
+
+            return $item;
+        });
+
+        $logger->info('admin.submission.approved', ['submissionId' => $id, 'recipeId' => $recipeId]);
+        $auditLog->record(
+            $user,
+            'submission.approve',
+            ['type' => 'recipe', 'id' => $recipeId, 'name' => (string) ($draft['name'] ?? '')],
+            sprintf('收录用户投稿「%s」', (string) ($draft['name'] ?? '')),
+        );
+        JsonApi::send(200, ['status' => 'ok', 'message' => '投稿已收录为菜谱。', 'data' => ['recipeId' => $recipeId]]);
+
+    case 'submission-reject':
+        $input = JsonApi::readJsonBody();
+        $id = trim((string) ($input['id'] ?? ''));
+        $note = trim((string) ($input['note'] ?? ''));
+        $store = new CommunityStore();
+
+        if ($id === '') {
+            JsonApi::send(400, ['status' => 'error', 'message' => '缺少投稿 id。']);
+        }
+
+        $updated = $store->updateSubmission($id, static function (array $item) use ($note): ?array {
+            if (($item['status'] ?? '') !== 'pending') {
+                return null;
+            }
+
+            $item['status'] = 'rejected';
+            $item['reviewNote'] = $note !== '' ? $note : '内容还差一点，请补充后重新投稿。';
+            $item['updatedAt'] = gmdate(DATE_ATOM);
+
+            return $item;
+        });
+
+        if ($updated === null) {
+            JsonApi::send(409, ['status' => 'error', 'message' => '投稿不存在或已经处理过了。']);
+        }
+
+        $logger->info('admin.submission.rejected', ['submissionId' => $id]);
+        $auditLog->record(
+            $user,
+            'submission.reject',
+            ['type' => 'submission', 'id' => $id, 'name' => (string) ($updated['recipe']['name'] ?? '')],
+            sprintf('退回用户投稿「%s」', (string) ($updated['recipe']['name'] ?? '')),
+        );
+        JsonApi::send(200, ['status' => 'ok', 'message' => '投稿已退回。']);
 
     default:
         JsonApi::send(400, ['status' => 'error', 'message' => '未知的后台操作。']);

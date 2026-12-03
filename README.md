@@ -90,17 +90,19 @@
 
 - 前端：Nuxt 3（Vue.js）+ Nuxt UI + Remix Icon
 - 后端：PHP 8.2+，Slim 4 路由 + 控制器分层，所有接口统一从 `public/index.php` 进入
-- 账号：PHP Session + JSON 文件用户存储，密码使用 `password_hash` 加密
-- 社区内容：收藏、评价、拼饭、投稿和浏览统计使用带 `flock()` 的 JSON 存储
+- 数据库：MySQL 8.0+（兼容 MariaDB 10.11+），数据层位于 `backend/src/Services/`
+- 账号：PHP Session + MySQL 用户表，密码使用 `password_hash` 加密
+- 社区内容：收藏、菜单、评价、拼饭、投稿和浏览统计均写入 MySQL
 - 配图：投稿照片经 `finfo` + `getimagesize` 双重校验后，由 GD 压缩为 1600px 主图与 480px 缩略图，存入 `backend/storage/uploads/YYYY/MM/`，访问地址为 `/uploads/...`
-- 缓存、日志、账号与 Session：开发期写入 `backend/storage/`，运行数据由 Git 忽略
-- 数据库与正式部署方式：待团队评审
+- 缓存、日志、上传文件与 Session：写入 `backend/storage/` 或 `backend/public/uploads/`，运行数据由 Git 忽略
+- 菜谱与食材正文：继续使用 `backend/data/` JSON，由后台直接维护
+- 正式托管平台与图片存储方案：待团队确定
 
 ## 目录结构
 
 ```text
 .
-├─ backend/              # PHP JSON API、账号、会话与本地存储
+├─ backend/              # PHP API、MySQL 数据、会话与日志
 ├─ frontend/             # Nuxt 3 + Nuxt UI
 ├─ docs/                 # 需求、设计、接口和会议记录
 ├─ .github/              # Issue 与 Pull Request 模板
@@ -110,7 +112,7 @@
 
 ## 本地开发
 
-环境要求：Node.js 20+、npm、PHP 8.2+（需启用 `mbstring`、`openssl`、`fileinfo`、`gd` 扩展）。后端依赖已随仓库提交在 `backend/vendor/`，本机不需要安装 Composer。
+环境要求：Node.js 20+、npm、PHP 8.2+（需启用 `mbstring`、`openssl`、`fileinfo`、`gd`、`pdo_mysql` 扩展）、MySQL 8.0+。后端依赖已随仓库提交在 `backend/vendor/`，本机不需要安装 Composer。
 
 `gd` 用于投稿配图的缩放与缩略图生成；同时建议把上传限制调到：
 
@@ -130,8 +132,13 @@ npm run dev
 
 # 另开终端启动后端（注意最后的路由脚本，不能省）
 cd backend
+php bin/db-migrate.php
+# 如需导入旧版 JSON 数据
+php bin/import-json.php
 php -S 127.0.0.1:8000 -t public public/router.php
 ```
+
+后端通过 `DB_HOST`、`DB_PORT`、`DB_NAME`、`DB_USER`、`DB_PASSWORD` 连接 MySQL；也支持完整 `DB_DSN`。建库、迁移和备份说明见 [MySQL 与数据迁移](docs/database.md)。
 
 `public/router.php` 会把所有非静态请求交给 `public/index.php`，这样 `/api/auth/login.php` 这类带后缀的旧地址也能被框架接管。用 nginx / Apache 部署时，把 `public/` 设为站点根目录，并将未命中的请求重写到 `index.php` 即可。
 
@@ -175,6 +182,7 @@ npm run preview
 
 - [产品需求草案](docs/product-brief.md)
 - [技术结构与本地开发](docs/technical-overview.md)
+- [MySQL 与数据迁移](docs/database.md)
 - [账号 API](docs/account-api.md)
 - [社区与个性化 API](docs/community-api.md)
 - [投稿配图接口](docs/upload-api.md)

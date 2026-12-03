@@ -19,8 +19,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 /**
  * 账号：登录、注册、退出、当前用户、个人资料。
  *
- * 登录态仍用 PHP session；账号数据在 UserStore 里，
- * 后面换成数据库时只替换 UserStore，这一层不用动。
+ * 登录态仍用 PHP session；账号数据通过 UserStore 持久化到 MySQL。
  */
 final class AuthController
 {

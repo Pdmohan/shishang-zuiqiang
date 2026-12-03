@@ -10,6 +10,7 @@ use App\Http\Json;
 use App\Services\CommunityStore;
 use App\Services\FavoriteStore;
 use App\Services\FoodCatalog;
+use App\Support\Database;
 use App\Support\JsonFile;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -33,13 +34,24 @@ final class CatalogController
         // 健康检查会被探活脚本与前端频繁调用，不写日志，避免把业务日志淹掉。
         $storage = dirname(__DIR__, 3) . '/storage';
         $writable = is_dir($storage) && is_writable($storage);
+        $databaseReady = false;
+
+        try {
+            Database::connection()->query('SELECT 1');
+            $databaseReady = true;
+        } catch (\Throwable) {
+            $databaseReady = false;
+        }
+
+        $healthy = $writable && $databaseReady;
 
         return Json::ok($response, [
-            'status' => $writable ? 'ok' : 'degraded',
+            'status' => $healthy ? 'ok' : 'degraded',
             'service' => 'shishang-zuiqiang-api',
             'storage' => $writable ? 'writable' : 'unwritable',
+            'database' => $databaseReady ? 'ok' : 'unavailable',
             'timestamp' => gmdate(DATE_ATOM),
-        ], $writable ? 200 : 503);
+        ], $healthy ? 200 : 503);
     }
 
     public function canteens(Request $request, ResponseInterface $response): ResponseInterface

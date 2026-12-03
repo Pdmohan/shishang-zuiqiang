@@ -42,6 +42,8 @@ out/
 
 # Go
 bin/
+!backend/bin/
+!backend/bin/**
 *.exe
 *.test
 

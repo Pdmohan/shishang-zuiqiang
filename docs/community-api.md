@@ -92,4 +92,4 @@
 
 删除账号时，该账号的投稿会一并删除；已经收录成菜谱的内容保留（菜谱自身是独立数据）。
 
-社区内容当前写入 `backend/storage/community/community.json`，账号收藏按用户写入 `backend/storage/favorites/<userId>.json`，均使用 `flock()` 串行写入；正式部署应迁移到数据库。
+社区内容、账号收藏与菜单已经写入 MySQL；菜谱和食材正文仍使用 `backend/data/` JSON 文件。

@@ -3,10 +3,10 @@
 ## 当前决定
 
 - 前端：Nuxt 3（Vue 3）与 Nuxt UI 3。
-- 后端：PHP 8.2+，基于 Slim 4 的单入口 API，控制器按模块分层；数据层与框架无关，后续接 MySQL 时只替换 `src/Services`。
-- 账号：PHP Session 维持登录状态，用户数据写入 `backend/storage/users/users.json`，密码只保存 `password_hash` 结果。
-- 本地运行数据：`backend/storage/cache/`、`backend/storage/logs/`、`backend/storage/users/` 与 `backend/storage/sessions/`。目录会按需创建，内容由 Git 忽略。
-- 数据库、正式部署和缓存方案仍待团队确认。
+- 后端：PHP 8.2+，基于 Slim 4 的单入口 API，控制器按模块分层；持久化存储位于 `src/Services`。
+- 数据库：MySQL 8.0+（兼容 MariaDB 10.11+），账号、收藏、菜单、评价、拼饭、投稿和浏览统计均已落库。
+- 账号：PHP Session 维持登录状态，用户数据通过 `UserStore` 写入 MySQL，密码只保存 `password_hash` 结果。
+- 本地运行数据：Session、审计日志、运行日志和缓存仍写入 `backend/storage/`；菜谱与食材正文保存在 `backend/data/`。
 
 当前克隆下来的仓库没有发现额外的“框架书”或其它需求附件；本文件仅记录现有已确认的信息，不替团队推定未确认的决定。
 
@@ -14,6 +14,9 @@
 
 ```text
 backend/
+├── database/schema.sql         # MySQL 表结构
+├── bin/db-migrate.php          # 创建/更新表结构
+├── bin/import-json.php         # 旧 JSON 一次性导入 MySQL
 ├── public/index.php            # 唯一入口：装配并运行 Slim 应用
 ├── public/router.php           # 内置服务器的转发脚本，非静态请求交给 index.php
 ├── src/ApiApp.php              # 应用装配：路由 + 中间件顺序
@@ -34,8 +37,9 @@ backend/
 │   └── Admin/                  # 后台按页面 / 内容 / 账号 / 审核拆分
 ├── src/Services/               # 数据与业务逻辑，不依赖框架
 ├── src/Support/                # 会话、审计、日志、文本长度等工具
+│   └── Database.php            # MySQL PDO 连接与表结构初始化
 ├── vendor/                     # Composer 依赖（随仓库提交，免装 Composer）
-└── storage/                    # 本地运行数据（Git 忽略）
+└── storage/                    # Session、日志、审计与缓存（Git 忽略）
 frontend/
 ├── assets/css/main.css         # Nuxt UI / Tailwind 样式入口
 ├── composables/useAuth.ts      # 前端账号状态与请求
@@ -129,13 +133,15 @@ php -S 127.0.0.1:8000 -t public
 - `NUXT_API_PROXY_TARGET`：Nitro 代理的 PHP 后端地址，默认 `http://127.0.0.1:8000`。
 - `NUXT_PUBLIC_API_BASE`：可选的前端 API 直连地址；默认留空并使用同源代理。
 - `CORS_ALLOWED_ORIGINS`：后端允许的逗号分隔 Origin，默认允许 `http://localhost:3000,http://127.0.0.1:3000`。
+- `DB_HOST` / `DB_PORT` / `DB_NAME` / `DB_USER` / `DB_PASSWORD`：MySQL 连接参数。
+- `DB_DSN`：可选，设置后覆盖逐项 MySQL 参数。
 
 ### 账号与 Session
 
 - 注册、登录、退出和当前用户接口说明见 [账号 API](account-api.md)。
 - 密码使用 `password_hash()` 生成哈希，不保存明文；登录成功后调用 `session_regenerate_id(true)` 防止会话固定。
 - Session Cookie 使用 `HttpOnly`、`SameSite=Lax`，本地开发通过同源代理访问后端。
-- 当前 JSON 文件存储适用于比赛演示。正式上线前应替换为数据库，并增加 HTTPS、登录限流、CSRF Token 和审计日志。
+- 账号、收藏、菜单、评价、拼饭、投稿和登录限流已使用 MySQL；正式上线仍需配置 HTTPS、数据库备份和 CSRF Token。
 
 ### 主题与图标
 
@@ -217,9 +223,9 @@ php -S 127.0.0.1:8000 -t public
 
 ### 已验证的边界行为
 
-- 并发注册同名用户时，`flock()` 生效，只会写入一条记录，其余返回 `409`。
-- 密码只保存 `password_hash()` 结果，`backend/storage/users/users.json` 中检索不到明文。
+- 并发注册同名用户时，MySQL 唯一索引保证只写入一条记录，其余返回 `409`。
+- 密码只保存 `password_hash()` 结果，数据库中检索不到明文。
 - 日志只记录事件名与方法，不记录密码、用户名、Cookie。
 - 中文昵称边界：2 字符通过、21 字符拒绝。
 - CORS 不反射未授权 Origin；`auth/*` 响应额外带 `Access-Control-Allow-Credentials: true`。
-- 本地文件存储为演示级方案，正式上线前仍需替换为数据库并补充限流、CSRF 与审计日志。
+- 数据库可通过 `php backend/bin/db-migrate.php` 初始化；旧 JSON 数据可重复执行 `php backend/bin/import-json.php` 导入。

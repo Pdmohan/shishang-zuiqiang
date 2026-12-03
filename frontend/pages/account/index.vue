@@ -138,20 +138,8 @@ useHead({ title: '我的账号 · 食上最强' })
 
 <style scoped>
 .account-main {
-  --page-tone: var(--tone-violet);
   padding-top: 72px;
   padding-bottom: 120px;
-}
-
-.account-main .site-eyebrow {
-  color: var(--page-tone);
-}
-
-.account-main .site-title {
-  background: linear-gradient(100deg, var(--text) 0%, var(--text) 48%, var(--page-tone) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .profile {
@@ -168,8 +156,7 @@ useHead({ title: '我的账号 · 食上最强' })
   border: 1px solid var(--line);
   border-radius: 24px;
   background:
-    radial-gradient(500px 300px at 0% 0%, color-mix(in srgb, var(--tone-mint) 9%, transparent), transparent 70%),
-    radial-gradient(380px 240px at 100% 100%, color-mix(in srgb, var(--tone-rose) 7%, transparent), transparent 72%),
+    radial-gradient(500px 300px at 0% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
     var(--surface-soft);
 }
 
@@ -185,13 +172,13 @@ useHead({ title: '我的账号 · 食上最强' })
   margin-bottom: 26px;
   place-items: center;
   border-radius: 22px;
-  background: linear-gradient(135deg, var(--tone-mint), var(--tone-sky) 55%, var(--tone-amber));
+  background: var(--accent);
   color: var(--on-accent);
 }
 
 .profile-kicker {
   margin: 0 0 10px;
-  color: var(--page-tone);
+  color: var(--accent);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 14px;
   font-style: italic;
@@ -270,10 +257,8 @@ useHead({ title: '我的账号 · 食上最强' })
 }
 
 .benefits li :deep(.iconify) {
-  color: var(--tone-mint);
+  color: var(--accent);
 }
-.benefits li:nth-child(2) :deep(.iconify) { color: var(--tone-amber); }
-.benefits li:nth-child(3) :deep(.iconify) { color: var(--tone-rose); }
 
 .profile-actions {
   display: flex;
@@ -301,9 +286,8 @@ useHead({ title: '我的账号 · 食上最强' })
 
 .primary-button {
   border: 1px solid var(--accent);
-  background: linear-gradient(100deg, var(--accent), var(--tone-mint) 58%, var(--tone-amber));
+  background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--tone-mint) 16%, transparent);
 }
 
 .primary-button:hover {
@@ -346,8 +330,7 @@ useHead({ title: '我的账号 · 食上最强' })
   border: 1px solid var(--line);
   border-radius: 22px;
   background:
-    radial-gradient(420px 260px at 0% 0%, color-mix(in srgb, var(--tone-amber) 8%, transparent), transparent 70%),
-    radial-gradient(360px 220px at 100% 100%, color-mix(in srgb, var(--tone-rose) 6%, transparent), transparent 72%),
+    radial-gradient(420px 260px at 0% 0%, var(--gold-soft), transparent 70%),
     var(--surface-soft);
 }
 
@@ -364,7 +347,7 @@ useHead({ title: '我的账号 · 食上最强' })
 }
 
 .account-note > :deep(.iconify) {
-  color: var(--tone-amber);
+  color: var(--accent);
 }
 
 @media (max-width: 900px) {

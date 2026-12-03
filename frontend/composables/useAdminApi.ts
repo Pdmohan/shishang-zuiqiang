@@ -140,6 +140,7 @@ export interface AdminSubmission {
   createdAt: string
   updatedAt: string
   reviewNote?: string
+  reviewedBy?: string
   recipeId?: string
   recipe: {
     name: string
@@ -229,7 +230,7 @@ export function useAdminApi() {
       endpoint('submissions'),
       { credentials: 'include' },
     ),
-    approveSubmission: (id: string) => post<{ recipeId: string }>('submission-approve', { id }),
+    approveSubmission: (id: string, force = false) => post<{ recipeId: string, droppedIngredients: string[] }>('submission-approve', { id, force }),
     rejectSubmission: (id: string, note: string) => post<null>('submission-reject', { id, note }),
   }
 }

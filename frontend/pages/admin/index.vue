@@ -613,7 +613,7 @@
                   <div class="admin-submission-detail-body">
                     <ul>
                       <li v-for="ingredient in item.recipe.ingredients" :key="`${ingredient.id}-${ingredient.amount}`">
-                        <strong>{{ ingredient.id }}</strong>
+                        <strong>{{ ingredientName(ingredient.id) }}</strong>
                         <span>{{ ingredient.amount }} · {{ ingredient.role === 'main' ? '主料' : '辅料' }}</span>
                       </li>
                     </ul>
@@ -624,6 +624,9 @@
                 </details>
 
                 <footer>
+                  <p v-if="item.reviewedBy" class="admin-submission-reviewer">
+                    {{ item.status === 'approved' ? '收录人' : '退回人' }}：{{ item.reviewedBy }} · {{ joinedText(item.updatedAt) }}
+                  </p>
                   <p v-if="item.reviewNote" class="admin-submission-review">{{ item.reviewNote }}</p>
                   <NuxtLink v-if="item.recipeId" :to="`/recipes/${item.recipeId}`" target="_blank" class="admin-link">
                     查看已收录菜谱
@@ -1072,7 +1075,12 @@ async function switchModule(id: ModuleId) {
   if (id === 'ingredients' && !ingredients.value.length) await loadIngredients()
   if (id === 'users') await loadUsers()
   if (id === 'logs') await loadOpLogs()
-  if (id === 'submissions') await loadSubmissions()
+  if (id === 'submissions') {
+    // 审核时要把「食材 id / 分类 id」翻成中文，先把两份字典读进来（失败也不影响审核）。
+    if (!ingredients.value.length) await loadIngredients().catch(() => {})
+    if (!recipeCategories.value.length) await loadRecipes().catch(() => {})
+    await loadSubmissions()
+  }
 }
 
 async function runAudit() {
@@ -1477,18 +1485,50 @@ function submissionCategoryName(id: string): string {
   return recipeCategories.value.find((category: AdminCategory) => category.id === id)?.name ?? id
 }
 
-async function approveSubmission(item: AdminSubmission) {
-  if (!window.confirm(`确认收录「${item.recipe.name}」到菜谱库？`)) return
+function ingredientName(id: string): string {
+  return ingredients.value.find((item: AdminIngredient) => item.id === id)?.name ?? id
+}
+
+async function approveSubmission(item: AdminSubmission, force = false) {
+  if (!force && !window.confirm(`确认收录「${item.recipe.name}」到菜谱库？`)) return
 
   submissionPendingId.value = item.id
 
   try {
-    const response = await admin.approveSubmission(item.id)
-    showToast(`已收录为菜谱：${response.data.recipeId}`)
+    const response = await admin.approveSubmission(item.id, force)
+    const dropped = response.data?.droppedIngredients ?? []
+    showToast(
+      dropped.length
+        ? `已收录为菜谱：${response.data.recipeId}，其中 ${dropped.length} 种已下架食材被自动去掉。`
+        : `已收录为菜谱：${response.data.recipeId}`,
+    )
     await Promise.all([loadSubmissions(), loadRecipes().catch(() => {})])
     overview.value = await admin.overview().catch(() => overview.value)
   } catch (error: unknown) {
-    const message = (error as { data?: { message?: string } })?.data?.message
+    const payload = (error as {
+      statusCode?: number
+      data?: { message?: string, errors?: Record<string, string>, data?: { duplicateRecipeId?: string } }
+    })
+    const status = payload?.statusCode
+    const message = payload?.data?.message
+    const duplicate = payload?.data?.data?.duplicateRecipeId
+
+    // 同名菜谱：由管理员再确认一次才强制收录第二份。
+    if (status === 409 && duplicate) {
+      if (window.confirm(`${message}\n\n点「确定」仍然再收录一份；点「取消」先退回投稿，让作者改个名字。`)) {
+        submissionPendingId.value = ''
+        await approveSubmission(item, true)
+      }
+      return
+    }
+
+    // 投稿放久了、食材或分类被删：把具体原因一次说清楚，别只给个「失败」。
+    const details = payload?.data?.errors
+    if (status === 422 && details) {
+      showToast(`${message ?? '投稿内容已失效。'} ${Object.values(details).join('；')}`, 'error')
+      return
+    }
+
     showToast(typeof message === 'string' ? message : '收录失败，请稍后再试。', 'error')
   } finally {
     submissionPendingId.value = ''
@@ -2281,6 +2321,13 @@ useHead({ title: '内容管理后台 · 食上最强' })
   gap: 12px;
   margin-top: auto;
   padding-top: 14px;
+}
+
+.admin-submission-reviewer {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
 }
 
 .admin-submission-review {

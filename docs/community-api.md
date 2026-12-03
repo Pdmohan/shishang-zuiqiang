@@ -76,6 +76,9 @@
 
 提交菜名、分类、难度、耗时、份量、简介、食材、步骤和小贴士。后台审核通过后会写入菜谱库。
 
+- 服务端会按当前食材库与分类表重新清洗：不存在的食材 id 直接丢弃，食材不足两种、步骤不足两步返回 `422`。
+- 同一账号同时挂着 5 篇待审投稿后，继续提交返回 `429`（带 `Retry-After`），避免把审核列表刷满。
+
 ## 榜单与浏览
 
 - `GET /api/rankings.php`：按浏览、收藏、评价数和平均分生成本周榜单。
@@ -83,8 +86,10 @@
 
 ## 后台审核
 
-- `GET /api/admin.php?action=submissions`：投稿列表。
-- `POST /api/admin.php?action=submission-approve`：通过并收录。
+- `GET /api/admin.php?action=submissions`：投稿列表（含 `pending` 数量）。
+- `POST /api/admin.php?action=submission-approve`：通过并收录。收录前按当前食材库/分类表重新校验，失效返回 `422` 与逐项原因；同分类已有同名菜谱返回 `409`，确认重复收录时带 `force: true`。
 - `POST /api/admin.php?action=submission-reject`：退回并附审核备注。
+
+删除账号时，该账号的投稿会一并删除；已经收录成菜谱的内容保留（菜谱自身是独立数据）。
 
 社区内容当前写入 `backend/storage/community/community.json`，账号收藏按用户写入 `backend/storage/favorites/<userId>.json`，均使用 `flock()` 串行写入；正式部署应迁移到数据库。

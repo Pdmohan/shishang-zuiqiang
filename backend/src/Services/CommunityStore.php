@@ -190,6 +190,27 @@ final class CommunityStore
     }
 
     /**
+     * 删号时清掉这个人的投稿，避免后台留下点不开的「幽灵投稿」。
+     * 已收录成菜谱的内容不受影响，菜谱里有自己的 id。
+     */
+    public function deleteSubmissionsFor(string $userId): int
+    {
+        return $this->mutate(static function (array $data) use ($userId): array {
+            $list = $data['submissions'] ?? [];
+            $list = is_array($list) ? array_values($list) : [];
+            $kept = array_values(array_filter(
+                $list,
+                static fn (array $item): bool => ($item['userId'] ?? '') !== $userId,
+            ));
+
+            $removed = count($list) - count($kept);
+            $data['submissions'] = $kept;
+
+            return [$data, $removed];
+        });
+    }
+
+    /**
      * @param array<string, mixed> $submission
      * @return array<string, mixed>
      */

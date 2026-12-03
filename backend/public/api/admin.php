@@ -121,6 +121,132 @@ function admin_read_ingredients(array $input): array
 }
 
 /**
+ * 收录投稿前，按「现在的」食材库与分类表重新校验草稿。
+ *
+ * 投稿可能是几天前提交的：期间分类被删、食材下架都可能发生，
+ * 直接写进菜谱库会生成一条前台显示不全的菜。这里宁可拦住并提示，
+ * 也不把坏数据写进 data/。
+ *
+ * @param array<string, mixed> $draft
+ * @return array{errors: array<string, string>, recipe: array<string, mixed>, dropped: list<string>}
+ */
+function admin_prepare_submission_recipe(array $draft, FoodRepository $repository): array
+{
+    $errors = [];
+    $dropped = [];
+
+    $name = trim((string) ($draft['name'] ?? ''));
+    $category = trim((string) ($draft['category'] ?? ''));
+    $difficulty = trim((string) ($draft['difficulty'] ?? 'easy'));
+    $taste = trim((string) ($draft['taste'] ?? ''));
+    $summary = trim((string) ($draft['summary'] ?? ''));
+    $time = (int) ($draft['time'] ?? 0);
+    $servings = (int) ($draft['servings'] ?? 1);
+
+    if (JsonApi::textLength($name) < 2 || JsonApi::textLength($name) > 40) {
+        $errors['name'] = '菜名需为 2–40 个字符。';
+    }
+
+    $categoryIds = array_column($repository->recipeCategories(), 'id');
+
+    if (!in_array($category, $categoryIds, true)) {
+        $errors['category'] = '投稿选的分类已经被删除，请退回让投稿人重新选择。';
+    }
+
+    if (!in_array($difficulty, ['easy', 'medium', 'hard'], true)) {
+        $errors['difficulty'] = '难度不是 easy / medium / hard。';
+    }
+
+    if ($time < 5 || $time > 480) {
+        $errors['time'] = '耗时需在 5–480 分钟之间。';
+    }
+
+    if ($servings < 1 || $servings > 20) {
+        $errors['servings'] = '份量需在 1–20 人份之间。';
+    }
+
+    if (JsonApi::textLength($summary) < 5 || JsonApi::textLength($summary) > 200) {
+        $errors['summary'] = '简介需为 5–200 个字符。';
+    }
+
+    $ingredients = [];
+
+    foreach (is_array($draft['ingredients'] ?? null) ? $draft['ingredients'] : [] as $row) {
+        if (!is_array($row)) {
+            continue;
+        }
+
+        $ingredientId = trim((string) ($row['id'] ?? ''));
+
+        if ($ingredientId === '') {
+            continue;
+        }
+
+        $ingredient = $repository->findIngredient($ingredientId);
+
+        if ($ingredient === null) {
+            $dropped[] = $ingredientId;
+            continue;
+        }
+
+        $ingredients[] = [
+            'id' => $ingredientId,
+            'amount' => trim((string) ($row['amount'] ?? '')),
+            'role' => ((string) ($row['role'] ?? 'main')) === 'seasoning' ? 'seasoning' : 'main',
+        ];
+    }
+
+    if (count($ingredients) < 2) {
+        $errors['ingredients'] = $dropped !== []
+            ? sprintf('有 %d 种食材已从食材库删除，剩下的不足两种。', count($dropped))
+            : '至少需要两种有效食材。';
+    }
+
+    $steps = [];
+
+    foreach (is_array($draft['steps'] ?? null) ? $draft['steps'] : [] as $step) {
+        $text = trim((string) (is_scalar($step) ? $step : ''));
+
+        if ($text !== '' && JsonApi::textLength($text) <= 240) {
+            $steps[] = $text;
+        }
+    }
+
+    $steps = array_slice($steps, 0, 30);
+
+    if (count($steps) < 2) {
+        $errors['steps'] = '至少需要两个有效步骤。';
+    }
+
+    $tips = [];
+
+    foreach (is_array($draft['tips'] ?? null) ? $draft['tips'] : [] as $tip) {
+        $text = trim((string) (is_scalar($tip) ? $tip : ''));
+
+        if ($text !== '' && JsonApi::textLength($text) <= 160) {
+            $tips[] = $text;
+        }
+    }
+
+    return [
+        'errors' => $errors,
+        'dropped' => $dropped,
+        'recipe' => [
+            'name' => $name,
+            'category' => $category,
+            'difficulty' => $difficulty,
+            'time' => $time,
+            'servings' => $servings,
+            'taste' => $taste,
+            'summary' => $summary,
+            'ingredients' => $ingredients,
+            'steps' => $steps,
+            'tips' => array_slice($tips, 0, 10),
+        ],
+    ];
+}
+
+/**
  * 对比保存前后的字段，返回变化字段的中文标签，供操作日志记录。
  *
  * @param array<string, mixed> $before
@@ -942,10 +1068,11 @@ switch ($action) {
             JsonApi::send(500, ['status' => 'error', 'message' => '账号服务暂时不可用。']);
         }
 
-        // 账号没了，残留的登录会话、收藏与菜单文件要一并清掉。
+        // 账号没了，残留的登录会话、收藏、菜单与未处理投稿要一并清掉。
         $killed = SessionInspector::destroyForUser(dirname(__DIR__, 2) . '/storage/sessions', $id);
         (new FavoriteStore())->clear($id);
         (new MenuPlanStore())->clear($id);
+        $deletedSubmissions = (new CommunityStore())->deleteSubmissionsFor($id);
         $logger->info('admin_user_delete', ['id' => $id, 'sessions' => $killed, 'operator' => $user['username']]);
 
         $auditLog->record(
@@ -953,12 +1080,13 @@ switch ($action) {
             'user.delete',
             ['type' => 'user', 'id' => $id, 'name' => (string) ($deletedUser['displayName'] ?? $id)],
             sprintf(
-                '删除账号「%s」（@%s），清理 %d 个会话、%d 条收藏、%d 份菜单',
+                '删除账号「%s」（@%s），清理 %d 个会话、%d 条收藏、%d 份菜单、%d 篇投稿',
                 (string) ($deletedUser['displayName'] ?? $id),
                 (string) ($deletedUser['username'] ?? $id),
                 $killed,
                 $deletedFavorites,
                 $deletedMenus,
+                $deletedSubmissions,
             ),
         );
 
@@ -980,6 +1108,7 @@ switch ($action) {
     case 'submission-approve':
         $input = JsonApi::readJsonBody();
         $id = trim((string) ($input['id'] ?? ''));
+        $force = ($input['force'] ?? false) === true;
         $store = new CommunityStore();
         $submission = null;
 
@@ -999,7 +1128,48 @@ switch ($action) {
         }
 
         $draft = is_array($submission['recipe'] ?? null) ? $submission['recipe'] : [];
-        $baseId = 'user-' . substr(sha1((string) $submission['id'] . (string) ($draft['name'] ?? '')), 0, 10);
+        $prepared = admin_prepare_submission_recipe($draft, $repository);
+
+        if ($prepared['errors'] !== []) {
+            JsonApi::send(422, [
+                'status' => 'error',
+                'message' => '投稿内容与现在的食材/分类对不上，请退回让投稿人修正后再收录。',
+                'errors' => $prepared['errors'],
+                'data' => ['droppedIngredients' => $prepared['dropped']],
+            ]);
+        }
+
+        $recipe = $prepared['recipe'];
+
+        // 同一分类里已有同名菜谱时默认拦住，避免同一个人反复提交同一道菜。
+        if (!$force) {
+            $duplicate = null;
+
+            foreach ($repository->allRecipes() as $existing) {
+                if (($existing['category'] ?? '') !== $recipe['category']) {
+                    continue;
+                }
+
+                if (JsonApi::textLength((string) ($existing['name'] ?? '')) === 0) {
+                    continue;
+                }
+
+                if (trim((string) $existing['name']) === $recipe['name']) {
+                    $duplicate = $existing;
+                    break;
+                }
+            }
+
+            if ($duplicate !== null) {
+                JsonApi::send(409, [
+                    'status' => 'error',
+                    'message' => sprintf('这个分类下已有同名菜谱「%s」（%s），确认要再收录一份吗？', (string) $duplicate['name'], (string) $duplicate['id']),
+                    'data' => ['duplicateRecipeId' => (string) $duplicate['id']],
+                ]);
+            }
+        }
+
+        $baseId = 'user-' . substr(sha1((string) $submission['id'] . $recipe['name']), 0, 10);
         $recipeId = $baseId;
         $suffix = 2;
 
@@ -1008,28 +1178,19 @@ switch ($action) {
             $suffix++;
         }
 
+        $recipe['id'] = $recipeId;
+
         try {
-            $repository->saveRecipe([
-                'id' => $recipeId,
-                'name' => (string) ($draft['name'] ?? ''),
-                'category' => (string) ($draft['category'] ?? ''),
-                'difficulty' => (string) ($draft['difficulty'] ?? 'easy'),
-                'time' => (int) ($draft['time'] ?? 0),
-                'servings' => (int) ($draft['servings'] ?? 1),
-                'taste' => (string) ($draft['taste'] ?? ''),
-                'summary' => (string) ($draft['summary'] ?? ''),
-                'ingredients' => is_array($draft['ingredients'] ?? null) ? $draft['ingredients'] : [],
-                'steps' => is_array($draft['steps'] ?? null) ? $draft['steps'] : [],
-                'tips' => is_array($draft['tips'] ?? null) ? $draft['tips'] : [],
-            ]);
+            $repository->saveRecipe($recipe);
         } catch (\Throwable) {
             JsonApi::send(500, ['status' => 'error', 'message' => '菜谱写入失败，请检查数据。']);
         }
 
-        $store->updateSubmission($id, static function (array $item) use ($recipeId): array {
+        $store->updateSubmission($id, static function (array $item) use ($recipeId, $user): array {
             $item['status'] = 'approved';
             $item['recipeId'] = $recipeId;
             $item['reviewNote'] = '';
+            $item['reviewedBy'] = (string) ($user['displayName'] ?? $user['username'] ?? '');
             $item['updatedAt'] = gmdate(DATE_ATOM);
 
             return $item;
@@ -1039,10 +1200,19 @@ switch ($action) {
         $auditLog->record(
             $user,
             'submission.approve',
-            ['type' => 'recipe', 'id' => $recipeId, 'name' => (string) ($draft['name'] ?? '')],
-            sprintf('收录用户投稿「%s」', (string) ($draft['name'] ?? '')),
+            ['type' => 'recipe', 'id' => $recipeId, 'name' => $recipe['name']],
+            sprintf(
+                '收录投稿「%s」（投稿人 %s），生成菜谱 %s',
+                $recipe['name'],
+                (string) ($submission['authorName'] ?? '未知'),
+                $recipeId,
+            ),
         );
-        JsonApi::send(200, ['status' => 'ok', 'message' => '投稿已收录为菜谱。', 'data' => ['recipeId' => $recipeId]]);
+        JsonApi::send(200, [
+            'status' => 'ok',
+            'message' => '投稿已收录为菜谱。',
+            'data' => ['recipeId' => $recipeId, 'droppedIngredients' => $prepared['dropped']],
+        ]);
 
     case 'submission-reject':
         $input = JsonApi::readJsonBody();
@@ -1054,13 +1224,14 @@ switch ($action) {
             JsonApi::send(400, ['status' => 'error', 'message' => '缺少投稿 id。']);
         }
 
-        $updated = $store->updateSubmission($id, static function (array $item) use ($note): ?array {
+        $updated = $store->updateSubmission($id, static function (array $item) use ($note, $user): ?array {
             if (($item['status'] ?? '') !== 'pending') {
                 return null;
             }
 
             $item['status'] = 'rejected';
             $item['reviewNote'] = $note !== '' ? $note : '内容还差一点，请补充后重新投稿。';
+            $item['reviewedBy'] = (string) ($user['displayName'] ?? $user['username'] ?? '');
             $item['updatedAt'] = gmdate(DATE_ATOM);
 
             return $item;

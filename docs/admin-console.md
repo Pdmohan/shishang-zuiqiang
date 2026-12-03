@@ -116,7 +116,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 | `user-save` | `id`（为空则新建）、`username`、`displayName`、`role`（`admin` / `user`）、`password`（仅新建时必填） |
 | `user-password` | `id`、`password`（8–72 字符） |
 | `user-delete` | `id`（不能是当前登录账号，否则 `409`） |
-| `submission-approve` | `id`；生成唯一菜谱 id 后写入菜谱库 |
+| `submission-approve` | `id`、可选 `force`（同分类已有同名菜谱时必填）；校验通过后生成唯一菜谱 id 写入菜谱库 |
 | `submission-reject` | `id`、`note`（会显示给投稿人） |
 
 `originalId` 用于修改场景；为空表示新增。修改 `id` 时会同步迁移记录。
@@ -149,7 +149,11 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 - 投稿保存在 `backend/storage/community/community.json`，状态为 `pending` / `approved` / `rejected`。
 - 后台只允许处理 `pending` 投稿，重复操作返回 `409`。
 - 通过时自动生成 `user-<hash>` 形式的菜谱 id，并检查与现有菜谱不冲突。
+- **收录前会按当前数据重新校验**：投稿是几天前提交的，期间分类可能被删、食材可能下架。校验不通过返回 `422`，并在 `errors` 里说明是哪一项，此时应该退回让作者修正，而不是硬写进菜谱库；已下架但仍有其他有效食材时，会剔除该食材并在响应 `data.droppedIngredients` 里列出。
+- **同名菜谱会被拦一次**：同分类下已有同名菜，默认 `409` 并返回 `data.duplicateRecipeId`；确认要再收录一份时带 `force: true` 重发。
+- 收录与退回都会在投稿里记录 `reviewedBy`（审核人昵称）与 `updatedAt`，界面显示「收录人 / 退回人」。
 - 退回时保留审核备注，投稿人可在 `/submit` 查看并重新投稿。
+- 删除账号会同时清掉该账号的投稿（已收录成菜谱的内容不受影响）。
 - 审核操作会写入本地审计日志，不记录投稿正文。
 
 ## 界面说明

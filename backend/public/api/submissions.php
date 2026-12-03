@@ -39,6 +39,17 @@ if ($user === null) {
     JsonApi::send(401, ['status' => 'error', 'message' => '登录状态已失效。']);
 }
 
+// 一个人同时挂着的待审投稿最多 5 篇，避免刷屏把审核列表刷满。
+$pendingOfMine = array_filter(
+    $store->submissions($userId),
+    static fn (array $item): bool => ($item['status'] ?? '') === 'pending',
+);
+
+if (count($pendingOfMine) >= 5) {
+    header('Retry-After: 3600');
+    JsonApi::send(429, ['status' => 'error', 'message' => '你还有 5 篇投稿在等待审核，等审核完再投新的吧。']);
+}
+
 $input = JsonApi::readJsonBody(65536);
 $name = trim((string) ($input['name'] ?? ''));
 $category = trim((string) ($input['category'] ?? ''));

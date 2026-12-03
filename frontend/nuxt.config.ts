@@ -7,6 +7,13 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   app: {
     head: {
+      link: [
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' },
+      ],
+      meta: [
+        { name: 'theme-color', content: '#d5ed8b' },
+      ],
       script: [
         { innerHTML: themeInitScript },
       ],

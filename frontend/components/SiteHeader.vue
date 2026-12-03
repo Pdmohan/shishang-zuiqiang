@@ -23,6 +23,10 @@
           收藏
           <span v-if="favorites.length" class="nav-count">{{ favorites.length }}</span>
         </NuxtLink>
+        <NuxtLink to="/explore" :aria-current="isActive('/explore') ? 'page' : undefined">
+          <UIcon name="i-ri-compass-3-line" size="15" />
+          探索
+        </NuxtLink>
       </nav>
       <div class="header-actions">
         <ThemeToggle />
@@ -159,13 +163,13 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
     order: 3;
     width: 100%;
     justify-content: center;
-    gap: 8px;
-    font-size: 12px;
+    gap: 2px;
+    font-size: 11px;
   }
 
   .site-nav a {
-    gap: 4px;
-    padding: 6px;
+    gap: 3px;
+    padding: 6px 4px;
     white-space: nowrap;
   }
 }

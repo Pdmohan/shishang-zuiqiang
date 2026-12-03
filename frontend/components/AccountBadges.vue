@@ -37,6 +37,8 @@ const props = defineProps<{
   favorites: FavoriteRecipe[]
 }>()
 
+const { totalCooks } = useCookingHistory()
+
 const badges = computed(() => {
   const categories = new Set(props.favorites.map(recipe => recipe.categoryName))
   const customAvatar = props.user.avatarEmoji !== '食' || props.user.avatarColor !== 'sage'
@@ -83,6 +85,20 @@ const badges = computed(() => {
       description: '收藏至少 2 个分类',
       icon: 'i-ri-compass-3-line',
       unlocked: categories.size >= 2,
+    },
+    {
+      id: 'first-cook',
+      label: '第一次开火',
+      description: '完成一次做饭模式',
+      icon: 'i-ri-fire-line',
+      unlocked: totalCooks.value >= 1,
+    },
+    {
+      id: 'kitchen-regular',
+      label: '厨房常客',
+      description: '累计完成 5 次做饭',
+      icon: 'i-ri-restaurant-2-line',
+      unlocked: totalCooks.value >= 5,
     },
   ]
 })

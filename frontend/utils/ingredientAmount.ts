@@ -3,6 +3,14 @@ export interface ScaledIngredientAmount {
   scalable: boolean
 }
 
+export interface ParsedIngredientAmount {
+  quantity: number | null
+  unit: string
+  suffix: string
+  text: string
+  scalable: boolean
+}
+
 const exactQuantityPattern = /^(\d+\s*\/\s*\d+|\d+(?:\.\d+)?|半)\s*/
 const measurePattern = /(\d+(?:\.\d+)?)\s*(克|毫升|g|ml)/g
 
@@ -76,6 +84,44 @@ export function scaleIngredientAmount(amount: string, factor: number): ScaledIng
 
   return {
     text: `${scaledQuantity}${prefix}${unit}${scaledSuffix}`.trim(),
+    scalable: true,
+  }
+}
+
+export function parseIngredientAmount(amount: string): ParsedIngredientAmount {
+  const original = amount.trim()
+  const match = original.match(exactQuantityPattern)
+
+  if (!match) {
+    return {
+      quantity: null,
+      unit: original,
+      suffix: '',
+      text: original,
+      scalable: false,
+    }
+  }
+
+  const quantity = parseQuantity(match[1] ?? '')
+  if (!Number.isFinite(quantity)) {
+    return {
+      quantity: null,
+      unit: original,
+      suffix: '',
+      text: original,
+      scalable: false,
+    }
+  }
+
+  const rest = original.slice(match[0].length)
+  const unitMatch = rest.match(/^[^\s（(]+/)
+  const unit = unitMatch?.[0] ?? ''
+
+  return {
+    quantity,
+    unit,
+    suffix: unit ? rest.slice(unit.length) : rest,
+    text: original,
     scalable: true,
   }
 }

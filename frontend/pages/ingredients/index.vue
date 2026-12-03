@@ -121,6 +121,8 @@
               </div>
             </dl>
 
+            <IngredientSubstitutes :items="[detail]" compact />
+
             <h3 class="recipes-title">能做的菜 <span class="site-muted">· {{ detail.recipes.length }} 道</span></h3>
 
             <p v-if="!detail.recipes.length" class="site-muted">暂时没有收录使用这种食材的菜谱。</p>

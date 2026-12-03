@@ -60,6 +60,7 @@
 
         <AccountProfilePulse :user="user" :favorites="favorites" />
         <KitchenPersona :user="user" :favorites="favorites" />
+        <CookingHistory />
         <AccountBadges :user="user" :favorites="favorites" />
       </template>
 

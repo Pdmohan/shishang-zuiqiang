@@ -29,6 +29,12 @@
             <div class="hero-title-row">
               <h1 class="hero-title">{{ recipe.name }}</h1>
               <FavoriteButton v-if="favoriteRecipe" :recipe="favoriteRecipe" show-label />
+              <MenuShareButton
+                :title="recipe.name"
+                :subtitle="`${currentServings} 人份 · ${recipe.time} 分钟 · ${recipe.taste}`"
+                :items="shareIngredients"
+                label="分享"
+              />
             </div>
 
             <p class="hero-lead">{{ recipe.summary }}</p>
@@ -267,6 +273,16 @@
 
             <CookingTimer :default-minutes="recipe.time" />
 
+            <div class="cooking-mode-row">
+              <CookingMode
+                :recipe-name="recipe.name"
+                :steps="recipe.steps"
+                @complete="markCooked"
+              />
+              <span v-if="cookCount">已经记录 {{ cookCount }} 次开火</span>
+              <span v-if="cookedNotice" class="cooked-notice">{{ cookedNotice }}</span>
+            </div>
+
             <template v-if="recipe.tips?.length">
               <div class="tips-heading">
                 <div>
@@ -293,10 +309,14 @@
           </section>
         </div>
 
+        <IngredientSubstitutes :items="recipe.ingredients" />
+
         <RecipePairingBoard
           v-if="pairingRecipe"
           :base-recipe="pairingRecipe"
         />
+
+        <RecipeReviews :recipe-id="recipe.id" :recipe-name="recipe.name" />
 
         <RelatedRecipes
           :category="recipe.category"
@@ -358,6 +378,10 @@ const seasoningIngredients = computed(() => recipe.value?.ingredients.filter((it
 const checkedIngredients = ref<string[]>([])
 const completedSteps = ref<number[]>([])
 const customServings = ref(1)
+const cookedNotice = ref('')
+const viewedRecipeIds = useState<string[]>('viewed-recipe-ids', () => [])
+const { recordCook, countFor } = useCookingHistory()
+let cookedTimer: ReturnType<typeof setTimeout> | undefined
 
 const currentServings = computed(() => Math.max(1, customServings.value))
 const servingsRatio = computed(() => {
@@ -373,6 +397,15 @@ const scaledIngredientAmounts = computed(() => {
 
   return amounts
 })
+
+const cookCount = computed(() => recipe.value ? countFor(recipe.value.id) : 0)
+
+const shareIngredients = computed(() => recipe.value?.ingredients
+  .slice(0, 5)
+  .map((item: RecipeIngredient) => ({
+    name: item.name,
+    meta: scaledIngredientAmounts.value.get(item.id)?.text ?? item.amount,
+  })) ?? [])
 
 const totalIngredients = computed(() => recipe.value?.ingredients.length ?? 0)
 const checkedCount = computed(() =>
@@ -421,6 +454,35 @@ function amountTitle(item: RecipeIngredient): string {
     : '按个人口味添加，不自动换算'
 }
 
+function markCooked() {
+  if (!recipe.value) return
+
+  recordCook({
+    recipeId: recipe.value.id,
+    name: recipe.value.name,
+    category: recipe.value.category,
+    categoryName: recipe.value.categoryName,
+  }, currentServings.value)
+  cookedNotice.value = '做饭记录已保存'
+
+  if (cookedTimer) clearTimeout(cookedTimer)
+  cookedTimer = setTimeout(() => {
+    cookedNotice.value = ''
+  }, 2200)
+}
+
+function trackView(recipeId: string) {
+  if (typeof window === 'undefined' || viewedRecipeIds.value.includes(recipeId)) return
+
+  viewedRecipeIds.value = [...viewedRecipeIds.value, recipeId]
+  void $fetch(`${config.public.apiBase}/api/recipe-view.php`, {
+    method: 'POST',
+    body: { recipeId },
+  }).catch(() => {
+    // 浏览统计失败不影响页面
+  })
+}
+
 function isChecked(id: string): boolean {
   return checkedIngredients.value.includes(id)
 }
@@ -460,7 +522,12 @@ watch(id, () => {
 
 watch(recipe, (current: RecipeDetail | null) => {
   customServings.value = current?.servings ?? 1
+  if (current) trackView(current.id)
 }, { immediate: true })
+
+onBeforeUnmount(() => {
+  if (cookedTimer) clearTimeout(cookedTimer)
+})
 
 const categoryName = computed(() => recipe.value?.categoryName ?? '')
 
@@ -678,6 +745,18 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   justify-content: space-between;
   gap: 20px;
   margin: 16px 0 16px;
+}
+
+.hero-title-row :deep(.share-trigger) {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.hero-title-row :deep(.share-trigger:hover) {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
 .hero-title {
@@ -1250,6 +1329,23 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
 
 .finish-note.done > :deep(.iconify) {
   color: var(--accent);
+}
+
+.cooking-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cooking-mode-row > span {
+  color: var(--faint);
+  font-size: 9px;
+}
+
+.cooked-notice {
+  color: var(--accent) !important;
 }
 
 .tips-heading {

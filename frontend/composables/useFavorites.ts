@@ -189,7 +189,7 @@ export function useFavorites() {
   }
 
   // 登录 / 退出时切换数据来源，保证看到的是当前身份的收藏。
-  watch(() => user.value?.id ?? null, (id, previous) => {
+  watch(() => user.value?.id ?? null, (id: string | null, previous: string | null) => {
     if (typeof window === 'undefined') return
     if (id === previous) return
 

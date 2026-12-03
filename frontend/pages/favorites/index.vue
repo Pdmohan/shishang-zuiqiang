@@ -47,7 +47,13 @@
             <p class="panel-kicker">Your shortlist</p>
             <h2>随时可以开饭</h2>
           </div>
-          <span>已收藏 {{ favorites.length }} 道菜谱</span>
+          <div class="collection-meta">
+            <span>已收藏 {{ favorites.length }} 道菜谱</span>
+            <span class="sync-state" :class="syncState" :title="syncError || ''">
+              <UIcon :name="syncIcon" size="12" />
+              {{ syncLabel }}
+            </span>
+          </div>
         </div>
         <div v-if="!visibleFavorites.length" class="site-state">
           没有符合当前条件的收藏。
@@ -80,7 +86,29 @@
 </template>
 
 <script setup lang="ts">
-const { favorites, ready } = useFavorites()
+const { favorites, ready, syncing, error } = useFavorites()
+const { user } = useAuth()
+
+const syncState = computed(() => {
+  if (syncing.value) return 'syncing'
+  if (error.value) return 'error'
+  return user.value ? 'synced' : 'idle'
+})
+const syncError = computed(() => error.value ?? '')
+
+const syncLabel = computed(() => {
+  if (syncState.value === 'syncing') return '正在同步账号'
+  if (syncState.value === 'synced') return '账号已同步'
+  if (syncState.value === 'error') return '本地收藏'
+  return '当前浏览器'
+})
+
+const syncIcon = computed(() => {
+  if (syncState.value === 'syncing') return 'i-ri-loader-4-line'
+  if (syncState.value === 'synced') return 'i-ri-cloud-line'
+  if (syncState.value === 'error') return 'i-ri-cloud-off-line'
+  return 'i-ri-hard-drive-2-line'
+})
 
 const favoriteKeyword = ref('')
 const favoriteCategory = ref('')
@@ -193,6 +221,45 @@ useHead({ title: '我的收藏 · 食上最强' })
   letter-spacing: -0.025em;
 }
 
+.collection-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sync-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--faint);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.sync-state.synced {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  color: var(--accent);
+}
+
+.sync-state.syncing {
+  color: var(--gold);
+}
+
+.sync-state.syncing :deep(.iconify) {
+  animation: sync-spin 0.9s linear infinite;
+}
+
+@keyframes sync-spin {
+  to { transform: rotate(360deg); }
+}
+
 .collection-bar > span {
   color: var(--muted);
   font-size: 12px;
@@ -295,6 +362,16 @@ useHead({ title: '我的收藏 · 食上最强' })
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .collection-meta {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sync-state.syncing :deep(.iconify) {
+    animation: none;
   }
 }
 </style>

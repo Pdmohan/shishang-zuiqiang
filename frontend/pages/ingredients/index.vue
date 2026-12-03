@@ -207,13 +207,17 @@ const { data: list, pending: listPending, error: listError } = await useAsyncDat
   () => $fetch<IngredientList>(`${config.public.apiBase}/api/ingredients.php`),
 )
 
+// 与菜谱详情同理：useAsyncData 的回调不能返回 null，否则会被判定为没拿到数据，
+// 客户端重复请求并可能引发水合不一致。统一用可序列化的占位对象代替。
+const MISSING = { __missing: true } as unknown as IngredientDetail
+
 const { data: detailData, pending: detailPending } = await useAsyncData(
   () => `ingredient-${selectedId.value}`,
   () => (selectedId.value
     ? $fetch<IngredientResponse>(`${config.public.apiBase}/api/ingredient.php`, { query: { id: selectedId.value } })
       .then(res => res.data)
-      .catch(() => null)
-    : Promise.resolve(null)),
+      .catch(() => MISSING)
+    : Promise.resolve(MISSING)),
   { watch: [selectedId] },
 )
 
@@ -251,7 +255,10 @@ const heroStats = computed(() => [
   { value: filtered.value.length || '—', label: '当前匹配' },
 ])
 
-const detail = computed<IngredientDetail | null>(() => detailData.value ?? null)
+const detail = computed<IngredientDetail | null>(() => {
+  const value = detailData.value as IngredientDetail & { __missing?: boolean }
+  return value && !value.__missing ? value : null
+})
 const mainRecipes = computed(() => detail.value?.recipes.filter((item: IngredientRecipe) => item.role === 'main') ?? [])
 const seasoningRecipes = computed(() => detail.value?.recipes.filter((item: IngredientRecipe) => item.role !== 'main') ?? [])
 

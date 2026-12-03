@@ -83,7 +83,7 @@ const starters = [
 .starter-head p {
   margin: 0;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .starter-grid {
@@ -127,7 +127,7 @@ const starters = [
   margin-top: 14px;
   color: var(--tone-glow);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 9px;
+  font-size: 10px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -141,7 +141,7 @@ const starters = [
 .starter-card p {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
 }
 
@@ -152,7 +152,7 @@ const starters = [
   margin-top: auto;
   padding-top: 14px;
   color: var(--tone-glow);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 @media (max-width: 760px) {

@@ -77,7 +77,7 @@ function iconFor(id: string): string {
 
 .overview-head small {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .overview-grid {

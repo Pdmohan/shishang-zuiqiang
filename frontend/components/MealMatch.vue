@@ -168,7 +168,7 @@ function matchRecipe() {
   display: block;
   margin-bottom: 7px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -186,7 +186,7 @@ function matchRecipe() {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 11px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -251,7 +251,7 @@ function matchRecipe() {
 
 .match-result > span {
   color: var(--accent);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .match-result strong {
@@ -263,7 +263,7 @@ function matchRecipe() {
 .match-result small {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .match-result :deep(.iconify) {

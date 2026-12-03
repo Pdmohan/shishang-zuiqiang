@@ -171,7 +171,7 @@ function reset() {
 .filter-row > span,
 .sort-field > span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -189,7 +189,7 @@ function reset() {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 11px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -228,7 +228,7 @@ function reset() {
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .reset-link {
@@ -237,7 +237,7 @@ function reset() {
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 10px;
+  font-size: 11px;
   cursor: pointer;
 }
 

@@ -194,7 +194,7 @@ useHead({ title: '探索 · 食上最强' })
   margin-top: 20px;
   color: var(--feature-tone);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -219,7 +219,7 @@ useHead({ title: '探索 · 食上最强' })
   margin-top: auto;
   padding-top: 18px;
   color: var(--feature-tone);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -276,7 +276,7 @@ useHead({ title: '探索 · 食上最强' })
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .note-route i {

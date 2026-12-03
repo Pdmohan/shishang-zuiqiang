@@ -247,7 +247,7 @@ watch(
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 10px;
+  font-size: 11px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -292,7 +292,7 @@ watch(
 
 .base-kicker {
   color: rgba(255, 255, 255, 0.56);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.1em;
 }
 
@@ -302,7 +302,7 @@ watch(
   right: 16px;
   color: rgba(255, 255, 255, 0.26);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 11px;
   font-style: italic;
   letter-spacing: 0.1em;
 }
@@ -316,7 +316,7 @@ watch(
 .base-dish p {
   margin: 7px 0 0;
   color: rgba(255, 255, 255, 0.64);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .base-meta {
@@ -326,7 +326,7 @@ watch(
   margin-top: auto;
   padding-top: 20px;
   color: rgba(255, 255, 255, 0.5);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .pairing-grid {
@@ -365,13 +365,13 @@ watch(
   border-radius: 999px;
   background: color-mix(in srgb, var(--tone-glow) 12%, transparent);
   color: var(--tone-glow);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .pairing-card small {
   margin-top: 15px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .pairing-card strong {
@@ -384,7 +384,7 @@ watch(
 .pairing-card p {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .pairing-open {
@@ -394,7 +394,7 @@ watch(
   margin-top: auto;
   padding-top: 15px;
   color: var(--tone-glow);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .pairing-foot {
@@ -405,7 +405,7 @@ watch(
   padding-top: 12px;
   border-top: 1px solid var(--line);
   color: var(--faint);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .pairing-card-enter-active,

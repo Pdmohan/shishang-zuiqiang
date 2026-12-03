@@ -59,7 +59,7 @@ frontend/
 ├── components/TasteExplorer.vue    # 首页口味坐标
 ├── components/IngredientRadar.vue  # 首页食材分类
 ├── components/DailyNote.vue        # 首页轮播小贴士
-├── components/WeeklyMenuBoard.vue  # 首页一周便当灵感
+├── components/WeeklyMenuBoard.vue  # 首页一周早餐/午餐/晚餐灵感
 ├── components/RecipeSpotlight.vue  # 菜谱页主厨精选
 ├── components/RecipeFlavorProfile.vue # 菜谱详情口味坐标
 ├── components/RecipePairingBoard.vue  # 菜谱详情一桌搭配

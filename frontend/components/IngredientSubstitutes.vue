@@ -90,7 +90,7 @@ const groups = computed(() => props.items
 
 .substitutes-head > span {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .substitute-groups {
@@ -121,7 +121,7 @@ const groups = computed(() => props.items
 
 .substitute-original span {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .substitute-original strong {
@@ -155,7 +155,7 @@ const groups = computed(() => props.items
 
 .option-ratio {
   color: var(--gold);
-  font-size: 8px;
+  font-size: 10px;
   white-space: nowrap;
 }
 
@@ -163,7 +163,7 @@ const groups = computed(() => props.items
   grid-column: 1 / -1;
   margin: 0;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.5;
 }
 

@@ -4,7 +4,7 @@
       <div>
         <p class="panel-kicker"><span class="week-no">05</span> Seven day table</p>
         <h2>把下一周，先吃得明白</h2>
-        <p>选一天看看午饭和晚饭，再换一组灵感，不用每天临时纠结。</p>
+        <p>选一天看看早饭、午饭和晚饭，再换一组灵感，不用每天临时纠结。</p>
       </div>
       <button type="button" class="week-shuffle" @click="shuffle">
         <UIcon name="i-ri-shuffle-line" size="16" />
@@ -60,7 +60,7 @@
         <ul>
           <li>
             <UIcon name="i-ri-restaurant-line" size="14" />
-            {{ meals.length }} 道菜
+            {{ meals.length }} 道菜 · 一日三餐
           </li>
           <li>
             <UIcon name="i-ri-plant-line" size="14" />
@@ -117,18 +117,35 @@ const orderedRecipes = computed<WeekRecipe[]>(() => {
   return [...props.recipes.slice(offset), ...props.recipes.slice(0, offset)]
 })
 
-const lunch = computed(() => orderedRecipes.value[0] ?? null)
+const breakfast = computed(() =>
+  orderedRecipes.value.find((recipe: WeekRecipe) => recipe.category === 'breakfast') ?? null,
+)
+
+const lunch = computed(() =>
+  orderedRecipes.value.find((recipe: WeekRecipe) =>
+    recipe.id !== breakfast.value?.id && recipe.category !== 'breakfast',
+  ) ?? null,
+)
+
 const dinner = computed(() => {
   if (!lunch.value) return null
 
   return orderedRecipes.value.find((recipe: WeekRecipe, index: number) =>
-    index > 0 && recipe.category !== lunch.value?.category,
-  ) ?? orderedRecipes.value[1] ?? null
+    index > 0
+    && recipe.id !== breakfast.value?.id
+    && recipe.id !== lunch.value?.id
+    && recipe.category !== lunch.value?.category,
+  ) ?? orderedRecipes.value.find((recipe: WeekRecipe) =>
+    recipe.id !== breakfast.value?.id && recipe.id !== lunch.value?.id,
+  ) ?? null
 })
 
 const meals = computed<Array<WeekRecipe & { slot: string, slotIcon: string }>>(() => [
+  breakfast.value
+    ? { ...breakfast.value, slot: '早餐', slotIcon: 'i-ri-sun-line' }
+    : null,
   lunch.value
-    ? { ...lunch.value, slot: '午餐', slotIcon: 'i-ri-sun-line' }
+    ? { ...lunch.value, slot: '午餐', slotIcon: 'i-ri-restaurant-2-line' }
     : null,
   dinner.value
     ? { ...dinner.value, slot: '晚餐', slotIcon: 'i-ri-moon-clear-line' }
@@ -143,9 +160,9 @@ const categoryCount = computed<number>(() =>
   new Set(meals.value.map((meal: WeekRecipe & { slot: string, slotIcon: string }) => meal.categoryName)).size,
 )
 const summaryText = computed(() => {
-  if (!meals.value.length) return '菜谱加载后，这里会给出一份两餐安排。'
+  if (!meals.value.length) return '菜谱加载后，这里会给出一份三餐安排。'
 
-  return `把${activeDayLabel.value}的午饭和晚饭先定下来，剩下的时间留给好好吃饭。`
+  return `把${activeDayLabel.value}的早饭、午饭和晚饭先定下来，剩下的时间留给好好吃饭。`
 })
 
 function shuffle() {
@@ -200,7 +217,7 @@ watch(
 .week-no {
   color: var(--faint);
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 9px;
+  font-size: 10px;
   font-style: normal;
   letter-spacing: 0.12em;
 }
@@ -225,7 +242,7 @@ watch(
 .week-head p:not(.panel-kicker) {
   margin: 9px 0 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -241,7 +258,7 @@ watch(
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -287,19 +304,19 @@ watch(
 .day-button span {
   color: var(--faint);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 9px;
+  font-size: 10px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
 
 .day-button strong {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .day-button small {
   overflow: hidden;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -317,7 +334,7 @@ watch(
 
 .meal-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -325,7 +342,7 @@ watch(
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 186px;
+  min-height: 192px;
   overflow: hidden;
   padding: 20px;
   border: 1px solid color-mix(in srgb, var(--tone-glow) 22%, transparent);
@@ -366,26 +383,26 @@ watch(
   border-radius: 999px;
   background: rgba(8, 9, 7, 0.18);
   color: rgba(255, 255, 255, 0.78);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
 .meal-card small {
   margin-top: 16px;
   color: rgba(255, 255, 255, 0.58);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .meal-card h3 {
   margin: 4px 0 0;
-  font-size: 23px;
+  font-size: 22px;
   letter-spacing: -0.03em;
 }
 
 .meal-card p {
   margin: 7px 0 0;
   color: rgba(255, 255, 255, 0.66);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .meal-foot {
@@ -396,7 +413,7 @@ watch(
   margin-top: auto;
   padding-top: 18px;
   color: rgba(255, 255, 255, 0.76);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .week-summary {
@@ -410,7 +427,7 @@ watch(
 
 .summary-label {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -428,14 +445,14 @@ watch(
   margin-left: 5px;
   color: var(--faint);
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11px;
   font-style: normal;
 }
 
 .week-summary > p {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -453,7 +470,7 @@ watch(
   align-items: center;
   gap: 7px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .week-summary li :deep(.iconify) {
@@ -467,7 +484,7 @@ watch(
   margin-top: auto;
   padding-top: 16px;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
 }
 

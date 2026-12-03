@@ -64,39 +64,6 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
 </script>
 
 <style scoped>
-.site-header::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 2px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--tone-mint) 70%, transparent) 14%,
-    color-mix(in srgb, var(--tone-sky) 70%, transparent) 32%,
-    color-mix(in srgb, var(--tone-amber) 70%, transparent) 50%,
-    color-mix(in srgb, var(--tone-rose) 70%, transparent) 68%,
-    color-mix(in srgb, var(--tone-violet) 70%, transparent) 86%,
-    transparent 100%
-  );
-  opacity: 0.62;
-}
-
-.site-brand-mark {
-  background: linear-gradient(135deg, var(--tone-mint) 0%, var(--tone-sky) 48%, var(--tone-amber) 100%);
-  color: var(--on-accent);
-  box-shadow: 0 6px 22px color-mix(in srgb, var(--tone-mint) 18%, transparent);
-}
-
-.site-nav a:nth-child(1)[aria-current="page"] { color: var(--tone-mint); }
-.site-nav a:nth-child(2)[aria-current="page"] { color: var(--tone-sky); }
-.site-nav a:nth-child(3)[aria-current="page"] { color: var(--tone-amber); }
-.site-nav a:nth-child(4)[aria-current="page"] { color: var(--tone-rose); }
-.site-nav a:nth-child(5)[aria-current="page"] { color: var(--tone-violet); }
-
 .header-actions {
   display: flex;
   align-items: center;
@@ -111,7 +78,7 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
   padding: 0 5px;
   place-items: center;
   border-radius: 999px;
-  background: var(--tone-rose);
+  background: var(--accent);
   color: var(--on-accent);
   font-size: 12px;
   font-weight: 700;

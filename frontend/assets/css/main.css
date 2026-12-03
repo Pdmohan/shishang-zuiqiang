@@ -22,17 +22,6 @@
   --on-accent: #0b0c0a;
   --gold: #e8c98a;
   --gold-soft: rgba(232, 201, 138, 0.08);
-  --tone-mint: #9fdcae;
-  --tone-sky: #8fd3e4;
-  --tone-blue: #9db8f2;
-  --tone-amber: #e8c66e;
-  --tone-coral: #f2ab95;
-  --tone-rose: #f0a7c6;
-  --tone-violet: #c1a8f0;
-  --ambient:
-    radial-gradient(1100px 680px at 8% -8%, color-mix(in srgb, var(--tone-sky) 8%, transparent), transparent 62%),
-    radial-gradient(1000px 620px at 92% 4%, color-mix(in srgb, var(--tone-amber) 7%, transparent), transparent 60%),
-    radial-gradient(900px 720px at 50% 108%, color-mix(in srgb, var(--tone-rose) 5%, transparent), transparent 62%);
   --danger: #f0ad8e;
   --danger-bg: rgba(232, 133, 95, 0.08);
   --danger-border: rgba(232, 133, 95, 0.28);
@@ -66,17 +55,6 @@ html[data-theme="light"] {
   --on-accent: #f8f5ec;
   --gold: #8a6427;
   --gold-soft: rgba(138, 100, 39, 0.08);
-  --tone-mint: #347a52;
-  --tone-sky: #1e6e80;
-  --tone-blue: #3f5fa4;
-  --tone-amber: #86611c;
-  --tone-coral: #a64b33;
-  --tone-rose: #9c4168;
-  --tone-violet: #6b4fa8;
-  --ambient:
-    radial-gradient(1100px 680px at 8% -8%, color-mix(in srgb, var(--tone-sky) 10%, transparent), transparent 62%),
-    radial-gradient(1000px 620px at 92% 4%, color-mix(in srgb, var(--tone-amber) 9%, transparent), transparent 60%),
-    radial-gradient(900px 720px at 50% 108%, color-mix(in srgb, var(--tone-rose) 7%, transparent), transparent 62%);
   --danger: #a84322;
   --danger-bg: rgba(168, 67, 34, 0.08);
   --danger-border: rgba(168, 67, 34, 0.22);
@@ -90,10 +68,7 @@ html[data-theme="light"] {
 body {
   min-width: 320px;
   margin: 0;
-  background-color: var(--bg);
-  background-image: var(--ambient);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  background: var(--bg);
   color: var(--text);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -146,9 +121,9 @@ h6,
 /* 子页面（菜谱、食材）共用的外壳与组件 */
 .site {
   min-height: 100vh;
-  background: transparent;
+  background: var(--bg);
   color: var(--text);
-  transition: color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .site-shell {

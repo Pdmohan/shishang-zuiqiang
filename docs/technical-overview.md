@@ -45,6 +45,7 @@ frontend/
 ├── composables/useCookingHistory.ts # 做饭记录
 ├── composables/useMealPlan.ts  # 一周饭单本地存储
 ├── composables/useMenuPlan.ts  # 账号级菜单保存
+├── composables/useLocalWeather.ts # 网络定位与实时天气
 ├── utils/avatar.ts             # 头像表情与配色预设
 ├── components/AuthModal.vue     # 左图右表单登录弹窗
 ├── components/ProfileSettings.vue # 头像、签名与偏好设置
@@ -82,10 +83,13 @@ frontend/
 ├── components/AccountBadges.vue    # 账号徽章
 ├── components/HealthProfileForm.vue # 健康档案设置
 ├── components/HealthPlanBoard.vue  # 最近饮食复盘与健康饭单
+├── components/WeatherFoodDuo.vue   # 地区风味与天气舒适餐双模块
 ├── utils/recipeTheme.ts            # 菜系渐变配色
 ├── utils/ingredientAmount.ts       # 食材用量按人数换算
 ├── utils/ingredientSubstitutes.ts  # 食材替换建议
 ├── utils/health.ts                 # BMI、参考能量与健康选项
+├── utils/weather.ts                # 天气码与舒适餐推荐
+├── utils/regionalFood.ts           # 地方菜系与风味映射
 ├── pages/account/index.vue     # 登录、注册与账号资料
 ├── pages/index.vue             # 校园美食首页
 ├── pages/explore/index.vue     # 新功能探索入口

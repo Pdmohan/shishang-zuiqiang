@@ -351,7 +351,8 @@ onMounted(() => {
   border: 1px solid var(--line);
   border-radius: 26px;
   background:
-    radial-gradient(480px 260px at 100% 0%, var(--gold-soft), transparent 72%),
+    radial-gradient(480px 260px at 0% 0%, color-mix(in srgb, var(--tone-amber) 7%, transparent), transparent 72%),
+    radial-gradient(460px 240px at 100% 0%, color-mix(in srgb, var(--tone-sky) 7%, transparent), transparent 72%),
     var(--surface-soft);
 }
 
@@ -365,7 +366,7 @@ onMounted(() => {
 
 .panel-kicker {
   margin: 0 0 5px;
-  color: var(--gold);
+  color: var(--tone-sky);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 12px;
   font-style: italic;
@@ -473,23 +474,39 @@ onMounted(() => {
 }
 
 .weather-module {
+  position: relative;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   padding: 17px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--module-tone) 26%, var(--line));
   border-radius: 20px;
   background: var(--surface-soft);
 }
 
+.weather-module::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 18px;
+  left: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--module-tone), transparent);
+  opacity: 0.62;
+}
+
 .region-module {
+  --module-tone: var(--tone-amber);
   background:
-    radial-gradient(280px 180px at 0% 0%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 72%),
+    radial-gradient(280px 180px at 0% 0%, color-mix(in srgb, var(--module-tone) 12%, transparent), transparent 72%),
     var(--surface);
 }
 
 .comfort-module {
+  --module-tone: var(--tone-sky);
   background:
-    radial-gradient(280px 180px at 100% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 72%),
+    radial-gradient(280px 180px at 100% 0%, color-mix(in srgb, var(--module-tone) 12%, transparent), transparent 72%),
     var(--surface);
 }
 
@@ -507,13 +524,13 @@ onMounted(() => {
   height: 38px;
   place-items: center;
   border-radius: 12px;
-  background: var(--gold-soft);
-  color: var(--gold);
+  background: color-mix(in srgb, var(--module-tone) 9%, transparent);
+  color: var(--module-tone);
 }
 
 .comfort-module .weather-icon {
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--module-tone) 9%, transparent);
+  color: var(--module-tone);
 }
 
 .weather-copy {
@@ -554,7 +571,7 @@ onMounted(() => {
 }
 
 .module-kicker {
-  color: var(--gold);
+  color: var(--module-tone);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 12px;
   font-style: italic;
@@ -562,7 +579,7 @@ onMounted(() => {
 }
 
 .comfort-module .module-kicker {
-  color: var(--accent);
+  color: var(--module-tone);
 }
 
 .module-copy h3 {
@@ -587,9 +604,9 @@ onMounted(() => {
 
 .module-tags span {
   padding: 3px 7px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--module-tone) 18%, var(--line));
   border-radius: 999px;
-  color: var(--faint);
+  color: color-mix(in srgb, var(--module-tone) 45%, var(--faint));
   font-size: 12px;
 }
 
@@ -614,12 +631,12 @@ onMounted(() => {
 }
 
 .pick-row:hover {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-color: color-mix(in srgb, var(--module-tone) 35%, var(--line));
   transform: translateX(2px);
 }
 
 .pick-no {
-  color: var(--gold);
+  color: var(--module-tone);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 12px;
   font-style: italic;
@@ -672,7 +689,7 @@ onMounted(() => {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--module-tone);
   font: inherit;
   font-size: 12px;
   cursor: pointer;

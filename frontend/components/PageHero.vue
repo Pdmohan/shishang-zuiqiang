@@ -1,5 +1,5 @@
 <template>
-  <section class="page-hero reveal">
+  <section class="page-hero reveal" :style="{ '--hero-tone': `var(--tone-${heroTone})` }">
     <div class="page-hero-copy">
       <p class="site-eyebrow">{{ eyebrow }}</p>
       <h1 class="site-title">{{ title }}</h1>
@@ -44,10 +44,32 @@ withDefaults(defineProps<{
   images: () => [],
   stats: () => [],
 })
+
+const route = useRoute()
+const heroTones: Record<string, string> = {
+  '/health': 'mint',
+  '/fridge': 'sky',
+  '/planner': 'blue',
+  '/canteens': 'amber',
+  '/meetups': 'coral',
+  '/submit': 'rose',
+  '/explore': 'violet',
+  '/ingredients': 'mint',
+  '/favorites': 'rose',
+  '/recipes': 'sky',
+}
+const heroTone = computed(() => {
+  const match = Object.entries(heroTones)
+    .find(([prefix]) => route.path === prefix || route.path.startsWith(`${prefix}/`))
+  return match?.[1] ?? 'mint'
+})
 </script>
 
 <style scoped>
 .page-hero {
+  --hero-tone: var(--tone-mint);
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
   gap: 44px;
@@ -56,8 +78,24 @@ withDefaults(defineProps<{
   padding-bottom: 44px;
 }
 
+.page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -26px -34px -18px;
+  pointer-events: none;
+  background:
+    radial-gradient(620px 360px at 2% 4%, color-mix(in srgb, var(--hero-tone) 10%, transparent), transparent 70%),
+    radial-gradient(520px 300px at 96% 12%, color-mix(in srgb, var(--tone-amber) 6%, transparent), transparent 72%),
+    radial-gradient(420px 280px at 64% 100%, color-mix(in srgb, var(--tone-rose) 5%, transparent), transparent 74%);
+}
+
 .page-hero-copy {
   min-width: 0;
+}
+
+.page-hero .site-eyebrow {
+  color: var(--hero-tone);
 }
 
 .page-hero-copy .site-lead {
@@ -87,12 +125,20 @@ withDefaults(defineProps<{
 }
 
 .hero-stat strong {
-  color: var(--accent);
+  color: var(--hero-tone);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 30px;
   font-style: italic;
   font-weight: 400;
   line-height: 1;
+}
+
+.hero-stat:nth-child(2) strong {
+  color: color-mix(in srgb, var(--hero-tone) 62%, var(--tone-amber));
+}
+
+.hero-stat:nth-child(3) strong {
+  color: color-mix(in srgb, var(--hero-tone) 58%, var(--tone-rose));
 }
 
 .hero-stat span {
@@ -115,11 +161,12 @@ withDefaults(defineProps<{
 
 .hero-orbit-one {
   inset: 8% 6% -2% 10%;
+  border-color: color-mix(in srgb, var(--tone-sky) 24%, transparent);
 }
 
 .hero-orbit-two {
   inset: 23% 19% 9% 23%;
-  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  border-color: color-mix(in srgb, var(--hero-tone) 36%, transparent);
 }
 
 .hero-photo {
@@ -175,6 +222,10 @@ withDefaults(defineProps<{
   transform: rotate(-1deg) translateY(4px);
 }
 
+.page-hero-art:hover .hero-photo {
+  border-color: color-mix(in srgb, var(--hero-tone) 34%, var(--line-strong));
+}
+
 .hero-badge {
   position: absolute;
   right: 9%;
@@ -183,10 +234,12 @@ withDefaults(defineProps<{
   width: 58px;
   height: 58px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--hero-tone) 45%, var(--line));
   border-radius: 17px;
-  background: var(--surface-strong);
-  color: var(--accent);
+  background:
+    radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--tone-rose) 12%, transparent), transparent 70%),
+    var(--surface-strong);
+  color: var(--hero-tone);
   box-shadow: 0 18px 44px var(--shadow);
   backdrop-filter: blur(14px);
 }

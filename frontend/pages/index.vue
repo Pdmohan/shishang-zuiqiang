@@ -66,6 +66,10 @@
         <ForYou :recipes="weekRecipes" />
       </section>
 
+      <section id="天时" class="page-shell weather-section reveal">
+        <WeatherFoodDuo :recipes="weekRecipes" />
+      </section>
+
       <section id="推荐" class="page-shell recommendations reveal">
         <div id="附近" class="section-heading">
           <div>
@@ -545,6 +549,7 @@ onMounted(async () => {
 /* Sections */
 .recommendations { padding: 120px 40px 120px; }
 .foryou-section { padding: 92px 40px 0; }
+.weather-section { padding: 24px 40px 0; }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
 .section-kicker { display: flex; align-items: center; gap: 14px; margin: 0; color: var(--faint); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 15px; }
 .section-no { display: inline-flex; align-items: center; gap: 14px; color: var(--gold); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; }
@@ -826,6 +831,7 @@ onMounted(async () => {
   .hero { padding: 64px 20px 80px; }
   .recommendations { padding: 80px 20px; }
   .foryou-section { padding: 68px 20px 0; }
+  .weather-section { padding: 20px 20px 0; }
   .moments { padding: 0 20px 80px; }
   .taste-section,
   .week-section,

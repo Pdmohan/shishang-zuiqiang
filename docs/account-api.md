@@ -1,6 +1,6 @@
 # 账号 API
 
-账号接口位于 `backend/public/api/auth/`，请求和响应均为 JSON。前端通过同源 `/api/auth/**` 调用，由 Nitro 代理到 PHP。
+账号接口在 `backend/src/Http/Controllers/AuthController.php`，路由登记在 `backend/src/Routes/api.php`，请求和响应均为 JSON。前端通过同源 `/api/auth/**` 调用，由 Nitro 代理到 PHP；对外路径保持 `/api/auth/login.php` 这种带后缀的形式，由中间件统一去掉后缀。
 
 ## 接口
 

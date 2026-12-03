@@ -3,7 +3,7 @@
 ## 当前决定
 
 - 前端：Nuxt 3（Vue 3）与 Nuxt UI 3。
-- 后端：PHP 8.2+，以无第三方依赖的 JSON API 起步。
+- 后端：PHP 8.2+，基于 Slim 4 的单入口 API，控制器按模块分层；数据层与框架无关，后续接 MySQL 时只替换 `src/Services`。
 - 账号：PHP Session 维持登录状态，用户数据写入 `backend/storage/users/users.json`，密码只保存 `password_hash` 结果。
 - 本地运行数据：`backend/storage/cache/`、`backend/storage/logs/`、`backend/storage/users/` 与 `backend/storage/sessions/`。目录会按需创建，内容由 Git 忽略。
 - 数据库、正式部署和缓存方案仍待团队确认。
@@ -14,25 +14,27 @@
 
 ```text
 backend/
-├── public/api/health.php       # API 健康检查
-├── public/api/auth/            # 注册、登录、当前用户与退出
-├── public/api/favorites.php    # 账号收藏同步
-├── public/api/fridge.php       # 按现有食材匹配菜谱
-├── public/api/recipe-batch.php # 批量读取菜谱详情
-├── public/api/canteens.php     # 食堂窗口数据
-├── public/api/reviews.php      # 菜谱评价
-├── public/api/meetups.php      # 拼饭邀请
-├── public/api/submissions.php  # 用户投稿
-├── public/api/rankings.php     # 本周榜单
-├── public/api/recipe-view.php  # 浏览统计
-├── public/api/menus.php        # 账号菜单保存
-├── src/Http/JsonApi.php        # JSON、CORS 与请求方法处理
-├── src/Services/UserStore.php  # JSON 用户存储
-├── src/Services/FavoriteStore.php    # 账号收藏持久化
-├── src/Services/MenuPlanStore.php    # 账号菜单持久化
-├── src/Services/CommunityStore.php   # 评价、拼饭、投稿与浏览
-├── src/Support/AuthSession.php # PHP Session 配置
-├── src/Support/                # 本地缓存与日志工具
+├── public/index.php            # 唯一入口：装配并运行 Slim 应用
+├── public/router.php           # 内置服务器的转发脚本，非静态请求交给 index.php
+├── src/ApiApp.php              # 应用装配：路由 + 中间件顺序
+├── src/Routes/api.php          # 路由表，路径与旧接口一一对应
+├── src/Http/Json.php           # JSON 响应工厂（唯一编码出口）
+├── src/Http/Input.php          # 请求体与查询参数读取
+├── src/Http/HttpException.php  # 可直接转 JSON 的业务异常
+├── src/Http/Middleware/        # CORS、请求号、异常兜底、.php 后缀归一化
+├── src/Http/Controllers/
+│   ├── CatalogController.php   # 健康检查、菜谱、食材、榜单、批量取菜谱
+│   ├── FavoritesController.php # 收藏增删改查
+│   ├── FridgeController.php    # 按现有食材匹配菜谱
+│   ├── MenuController.php      # 账号菜单保存
+│   ├── CommunityController.php # 评价、拼饭、浏览统计
+│   ├── SubmissionController.php# 用户投稿与投稿记录
+│   ├── AuthController.php      # 注册、登录、当前用户、资料、退出
+│   ├── AdminController.php     # 后台入口，按 action 分发
+│   └── Admin/                  # 后台按页面 / 内容 / 账号 / 审核拆分
+├── src/Services/               # 数据与业务逻辑，不依赖框架
+├── src/Support/                # 会话、审计、日志、文本长度等工具
+├── vendor/                     # Composer 依赖（随仓库提交，免装 Composer）
 └── storage/                    # 本地运行数据（Git 忽略）
 frontend/
 ├── assets/css/main.css         # Nuxt UI / Tailwind 样式入口
@@ -173,15 +175,16 @@ php -S 127.0.0.1:8000 -t public
 
 ### PHP 扩展
 
-项目按「无第三方依赖」运行，除 `json`（默认内置）外，只强烈建议启用 `mbstring`：
+后端基于 Slim 4，需要 `json`（默认内置）与 `mbstring`、`openssl`：
 
-- 启用 `mbstring` 时，昵称等中文字段的长度按字符计算。
-- 未启用 `mbstring` 时，`JsonApi::textLength()` 会依次回退到 `iconv_strlen()` 和手写 UTF-8 计数，因此**中文昵称不会因字节数被误判超长**。
-- 注意：phpStudy 等集成环境常默认注释掉 `mbstring`，需在 `php.ini` 中取消 `extension=mbstring` 的注释，并确认 `extension_dir` 指向真实 `ext` 目录。
+- `mbstring` 让昵称等中文字段按字符计算长度；`openssl` 供 Composer 走 HTTPS。
+- 即使 `mbstring` 未启用，`App\Support\Text::length()` 也会回退到 `iconv_strlen()` 和手写 UTF-8 计数，**中文昵称不会因字节数被误判超长**。
+- phpStudy 等集成环境常把 `extension_dir` 指向不存在的目录，导致扩展加载失败。需把 `extension_dir` 改为本版本 PHP 的 `ext` 目录，并取消 `extension=mbstring`、`extension=openssl` 的注释。
+- 依赖已经提交在 `backend/vendor/`，本机不需要安装 Composer；只有升级依赖时才用到 `backend/bin/composer.phar`。
 
 ### 接口自检清单
 
-后端启动后（`php -S 127.0.0.1:8000 -t public`），可用下列检查确认环境正常：
+后端启动后（`php -S 127.0.0.1:8000 -t public public/router.php`），可用下列检查确认环境正常（`router.php` 不能省，否则请求不会进入框架）：
 
 | 检查项 | 期望 |
 | --- | --- |

@@ -3,7 +3,7 @@
 后台用于维护菜谱与食材数据，直接读写 `backend/data/` 下的 JSON 文件，保存后前台刷新即可看到变化。
 
 - 页面入口：`/admin`
-- 接口入口：`backend/public/api/admin.php`
+- 接口入口：`GET/POST /api/admin.php?action=xxx`，由 `backend/src/Http/Controllers/AdminController.php` 分发到 `Admin/` 下的页面、内容、账号、审核四个控制器
 - 数据读写：`App\Services\FoodRepository`（写）与 `App\Services\FoodCatalog`（前台只读）
 
 ## 访问控制

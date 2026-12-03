@@ -1,6 +1,6 @@
 # 社区与个性化 API
 
-这些接口位于 `backend/public/api/`，开发期通过 Nuxt 同源 `/api/**` 代理访问。除公开读取外，写操作需要有效登录 Session。
+这些接口由 `backend/src/Http/Controllers/` 下的控制器实现，路由统一登记在 `backend/src/Routes/api.php`，开发期通过 Nuxt 同源 `/api/**` 代理访问。除公开读取外，写操作需要有效登录 Session。
 
 ## 收藏同步
 

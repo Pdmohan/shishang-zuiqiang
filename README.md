@@ -82,7 +82,7 @@
 当前已确定的基础技术方案：
 
 - 前端：Nuxt 3（Vue.js）+ Nuxt UI + Remix Icon
-- 后端：PHP 8.2+，先以轻量 JSON API 起步
+- 后端：PHP 8.2+，Slim 4 路由 + 控制器分层，所有接口统一从 `public/index.php` 进入
 - 账号：PHP Session + JSON 文件用户存储，密码使用 `password_hash` 加密
 - 社区内容：收藏、评价、拼饭、投稿和浏览统计使用带 `flock()` 的 JSON 存储
 - 缓存、日志、账号与 Session：开发期写入 `backend/storage/`，运行数据由 Git 忽略
@@ -102,7 +102,7 @@
 
 ## 本地开发
 
-环境要求：Node.js 20+、npm、PHP 8.2+。当前项目尚无外部 PHP 依赖。
+环境要求：Node.js 20+、npm、PHP 8.2+（需启用 `mbstring` 与 `openssl` 扩展）。后端依赖已随仓库提交在 `backend/vendor/`，本机不需要安装 Composer。
 
 ```bash
 # 前端
@@ -110,9 +110,18 @@ cd frontend
 npm install
 npm run dev
 
-# 另开终端启动后端
+# 另开终端启动后端（注意最后的路由脚本，不能省）
 cd backend
-php -S 127.0.0.1:8000 -t public
+php -S 127.0.0.1:8000 -t public public/router.php
+```
+
+`public/router.php` 会把所有非静态请求交给 `public/index.php`，这样 `/api/auth/login.php` 这类带后缀的旧地址也能被框架接管。用 nginx / Apache 部署时，把 `public/` 设为站点根目录，并将未命中的请求重写到 `index.php` 即可。
+
+需要升级或新增 PHP 依赖时，用仓库内的 Composer：
+
+```bash
+cd backend
+php bin/composer.phar require <包名>
 ```
 
 前端默认通过同源 `/api/**` 访问后端，由 Nuxt 代理到 `http://127.0.0.1:8000`，这样账号 Cookie 在 `localhost` 和 `127.0.0.1` 下都能正常工作。可用 `NUXT_API_PROXY_TARGET` 修改代理目标；`NUXT_PUBLIC_API_BASE` 可改为直连地址。具体说明见 [技术结构与本地开发](docs/technical-overview.md)。

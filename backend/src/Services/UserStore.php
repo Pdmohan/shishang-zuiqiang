@@ -116,6 +116,7 @@ final class UserStore
                     'taste' => '',
                     'maxTime' => null,
                 ],
+                'health' => self::defaultHealth(),
             ];
             $users[] = $record;
 
@@ -253,7 +254,7 @@ final class UserStore
     /**
      * 前台个人资料：更新昵称、签名、头像与口味偏好（由 profile.php 调用）。
      *
-     * @param array{displayName: string, bio: string, avatarEmoji: string, avatarColor: string, preferences: array{taste: string, maxTime: int|null}} $profile
+     * @param array{displayName: string, bio: string, avatarEmoji: string, avatarColor: string, preferences: array{taste: string, maxTime: int|null}, health?: array<string, mixed>} $profile
      */
     public function updateProfile(string $id, array $profile): ?array
     {
@@ -266,6 +267,7 @@ final class UserStore
                         'avatarEmoji' => $profile['avatarEmoji'],
                         'avatarColor' => $profile['avatarColor'],
                         'preferences' => $profile['preferences'],
+                        'health' => $profile['health'] ?? self::defaultHealth(),
                     ]);
 
                     return [$users, self::toPublic($users[$index])];
@@ -443,7 +445,7 @@ final class UserStore
 
     /**
      * @param array<string, mixed> $user
-     * @return array{id: string, username: string, displayName: string, createdAt: string, avatarEmoji: string, avatarColor: string, bio: string, preferences: array{taste: string, maxTime: int|null}}
+     * @return array{id: string, username: string, displayName: string, createdAt: string, avatarEmoji: string, avatarColor: string, bio: string, preferences: array{taste: string, maxTime: int|null}, health: array<string, mixed>}
      */
     private function publicUser(array $user): array
     {
@@ -454,11 +456,18 @@ final class UserStore
      * 只暴露给前端的字段，务必不包含 passwordHash。
      *
      * @param array<string, mixed> $user
-     * @return array{id: string, username: string, displayName: string, role: string, createdAt: string, avatarEmoji: string, avatarColor: string, bio: string, preferences: array{taste: string, maxTime: int|null}}
+     * @return array{id: string, username: string, displayName: string, role: string, createdAt: string, avatarEmoji: string, avatarColor: string, bio: string, preferences: array{taste: string, maxTime: int|null}, health: array<string, mixed>}
      */
     private static function toPublic(array $user): array
     {
         $preferences = is_array($user['preferences'] ?? null) ? $user['preferences'] : [];
+        $health = is_array($user['health'] ?? null) ? $user['health'] : [];
+        $diet = is_array($health['diet'] ?? null)
+            ? array_values(array_filter(
+                $health['diet'],
+                static fn ($item): bool => is_string($item) && in_array($item, ['low-oil', 'low-sugar', 'low-salt', 'no-spicy', 'no-seafood'], true),
+            ))
+            : [];
 
         return [
             'id' => (string) ($user['id'] ?? ''),
@@ -475,6 +484,31 @@ final class UserStore
                     ? (int) $preferences['maxTime']
                     : null,
             ],
+            'health' => [
+                'height' => isset($health['height']) && is_numeric($health['height']) ? (int) $health['height'] : null,
+                'weight' => isset($health['weight']) && is_numeric($health['weight']) ? (int) $health['weight'] : null,
+                'age' => isset($health['age']) && is_numeric($health['age']) ? (int) $health['age'] : null,
+                'sex' => in_array($health['sex'] ?? '', ['female', 'male', 'other'], true) ? (string) $health['sex'] : 'other',
+                'activity' => in_array($health['activity'] ?? '', ['low', 'light', 'moderate', 'high'], true) ? (string) $health['activity'] : 'light',
+                'goal' => in_array($health['goal'] ?? '', ['balanced', 'lose', 'gain'], true) ? (string) $health['goal'] : 'balanced',
+                'diet' => array_values(array_unique($diet)),
+            ],
+        ];
+    }
+
+    /**
+     * @return array{height: null, weight: null, age: null, sex: string, activity: string, goal: string, diet: list<string>}
+     */
+    private static function defaultHealth(): array
+    {
+        return [
+            'height' => null,
+            'weight' => null,
+            'age' => null,
+            'sex' => 'other',
+            'activity' => 'light',
+            'goal' => 'balanced',
+            'diet' => [],
         ];
     }
 

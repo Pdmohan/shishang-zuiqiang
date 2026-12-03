@@ -38,6 +38,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 | 菜谱管理 | `?module=recipes` | 按分类与关键词筛选、新增、编辑、删除菜谱 |
 | 食材管理 | `?module=ingredients` | 按分类与关键词筛选、新增、编辑、删除食材 |
 | 用户管理 | `?module=users` | 查看账号、在线状态、收藏数与菜单数，新增、改昵称/用户名、重置密码、删除 |
+| 操作日志 | `?module=logs` | 查看谁在什么时候改了哪条菜谱/食材/账号，支持按类别、时间、关键词筛选 |
 
 页面还支持深链直接打开编辑面板，便于排查：`/admin?edit=<菜谱id>`、`/admin?editIngredient=<食材id>`。
 
@@ -59,6 +60,21 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
   存在 `backend/storage/menus/<userId>.json`，后台直接显示数量，方便判断功能使用情况。
 - 用户名唯一性在写入时校验（不区分大小写），冲突返回 `409`。
 
+## 操作日志
+
+后台的每一次写操作都会留下一条记录，用于两个人共同维护数据时追溯改动。
+
+- 存储：`backend/storage/audit/YYYY-MM.jsonl`（按月一个文件，一行一条 JSON）。
+- 记录内容：时间（UTC，前端按本地时区显示）、操作人（id / 用户名 / 昵称）、动作、对象、变更字段、IP。
+- 已覆盖的动作：`recipe.create/update/delete`、`ingredient.create/update/delete`、
+  `user.create/update/password/delete`、`system.login`、`system.login_failed`。
+- 「修改」会对比保存前后的字段，只记变化项（如「食材、步骤」），不保存正文快照，因此日志很小。
+- 保留最近 **12 个月**，写入时自动清理更早的月份文件。
+- 删除账号的记录会带上被清理的会话、收藏、菜单数量，便于事后核对。
+- 日志写失败不会影响业务本身（`record()` 返回 `false`，不抛错）。
+
+`system.login_failed` 由 `auth/login.php` 写入，操作人显示为「访客」，不计入操作人统计。
+
 ## 接口
 
 所有接口都需要登录态，`action` 通过查询参数传入。
@@ -73,6 +89,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 | `ingredients` | 食材列表，支持 `category`、`keyword` 过滤，附带被引用次数 |
 | `ingredient` | 单个食材详情，附带使用它的菜谱（需 `id`） |
 | `audit` | 数据一致性体检 |
+| `audit-log` | 操作日志分页列表，支持 `category`（recipe/ingredient/user/system）、`keyword`、`days`、`actor`、`limit`、`offset` |
 | `users` | 账号列表（含在线状态、最近活动、是否本人），支持 `keyword` 过滤（传「在线」/「离线」按状态筛） |
 
 ### 写入（POST JSON）
@@ -105,7 +122,9 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 - 写入采用「临时文件 + rename」的原子替换，避免并发写入产生半个文件。
 - 写入统一使用 **LF 换行与仓库原有排版**，因此保存后 `git diff` 为空，不会给协作者制造格式冲突。
 - 新增记录追加到列表末尾，不重排既有顺序。
-- 所有写操作会写入 `backend/storage/logs/` 审计日志（只记录操作与账号，不含正文）。
+- 所有写操作会写入两层日志：
+  - `backend/storage/logs/app-YYYY-MM-DD.log`：运行流水（`LocalLogger`，排查报错用）；
+  - `backend/storage/audit/YYYY-MM.jsonl`：可读的操作日志（后台「操作日志」模块展示）。
 
 ## 界面说明
 
@@ -114,4 +133,5 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 - 编辑使用右侧抽屉：表单在左，食材/步骤/贴士可增删行。
 - 食材编辑会显示「正被 N 道菜谱使用」及具体引用，删除前有提示。
 - 用户管理顶部汇总「账号总数 / 当前在线 / 活动会话」，可按全部、在线、离线筛选并搜索用户名或昵称。
+- 操作日志按类别与时间范围筛选，顶部汇总范围内条数、今日条数与操作人数；列表按时间倒序，支持「加载更多」。
 - 全站浅色/深色主题自适应，并支持减少动效偏好。

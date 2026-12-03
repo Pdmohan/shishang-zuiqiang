@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/src/Http/JsonApi.php';
+require_once dirname(__DIR__, 2) . '/src/Services/AuditStore.php';
 require_once dirname(__DIR__, 2) . '/src/Services/FoodRepository.php';
 require_once dirname(__DIR__, 2) . '/src/Services/FavoriteStore.php';
 require_once dirname(__DIR__, 2) . '/src/Services/MenuPlanStore.php';
@@ -13,6 +14,7 @@ require_once dirname(__DIR__, 2) . '/src/Support/AdminAuth.php';
 require_once dirname(__DIR__, 2) . '/src/Support/SessionInspector.php';
 
 use App\Http\JsonApi;
+use App\Services\AuditStore;
 use App\Services\FavoriteStore;
 use App\Services\FoodRepository;
 use App\Services\MenuPlanStore;
@@ -28,6 +30,7 @@ JsonApi::bootstrap(['GET', 'POST']);
 $user = AdminAuth::requireUser();
 $repository = new FoodRepository();
 $logger = new LocalLogger(dirname(__DIR__, 2) . '/storage');
+$auditLog = new AuditStore();
 $action = isset($_GET['action']) ? trim((string) $_GET['action']) : '';
 
 // 写操作只接受 POST，避免用 GET 触发数据修改。
@@ -113,6 +116,62 @@ function admin_read_ingredients(array $input): array
     return $list;
 }
 
+/**
+ * 对比保存前后的字段，返回变化字段的中文标签，供操作日志记录。
+ *
+ * @param array<string, mixed> $before
+ * @param array<string, mixed> $after
+ * @param array<string, string> $labels
+ * @return list<string>
+ */
+function admin_changed_fields(array $before, array $after, array $labels): array
+{
+    $changed = [];
+
+    foreach ($labels as $key => $label) {
+        $left = $before[$key] ?? null;
+        $right = $after[$key] ?? null;
+
+        if (is_array($left) || is_array($right)) {
+            if (json_encode($left, JSON_UNESCAPED_UNICODE) !== json_encode($right, JSON_UNESCAPED_UNICODE)) {
+                $changed[] = $label;
+            }
+
+            continue;
+        }
+
+        if ((string) $left !== (string) $right) {
+            $changed[] = $label;
+        }
+    }
+
+    return $changed;
+}
+
+/** @var array<string, string> $recipeFieldLabels */
+$recipeFieldLabels = [
+    'name' => '菜名',
+    'category' => '分类',
+    'difficulty' => '难度',
+    'taste' => '口味',
+    'summary' => '简介',
+    'time' => '耗时',
+    'servings' => '人份',
+    'ingredients' => '食材',
+    'steps' => '步骤',
+    'tips' => '小贴士',
+    'image' => '封面',
+];
+
+/** @var array<string, string> $ingredientFieldLabels */
+$ingredientFieldLabels = [
+    'name' => '名称',
+    'category' => '分类',
+    'season' => '当季',
+    'storage' => '储存',
+    'pick' => '挑选',
+];
+
 switch ($action) {
     case 'overview':
         $recipes = $repository->allRecipes();
@@ -153,6 +212,7 @@ switch ($action) {
                 'recipesPerCategory' => $perCategory,
                 'ingredientsPerCategory' => $ingredientPerCategory,
                 'adminRestricted' => AdminAuth::isRestricted(),
+                'todayActions' => $auditLog->todayCount(),
                 'user' => $user,
             ],
         ]);
@@ -357,6 +417,7 @@ switch ($action) {
         }
 
         $originalCategory = null;
+        $beforeRecipe = null;
 
         if ($originalId !== '') {
             $existing = $repository->findRecipe($originalId);
@@ -365,6 +426,7 @@ switch ($action) {
                 JsonApi::send(404, ['status' => 'error', 'message' => '要修改的菜谱不存在。']);
             }
 
+            $beforeRecipe = $existing;
             $originalCategory = (string) $existing['category'];
 
             if ($originalId !== $id && $repository->findRecipe($id) !== null) {
@@ -400,6 +462,17 @@ switch ($action) {
         $repository->saveRecipe($recipe, $originalCategory);
         $logger->info('admin_recipe_save', ['id' => $id, 'username' => $user['username']]);
 
+        $changed = $beforeRecipe === null ? [] : admin_changed_fields($beforeRecipe, $recipe, $recipeFieldLabels);
+        $auditLog->record(
+            $user,
+            $beforeRecipe === null ? 'recipe.create' : 'recipe.update',
+            ['type' => 'recipe', 'id' => $id, 'name' => $name],
+            $beforeRecipe === null
+                ? sprintf('新增菜谱「%s」', $name)
+                : sprintf('修改菜谱「%s」%s', $name, $changed === [] ? '（内容未变）' : '：' . implode('、', $changed)),
+            $changed,
+        );
+
         JsonApi::send(200, ['status' => 'ok', 'data' => ['id' => $id], 'message' => '菜谱已保存。']);
 
     case 'recipe-delete':
@@ -418,6 +491,13 @@ switch ($action) {
 
         $repository->removeRecipe($id, (string) $recipe['category']);
         $logger->info('admin_recipe_delete', ['id' => $id, 'username' => $user['username']]);
+
+        $auditLog->record(
+            $user,
+            'recipe.delete',
+            ['type' => 'recipe', 'id' => $id, 'name' => (string) $recipe['name']],
+            sprintf('删除菜谱「%s」', (string) $recipe['name']),
+        );
 
         JsonApi::send(200, ['status' => 'ok', 'message' => '菜谱已删除。']);
 
@@ -452,12 +532,16 @@ switch ($action) {
             JsonApi::send(422, ['status' => 'error', 'message' => '请检查表单内容。', 'errors' => $errors]);
         }
 
+        $beforeIngredient = null;
+
         if ($originalId !== '') {
             $existing = $repository->findIngredient($originalId);
 
             if ($existing === null) {
                 JsonApi::send(404, ['status' => 'error', 'message' => '要修改的食材不存在。']);
             }
+
+            $beforeIngredient = $existing;
 
             if ($originalId !== $id) {
                 $repository->removeIngredient($originalId);
@@ -481,16 +565,29 @@ switch ($action) {
             JsonApi::send(409, ['status' => 'error', 'message' => '食材 id 已存在。']);
         }
 
-        $repository->saveIngredient([
+        $ingredient = [
             'id' => $id,
             'name' => $name,
             'category' => $category,
             'season' => $season,
             'storage' => $storage,
             'pick' => $pick,
-        ]);
+        ];
+
+        $repository->saveIngredient($ingredient);
 
         $logger->info('admin_ingredient_save', ['id' => $id, 'username' => $user['username']]);
+
+        $changed = $beforeIngredient === null ? [] : admin_changed_fields($beforeIngredient, $ingredient, $ingredientFieldLabels);
+        $auditLog->record(
+            $user,
+            $beforeIngredient === null ? 'ingredient.create' : 'ingredient.update',
+            ['type' => 'ingredient', 'id' => $id, 'name' => $name],
+            $beforeIngredient === null
+                ? sprintf('新增食材「%s」', $name)
+                : sprintf('修改食材「%s」%s', $name, $changed === [] ? '（内容未变）' : '：' . implode('、', $changed)),
+            $changed,
+        );
 
         JsonApi::send(200, ['status' => 'ok', 'data' => ['id' => $id], 'message' => '食材已保存。']);
 
@@ -503,6 +600,7 @@ switch ($action) {
         }
 
         $used = $repository->recipesUsingIngredient($id);
+        $removedIngredient = $repository->findIngredient($id);
 
         if ($used !== [] && !($input['force'] ?? false)) {
             JsonApi::send(409, [
@@ -518,10 +616,35 @@ switch ($action) {
 
         $logger->info('admin_ingredient_delete', ['id' => $id, 'username' => $user['username']]);
 
+        $auditLog->record(
+            $user,
+            'ingredient.delete',
+            ['type' => 'ingredient', 'id' => $id, 'name' => (string) ($removedIngredient['name'] ?? $id)],
+            sprintf(
+                '删除食材「%s」%s',
+                (string) ($removedIngredient['name'] ?? $id),
+                $used === [] ? '' : sprintf('（同时解除 %d 道菜谱的引用）', count($used)),
+            ),
+        );
+
         JsonApi::send(200, ['status' => 'ok', 'message' => '食材已删除。']);
 
     case 'audit':
         JsonApi::send(200, ['status' => 'ok', 'data' => $repository->audit()]);
+
+    // ---------- 操作日志 ----------
+
+    case 'audit-log':
+        JsonApi::send(200, [
+            'status' => 'ok',
+            'data' => $auditLog->query([
+                'category' => trim((string) ($_GET['category'] ?? '')),
+                'keyword' => trim((string) ($_GET['keyword'] ?? '')),
+                'actor' => trim((string) ($_GET['actor'] ?? '')),
+                'days' => (int) ($_GET['days'] ?? 0),
+            ], (int) ($_GET['limit'] ?? 40), (int) ($_GET['offset'] ?? 0)),
+            'categories' => AuditStore::categoryLabels(),
+        ]);
 
     // ---------- 用户管理 ----------
 
@@ -615,12 +738,40 @@ switch ($action) {
 
                 $logger->info('admin_user_create', ['id' => $created['id'], 'operator' => $user['username']]);
 
+                $auditLog->record(
+                    $user,
+                    'user.create',
+                    ['type' => 'user', 'id' => (string) $created['id'], 'name' => $displayName],
+                    sprintf('创建账号「%s」（@%s）', $displayName, $username),
+                );
+
                 JsonApi::send(201, ['status' => 'ok', 'data' => $created, 'message' => '账号已创建。']);
             }
 
+            $beforeUser = $store->findById($id);
             $updated = $store->updateAccount($id, $displayName, $username);
 
             $logger->info('admin_user_update', ['id' => $id, 'operator' => $user['username']]);
+
+            $changed = [];
+
+            if ($beforeUser !== null) {
+                if (($beforeUser['displayName'] ?? '') !== $displayName) {
+                    $changed[] = '昵称';
+                }
+
+                if (($beforeUser['username'] ?? '') !== $username) {
+                    $changed[] = '用户名';
+                }
+            }
+
+            $auditLog->record(
+                $user,
+                'user.update',
+                ['type' => 'user', 'id' => $id, 'name' => $displayName],
+                sprintf('修改账号「%s」%s', $displayName, $changed === [] ? '（内容未变）' : '：' . implode('、', $changed)),
+                $changed,
+            );
 
             JsonApi::send(200, ['status' => 'ok', 'data' => $updated, 'message' => '账号已更新。']);
         } catch (UserNameTaken $exception) {
@@ -660,6 +811,15 @@ switch ($action) {
 
         $logger->info('admin_user_password', ['id' => $id, 'operator' => $user['username']]);
 
+        $passwordTarget = (new UserStore())->findById($id);
+
+        $auditLog->record(
+            $user,
+            'user.password',
+            ['type' => 'user', 'id' => $id, 'name' => (string) ($passwordTarget['displayName'] ?? $id)],
+            sprintf('重置账号「%s」的密码', (string) ($passwordTarget['displayName'] ?? $id)),
+        );
+
         JsonApi::send(200, ['status' => 'ok', 'message' => '密码已重置。']);
 
     case 'user-delete':
@@ -673,6 +833,10 @@ switch ($action) {
         if ($id === $user['id']) {
             JsonApi::send(409, ['status' => 'error', 'message' => '不能删除当前登录的账号。']);
         }
+
+        $deletedUser = (new UserStore())->findById($id);
+        $deletedFavorites = (new FavoriteStore())->countFor($id);
+        $deletedMenus = (new MenuPlanStore())->countFor($id);
 
         try {
             if (!(new UserStore())->remove($id)) {
@@ -689,6 +853,20 @@ switch ($action) {
         (new FavoriteStore())->clear($id);
         (new MenuPlanStore())->clear($id);
         $logger->info('admin_user_delete', ['id' => $id, 'sessions' => $killed, 'operator' => $user['username']]);
+
+        $auditLog->record(
+            $user,
+            'user.delete',
+            ['type' => 'user', 'id' => $id, 'name' => (string) ($deletedUser['displayName'] ?? $id)],
+            sprintf(
+                '删除账号「%s」（@%s），清理 %d 个会话、%d 条收藏、%d 份菜单',
+                (string) ($deletedUser['displayName'] ?? $id),
+                (string) ($deletedUser['username'] ?? $id),
+                $killed,
+                $deletedFavorites,
+                $deletedMenus,
+            ),
+        );
 
         JsonApi::send(200, ['status' => 'ok', 'message' => '账号已删除。']);
 

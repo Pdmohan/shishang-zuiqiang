@@ -45,6 +45,10 @@
           <div class="admin-stat-row"><span>菜谱</span><strong>{{ overview.recipes }}</strong></div>
           <div class="admin-stat-row"><span>食材</span><strong>{{ overview.ingredients }}</strong></div>
           <div class="admin-stat-row">
+            <span>今日操作</span>
+            <strong>{{ overview.todayActions ?? 0 }}</strong>
+          </div>
+          <div class="admin-stat-row">
             <span>数据体检</span>
             <strong :class="overview.auditOk ? 'ok' : 'warn'">{{ overview.auditOk ? '通过' : `${overview.issues} 项` }}</strong>
           </div>
@@ -413,6 +417,105 @@
               收藏与菜单都按账号保存在服务端，这里是真实数量；未登录时点的心形只存在本机，登录后会自动合并进账号。
             </p>
           </section>
+
+          <!-- 操作日志 -->
+          <section v-else-if="active === 'logs'">
+            <PageTitle
+              eyebrow="Activity"
+              title="操作日志"
+              desc="后台对菜谱、食材与账号的每一次改动都记在这里，出问题能追到人和时间。"
+            >
+              <template #actions>
+                <button type="button" class="admin-ghost" :disabled="opLogsLoading" @click="loadOpLogs()">
+                  <UIcon name="i-ri-refresh-line" size="15" />
+                  刷新
+                </button>
+              </template>
+            </PageTitle>
+
+            <div class="admin-toolbar">
+              <div class="admin-chips">
+                <button
+                  type="button"
+                  class="admin-chip"
+                  :class="{ active: opLogFilter.category === '' }"
+                  @click="setOpLogCategory('')"
+                >全部</button>
+                <button
+                  v-for="item in opLogCategoryFacets"
+                  :key="item.id"
+                  type="button"
+                  class="admin-chip"
+                  :class="{ active: opLogFilter.category === item.id }"
+                  @click="setOpLogCategory(item.id)"
+                >
+                  {{ item.label }}
+                  <em v-if="item.count > 0">{{ item.count }}</em>
+                </button>
+              </div>
+              <input
+                v-model.trim="opLogFilter.keyword"
+                type="search"
+                class="admin-search"
+                placeholder="搜索操作人 / 对象"
+                @input="debouncedLoadOpLogs"
+              >
+            </div>
+
+            <div class="admin-toolbar admin-toolbar-sub">
+              <div class="admin-chips">
+                <button
+                  v-for="range in opLogRanges"
+                  :key="range.days"
+                  type="button"
+                  class="admin-chip small"
+                  :class="{ active: opLogFilter.days === range.days }"
+                  @click="setOpLogDays(range.days)"
+                >{{ range.label }}</button>
+              </div>
+              <span class="admin-log-hint">日志按月存放，保留最近 12 个月</span>
+            </div>
+
+            <div v-if="opLogPage" class="admin-user-summary">
+              <span>范围内 <strong>{{ opLogPage.summary.total }}</strong> 条</span>
+              <span class="dot">·</span>
+              <span>今日 <strong class="ok">{{ opLogPage.summary.today }}</strong></span>
+              <span class="dot">·</span>
+              <span>近 7 天 <strong>{{ opLogPage.summary.week }}</strong></span>
+              <span class="dot">·</span>
+              <span>操作人 <strong>{{ opLogPage.summary.actors }}</strong> 位</span>
+            </div>
+
+            <div v-if="opLogsLoading && !opLogs.length" class="admin-empty">加载中…</div>
+            <div v-else-if="!opLogs.length" class="admin-empty">这段时间还没有操作记录。</div>
+
+            <ol v-else class="admin-log-list">
+              <li v-for="entry in opLogs" :key="entry.id" class="admin-log-item">
+                <span class="admin-log-dot" :class="entry.category" aria-hidden="true" />
+                <div class="admin-log-body">
+                  <div class="admin-log-head">
+                    <strong class="admin-log-actor">{{ entry.actor.displayName }}</strong>
+                    <span class="admin-log-summary">{{ entry.summary }}</span>
+                    <time class="admin-log-time">{{ auditTime(entry.at) }}</time>
+                  </div>
+                  <div class="admin-log-meta">
+                    <span class="admin-log-tag" :class="entry.category">{{ entry.categoryLabel }}</span>
+                    <span v-if="entry.actor.username">@{{ entry.actor.username }}</span>
+                    <span v-if="entry.ip" class="admin-log-ip">{{ entry.ip }}</span>
+                    <span v-if="entry.changes.length" class="admin-log-changes">
+                      <em v-for="field in entry.changes" :key="field">{{ field }}</em>
+                    </span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <div v-if="opLogPage?.hasMore" class="admin-log-more">
+              <button type="button" class="admin-ghost" :disabled="opLogsLoading" @click="loadMoreOpLogs">
+                {{ opLogsLoading ? '加载中…' : `加载更多（还有 ${opLogPage.total - opLogs.length} 条）` }}
+              </button>
+            </div>
+          </section>
         </template>
       </main>
     </div>
@@ -656,6 +759,9 @@
 
 <script setup lang="ts">
 import type {
+  AdminAuditCategory,
+  AdminAuditEntry,
+  AdminAuditPage,
   AdminCategory,
   AdminIngredient,
   AdminOverview,
@@ -667,7 +773,7 @@ import type {
 } from '~/composables/useAdminApi'
 import type { AuthUser } from '~/composables/useAuth'
 
-type ModuleId = 'overview' | 'recipes' | 'ingredients' | 'users'
+type ModuleId = 'overview' | 'recipes' | 'ingredients' | 'users' | 'logs'
 type AuthState = 'checking' | 'denied' | 'ready'
 
 const modules: Array<{ id: ModuleId, name: string, icon: string }> = [
@@ -675,6 +781,7 @@ const modules: Array<{ id: ModuleId, name: string, icon: string }> = [
   { id: 'recipes', name: '菜谱管理', icon: 'i-ri-book-open-line' },
   { id: 'ingredients', name: '食材管理', icon: 'i-ri-leaf-line' },
   { id: 'users', name: '用户管理', icon: 'i-ri-user-3-line' },
+  { id: 'logs', name: '操作日志', icon: 'i-ri-history-line' },
 ]
 
 const difficultyText: Record<string, string> = {
@@ -711,6 +818,13 @@ const users = ref<AdminUser[]>([])
 const userSummary = ref<AdminUserSummary | null>(null)
 const usersLoading = ref(false)
 const userFilter = reactive({ keyword: '', state: '' as '' | 'online' | 'offline' })
+
+const OP_LOG_LIMIT = 30
+const opLogs = ref<AdminAuditEntry[]>([])
+const opLogPage = ref<AdminAuditPage | null>(null)
+const opLogsLoading = ref(false)
+const opLogFilter = reactive({ category: '' as '' | AdminAuditCategory, keyword: '', days: 7 as number })
+let opLogTimer: number | undefined
 
 const maxRecipeCount = computed(() => Math.max(1, ...(overview.value?.recipesPerCategory ?? []).map((item: { count: number }) => item.count)))
 const maxIngredientCount = computed(() => Math.max(1, ...(overview.value?.ingredientsPerCategory ?? []).map((item: { count: number }) => item.count)))
@@ -773,7 +887,7 @@ onMounted(async () => {
   const params = new URLSearchParams(window.location.search)
   const wanted = params.get('module') as ModuleId | null
 
-  if (wanted && ['overview', 'recipes', 'ingredients', 'users'].includes(wanted)) {
+  if (wanted && ['overview', 'recipes', 'ingredients', 'users', 'logs'].includes(wanted)) {
     await switchModule(wanted)
   }
 
@@ -808,6 +922,7 @@ async function switchModule(id: ModuleId) {
   if (id === 'recipes' && !recipes.value.length) await loadRecipes()
   if (id === 'ingredients' && !ingredients.value.length) await loadIngredients()
   if (id === 'users') await loadUsers()
+  if (id === 'logs') await loadOpLogs()
 }
 
 async function runAudit() {
@@ -1182,6 +1297,86 @@ let userTimer = 0
 function debouncedLoadUsers() {
   window.clearTimeout(userTimer)
   userTimer = window.setTimeout(loadUsers, 280)
+}
+
+/* ---------- 操作日志 ---------- */
+const opLogRanges = [
+  { days: 1, label: '近 24 小时' },
+  { days: 7, label: '近 7 天' },
+  { days: 30, label: '近 30 天' },
+  { days: 0, label: '全部' },
+]
+
+const opLogCategoryFacets = computed(() => opLogPage.value?.facets.categories ?? [])
+
+function opLogQuery(offset = 0): Record<string, string> {
+  return {
+    category: opLogFilter.category,
+    keyword: opLogFilter.keyword,
+    days: String(opLogFilter.days),
+    limit: String(OP_LOG_LIMIT),
+    offset: String(offset),
+  }
+}
+
+async function loadOpLogs() {
+  opLogsLoading.value = true
+
+  try {
+    const response = await admin.auditLog(opLogQuery(0))
+    opLogs.value = response.data.items
+    opLogPage.value = response.data
+  } catch {
+    showToast('读取操作日志失败。', 'error')
+  } finally {
+    opLogsLoading.value = false
+  }
+}
+
+async function loadMoreOpLogs() {
+  if (opLogsLoading.value) return
+  opLogsLoading.value = true
+
+  try {
+    const response = await admin.auditLog(opLogQuery(opLogs.value.length))
+    opLogs.value = [...opLogs.value, ...response.data.items]
+    opLogPage.value = response.data
+  } catch {
+    showToast('加载更多失败。', 'error')
+  } finally {
+    opLogsLoading.value = false
+  }
+}
+
+function setOpLogCategory(category: '' | AdminAuditCategory) {
+  opLogFilter.category = category
+  loadOpLogs()
+}
+
+function setOpLogDays(days: number) {
+  opLogFilter.days = days
+  loadOpLogs()
+}
+
+function debouncedLoadOpLogs() {
+  window.clearTimeout(opLogTimer)
+  opLogTimer = window.setTimeout(loadOpLogs, 280)
+}
+
+function auditTime(value: string): string {
+  const date = new Date(value)
+
+  if (Number.isNaN(date.getTime())) return '—'
+
+  const time = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false }).format(date)
+  const now = new Date()
+  const sameDay = date.getFullYear() === now.getFullYear()
+    && date.getMonth() === now.getMonth()
+    && date.getDate() === now.getDate()
+
+  if (sameDay) return `今天 ${time}`
+
+  return `${new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit' }).format(date)} ${time}`
 }
 
 interface UserFormState {
@@ -2056,5 +2251,100 @@ useHead({ title: '内容管理后台 · 食上最强' })
 @media (prefers-reduced-motion: reduce) {
   .admin-drawer, .admin-toast { animation: none; }
   .admin-bar-track i { transition: none; }
+}
+
+/* 操作日志 */
+.admin-toolbar-sub { margin-top: -6px; }
+
+.admin-chip.small { height: 28px; padding: 0 12px; font-size: 12px; }
+.admin-chip em { margin-left: 6px; font-style: normal; font-size: 11px; opacity: 0.72; }
+
+.admin-log-hint { color: var(--muted); font-size: 12px; }
+
+.admin-log-list {
+  margin: 0;
+  padding: 2px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--admin-radius);
+  background: var(--surface-soft);
+  list-style: none;
+}
+
+.admin-log-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s ease;
+}
+
+.admin-log-item:last-child { border-bottom: 0; }
+.admin-log-item:hover { background: var(--surface); }
+
+.admin-log-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.admin-log-dot.recipe { background: #e8a85f; }
+.admin-log-dot.ingredient { background: #7fb069; }
+.admin-log-dot.user { background: #6b9bd1; }
+
+.admin-log-body { flex: 1; min-width: 0; }
+
+.admin-log-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.admin-log-actor { flex: none; font-size: 13px; font-weight: 700; }
+.admin-log-summary { flex: 1; min-width: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+
+.admin-log-time {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.admin-log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin-log-tag { padding: 1px 8px; border-radius: 999px; background: var(--surface); font-weight: 600; }
+.admin-log-tag.recipe { color: #e8a85f; background: rgba(232, 168, 95, 0.14); }
+.admin-log-tag.ingredient { color: #7fb069; background: rgba(127, 176, 105, 0.14); }
+.admin-log-tag.user { color: #6b9bd1; background: rgba(107, 155, 209, 0.14); }
+
+.admin-log-ip { font-variant-numeric: tabular-nums; }
+
+.admin-log-changes { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.admin-log-changes em {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.admin-log-more { display: flex; justify-content: center; margin-top: 18px; }
+
+@media (max-width: 640px) {
+  .admin-log-item { padding: 14px 14px; gap: 10px; }
+  .admin-log-time { width: 100%; }
 }
 </style>

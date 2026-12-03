@@ -59,6 +59,7 @@ export interface AdminOverview {
   recipesPerCategory: Array<{ id: string, name: string, count: number }>
   ingredientsPerCategory: Array<{ id: string, name: string, count: number }>
   adminRestricted: boolean
+  todayActions?: number
 }
 
 export interface AdminUser {
@@ -84,6 +85,48 @@ export interface AdminUserSummary {
   total: number
   online: number
   sessions: number
+}
+
+export type AdminAuditCategory = 'recipe' | 'ingredient' | 'user' | 'system'
+
+export interface AdminAuditEntry {
+  id: string
+  at: string
+  action: string
+  actionLabel: string
+  category: AdminAuditCategory
+  categoryLabel: string
+  actor: {
+    id: string
+    username: string
+    displayName: string
+  }
+  target: {
+    type: string
+    id: string
+    name: string
+  }
+  summary: string
+  changes: string[]
+  ip: string
+}
+
+export interface AdminAuditPage {
+  items: AdminAuditEntry[]
+  total: number
+  limit: number
+  offset: number
+  hasMore: boolean
+  facets: {
+    categories: Array<{ id: AdminAuditCategory, label: string, count: number }>
+    actors: Array<{ id: string, displayName: string, count: number }>
+  }
+  summary: {
+    total: number
+    today: number
+    week: number
+    actors: number
+  }
 }
 
 interface ApiEnvelope<T> {
@@ -151,5 +194,9 @@ export function useAdminApi() {
     saveUser: (body: Record<string, unknown>) => post<AdminUser>('user-save', body),
     resetUserPassword: (id: string, password: string) => post<null>('user-password', { id, password }),
     deleteUser: (id: string) => post<null>('user-delete', { id }),
+    auditLog: (query: Record<string, string> = {}) => $fetch<ApiEnvelope<AdminAuditPage> & { categories: Record<string, string> }>(
+      endpoint('audit-log', query),
+      { credentials: 'include' },
+    ),
   }
 }

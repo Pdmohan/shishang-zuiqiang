@@ -3,11 +3,21 @@
   "description": "PHP JSON API for the Shishang Zuiqiang campus food app",
   "type": "project",
   "require": {
-    "php": ">=8.2"
+    "php": ">=8.2",
+    "ext-mbstring": "*",
+    "ext-json": "*",
+    "slim/slim": "^4",
+    "slim/psr7": "^1.7"
   },
   "autoload": {
     "psr-4": {
       "App\\": "src/"
-    }
+    },
+    "classmap": [
+      "src/"
+    ]
+  },
+  "config": {
+    "sort-packages": true
   }
 }

@@ -157,7 +157,7 @@ export function useMenuPlan() {
   }
 
   // 登录后自动拉取；退登后清空，避免别人看到上一个账号的菜单。
-  watch(() => user.value?.id ?? null, (id) => {
+  watch(() => user.value?.id ?? null, (id: string | null) => {
     if (typeof window === 'undefined') return
 
     if (id) {

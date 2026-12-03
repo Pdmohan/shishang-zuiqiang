@@ -54,6 +54,18 @@
         </section>
       </div>
 
+      <section id="为你" class="page-shell foryou-section reveal">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker"><span class="section-no">00</span> For you</p>
+            <h2>这一轮，先替你挑三道</h2>
+            <p class="section-description">结合你的口味偏好、收藏分类和最近做饭记录，从菜谱库里挑出更贴近今天的三道菜。</p>
+          </div>
+          <NuxtLink to="/account" class="view-all">调整口味偏好 <span aria-hidden="true">→</span></NuxtLink>
+        </div>
+        <ForYou :recipes="weekRecipes" />
+      </section>
+
       <section id="推荐" class="page-shell recommendations reveal">
         <div id="附近" class="section-heading">
           <div>
@@ -244,6 +256,9 @@ interface MenuRecipe {
   categoryName: string
   time: number
   taste: string
+  difficulty?: string
+  servings?: number
+  summary?: string
 }
 
 const config = useRuntimeConfig()
@@ -255,9 +270,9 @@ const apiMessage = computed(() => {
 })
 
 const fallbackMenu: MenuRecipe[] = [
-  { id: 'xihongshi-chao-jidan', name: '西红柿炒鸡蛋', category: 'home', categoryName: '家常热菜', time: 15, taste: '酸甜' },
-  { id: 'qingjiao-rousi', name: '青椒肉丝', category: 'home', categoryName: '家常热菜', time: 20, taste: '咸鲜微辣' },
-  { id: 'hongshao-paigu', name: '红烧排骨', category: 'meat', categoryName: '荤菜与炖煮', time: 60, taste: '咸甜' },
+  { id: 'xihongshi-chao-jidan', name: '西红柿炒鸡蛋', category: 'home', categoryName: '家常热菜', time: 15, taste: '酸甜', summary: '最家常也最百搭的一道菜。' },
+  { id: 'qingjiao-rousi', name: '青椒肉丝', category: 'home', categoryName: '家常热菜', time: 20, taste: '咸鲜微辣', summary: '肉丝滑嫩，青椒脆爽。' },
+  { id: 'hongshao-paigu', name: '红烧排骨', category: 'meat', categoryName: '荤菜与炖煮', time: 60, taste: '咸甜', summary: '慢炖到软糯的一锅硬菜。' },
 ]
 
 const recipePool = ref<MenuRecipe[]>([])
@@ -396,6 +411,9 @@ onMounted(async () => {
       categoryName: categoryNames[recipe.category] ?? recipe.category,
       time: recipe.time,
       taste: recipe.taste,
+      difficulty: recipe.difficulty,
+      servings: recipe.servings,
+      summary: recipe.summary,
     }))
     stats.value.recipes = result.data.length
     stats.value.categories = result.categories.length
@@ -526,6 +544,7 @@ onMounted(async () => {
 
 /* Sections */
 .recommendations { padding: 120px 40px 120px; }
+.foryou-section { padding: 92px 40px 0; }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
 .section-kicker { display: flex; align-items: center; gap: 14px; margin: 0; color: var(--faint); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 15px; }
 .section-no { display: inline-flex; align-items: center; gap: 14px; color: var(--gold); font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; }
@@ -806,6 +825,7 @@ onMounted(async () => {
 @media (max-width: 700px) {
   .hero { padding: 64px 20px 80px; }
   .recommendations { padding: 80px 20px; }
+  .foryou-section { padding: 68px 20px 0; }
   .moments { padding: 0 20px 80px; }
   .taste-section,
   .week-section,

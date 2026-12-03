@@ -16,8 +16,21 @@
 backend/
 ├── public/api/health.php       # API 健康检查
 ├── public/api/auth/            # 注册、登录、当前用户与退出
+├── public/api/favorites.php    # 账号收藏同步
+├── public/api/fridge.php       # 按现有食材匹配菜谱
+├── public/api/recipe-batch.php # 批量读取菜谱详情
+├── public/api/canteens.php     # 食堂窗口数据
+├── public/api/reviews.php      # 菜谱评价
+├── public/api/meetups.php      # 拼饭邀请
+├── public/api/submissions.php  # 用户投稿
+├── public/api/rankings.php     # 本周榜单
+├── public/api/recipe-view.php  # 浏览统计
+├── public/api/menus.php        # 账号菜单保存
 ├── src/Http/JsonApi.php        # JSON、CORS 与请求方法处理
 ├── src/Services/UserStore.php  # JSON 用户存储
+├── src/Services/FavoriteStore.php    # 账号收藏持久化
+├── src/Services/MenuPlanStore.php    # 账号菜单持久化
+├── src/Services/CommunityStore.php   # 评价、拼饭、投稿与浏览
 ├── src/Support/AuthSession.php # PHP Session 配置
 ├── src/Support/                # 本地缓存与日志工具
 └── storage/                    # 本地运行数据（Git 忽略）
@@ -26,6 +39,10 @@ frontend/
 ├── composables/useAuth.ts      # 前端账号状态与请求
 ├── composables/useAuthModal.ts # 登录/注册弹窗状态
 ├── composables/useTheme.ts     # 主题模式与自动切换
+├── composables/useFavorites.ts # 本地 + 账号收藏同步
+├── composables/useCookingHistory.ts # 做饭记录
+├── composables/useMealPlan.ts  # 一周饭单本地存储
+├── composables/useMenuPlan.ts  # 账号级菜单保存
 ├── utils/avatar.ts             # 头像表情与配色预设
 ├── components/AuthModal.vue     # 左图右表单登录弹窗
 ├── components/ProfileSettings.vue # 头像、签名与偏好设置
@@ -52,10 +69,29 @@ frontend/
 ├── components/FavoriteStarter.vue  # 收藏空状态起步推荐
 ├── components/KitchenPersona.vue   # 账号页厨房人格
 ├── components/AccountStarterTrail.vue # 游客账号引导
+├── components/ForYou.vue           # 首页个性化推荐
+├── components/WeeklyRankings.vue   # 本周榜单
+├── components/CookingMode.vue      # 全屏做饭模式
+├── components/CookingHistory.vue   # 做饭记录
+├── components/IngredientSubstitutes.vue # 食材替换建议
+├── components/MenuShareButton.vue  # 菜单分享卡片
+├── components/RecipeReviews.vue    # 评价与评分
+├── components/SavedMenus.vue       # 收藏页的已保存菜单
+├── components/AccountBadges.vue    # 账号徽章
 ├── utils/recipeTheme.ts            # 菜系渐变配色
 ├── utils/ingredientAmount.ts       # 食材用量按人数换算
+├── utils/ingredientSubstitutes.ts  # 食材替换建议
 ├── pages/account/index.vue     # 登录、注册与账号资料
 ├── pages/index.vue             # 校园美食首页
+├── pages/explore/index.vue     # 新功能探索入口
+├── pages/fridge/index.vue      # 冰箱模式
+├── pages/planner/index.vue     # 一周饭单与购物清单
+├── pages/canteens/index.vue    # 食堂窗口
+├── pages/meetups/index.vue     # 拼饭广场
+├── pages/submit/index.vue      # 用户投稿菜谱
+├── plugins/pwa.client.ts       # 生产环境 Service Worker 注册
+├── public/manifest.webmanifest # PWA manifest
+├── public/sw.js                # 离线缓存
 ├── app.vue
 └── nuxt.config.ts
 ```
@@ -97,6 +133,21 @@ php -S 127.0.0.1:8000 -t public
 - `nuxt.config.ts` 会在页面绘制前注入一段主题初始化脚本，避免刷新时先闪深色再切浅色。
 - 图标使用 [Remix Icon](https://remixicon.com/) 的 Iconify 集合 `@iconify-json/ri`，通过 Nuxt UI 的 `UIcon` 以本地 SVG 渲染。
 
+### PWA 与离线
+
+- `public/manifest.webmanifest` 提供 PWA 安装信息，`plugins/pwa.client.ts` 只在生产构建注册 `/sw.js`。
+- 常用页面、菜谱/食材/食堂 API 和静态资源会写入 `sszq-shell-v1` 缓存；导航请求采用网络优先、失败回退缓存。
+- 账号、后台和写操作接口不进入离线缓存，避免缓存登录态或提交结果。
+- 已验证生产预览下 Service Worker 能控制页面，断网后仍可打开访问过的 `/recipes`。
+
+### 本地数据键
+
+- `sszq-theme`：主题模式。
+- `shishang-zuiqiang:favorites:v1`：本地收藏缓存；登录后与账号云端收藏合并。
+- `shishang-zuiqiang:cooking-history:v1`：做饭记录。
+- `shishang-zuiqiang:meal-plan:v1`：一周饭单。
+- `shishang-zuiqiang:fridge:v1`：冰箱模式已选食材。
+
 ### 动效
 
 - `app.vue` 为页面切换提供 `page` 过渡，减少页面跳转时的生硬感。
@@ -105,6 +156,7 @@ php -S 127.0.0.1:8000 -t public
 - 一周便当、主厨精选、口味坐标、四季菜场、收藏菜单和厨房人格都带有独立的切换或错峰动画。
 - 菜谱详情搭配模块会读取菜谱库，按主菜类型自动挑选主食、汤羹与小菜，避免使用不匹配的菜品图片。
 - 菜谱详情人数步进器会在 1–20 人份之间换算数字用量，克数、毫升和勺数等会同步更新，`适量 / 少许` 保持原样。
+- 全站线性进度条会在原有渐变上叠加流动斜纹；`prefers-reduced-motion: reduce` 下保留静态条纹并停止动画。
 - `prefers-reduced-motion: reduce` 下会关闭入场与轮播动画。
 
 ### 本地缓存与日志
@@ -134,6 +186,15 @@ php -S 127.0.0.1:8000 -t public
 | `GET /api/recipe.php?id=<id>` | `200`；不存在 id 返回 `404`；缺 id 返回 `400` |
 | `GET /api/ingredients.php` | `200`，返回 135 条食材 |
 | `GET /api/ingredient.php?id=<id>` | `200`，`recipes` 字段含主料/辅料角色 |
+| `GET /api/fridge.php?ids=fanqie,jidan` | `200`，按匹配度返回可做菜谱 |
+| `GET /api/recipe-batch.php?ids=<ids>` | `200`，返回菜谱详情数组 |
+| `GET /api/canteens.php` | `200`，返回食堂与窗口数据 |
+| `GET /api/rankings.php` | `200`，返回本周榜单 |
+| `GET /api/reviews.php?recipeId=<id>` | `200`，返回评价与评分汇总 |
+| 登录后 `GET/POST /api/favorites.php` | `200`，收藏可合并并写回账号 |
+| 登录后 `POST /api/meetups.php` | 可创建、加入、退出或取消拼饭 |
+| 登录后 `POST /api/submissions.php` | `201`，返回待审核投稿 |
+| 后台 `GET /api/admin.php?action=submissions` | `200`，返回投稿列表与待审核数量 |
 | `POST /api/auth/register.php` | 成功 `201`；重复用户名 `409`；非法字段 `422` |
 | `POST /api/auth/login.php` | 正确 `200` 并种 `sszq_session`；错误 `401` |
 | `GET /api/auth/me.php` | 已登录返回用户；未登录 `data.user` 为 `null` |

@@ -129,6 +129,29 @@ export interface AdminAuditPage {
   }
 }
 
+export interface AdminSubmission {
+  id: string
+  userId: string
+  authorName: string
+  status: 'pending' | 'approved' | 'rejected'
+  createdAt: string
+  updatedAt: string
+  reviewNote?: string
+  recipeId?: string
+  recipe: {
+    name: string
+    category: string
+    difficulty: string
+    time: number
+    servings: number
+    taste: string
+    summary: string
+    ingredients: Array<{ id: string, amount: string, role: string }>
+    steps: string[]
+    tips: string[]
+  }
+}
+
 interface ApiEnvelope<T> {
   status: string
   data: T
@@ -198,5 +221,11 @@ export function useAdminApi() {
       endpoint('audit-log', query),
       { credentials: 'include' },
     ),
+    submissions: () => $fetch<ApiEnvelope<AdminSubmission[]> & { pending: number }>(
+      endpoint('submissions'),
+      { credentials: 'include' },
+    ),
+    approveSubmission: (id: string) => post<{ recipeId: string }>('submission-approve', { id }),
+    rejectSubmission: (id: string, note: string) => post<null>('submission-reject', { id, note }),
   }
 }

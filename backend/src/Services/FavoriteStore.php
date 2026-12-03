@@ -141,6 +141,34 @@ final class FavoriteStore
     }
 
     /**
+     * 汇总所有账号的收藏次数，供本周榜单使用。
+     *
+     * @return array<string, int>
+     */
+    public function allCounts(): array
+    {
+        $counts = [];
+
+        foreach (glob(rtrim($this->storageDirectory, '/\\') . DIRECTORY_SEPARATOR . '*.json') ?: [] as $file) {
+            $userId = basename($file, '.json');
+
+            if (preg_match('/^[A-Za-z0-9_-]{4,64}$/', $userId) !== 1) {
+                continue;
+            }
+
+            foreach ($this->readIds($userId) as $item) {
+                $id = (string) ($item['id'] ?? '');
+
+                if ($id !== '') {
+                    $counts[$id] = ($counts[$id] ?? 0) + 1;
+                }
+            }
+        }
+
+        return $counts;
+    }
+
+    /**
      * 清空某用户的收藏，删除账号时一并调用。
      */
     public function clear(string $userId): void

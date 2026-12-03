@@ -82,9 +82,172 @@ final class MenuPlanStore
         return $hydrated;
     }
 
+    /**
+     * 账号保存的菜单份数。
+     *
+     * 只算「还能看到」的：菜谱全被删掉的空调度不显示在页面上，
+     * 也不该算进后台统计。
+     */
     public function countFor(string $userId): int
     {
-        return count($this->read($userId));
+        return count($this->listFor($userId));
+    }
+
+    /**
+     * 菜谱被删除后，从所有账号的菜单里摘掉这条 id。
+     * 摘完一份都不剩的菜单直接删掉（页面上本来就看不到它）。
+     *
+     * @return array{users: int, plans: int, items: int}
+     */
+    public function removeRecipeFromAll(string $recipeId): array
+    {
+        $users = 0;
+        $plans = 0;
+        $items = 0;
+
+        foreach ($this->userIds() as $userId) {
+            $has = false;
+
+            foreach ($this->read($userId) as $plan) {
+                if (in_array($recipeId, $plan['items'], true)) {
+                    $has = true;
+                    break;
+                }
+            }
+
+            if (!$has) {
+                continue;
+            }
+
+            $touched = false;
+            $droppedPlans = 0;
+            $droppedItems = 0;
+
+            $this->mutate($userId, static function (array $all) use ($recipeId, &$touched, &$droppedPlans, &$droppedItems): array {
+                $next = [];
+
+                foreach ($all as $plan) {
+                    if (!in_array($recipeId, $plan['items'], true)) {
+                        $next[] = $plan;
+                        continue;
+                    }
+
+                    $touched = true;
+                    $droppedItems++;
+                    $plan['items'] = array_values(array_filter(
+                        $plan['items'],
+                        static fn (string $id): bool => $id !== $recipeId,
+                    ));
+
+                    if ($plan['items'] === []) {
+                        $droppedPlans++;
+                        continue;
+                    }
+
+                    $next[] = $plan;
+                }
+
+                return $next;
+            });
+
+            if ($touched) {
+                $users++;
+                $plans += $droppedPlans;
+                $items += $droppedItems;
+            }
+        }
+
+        return ['users' => $users, 'plans' => $plans, 'items' => $items];
+    }
+
+    /**
+     * 清理菜单里指向「已不存在的菜谱」的残留 id。
+     *
+     * @return array{users: int, plans: int, items: int}
+     */
+    public function pruneInvalid(): array
+    {
+        $valid = $this->summaryIndex();
+        $users = 0;
+        $plans = 0;
+        $items = 0;
+
+        foreach ($this->userIds() as $userId) {
+            $all = $this->read($userId);
+            $stale = [];
+
+            foreach ($all as $plan) {
+                $invalid = array_values(array_filter(
+                    $plan['items'],
+                    static fn (string $id): bool => !isset($valid[$id]),
+                ));
+
+                if ($invalid !== []) {
+                    $stale[$plan['id']] = $invalid;
+                }
+            }
+
+            if ($stale === []) {
+                continue;
+            }
+
+            $droppedPlans = 0;
+            $droppedItems = 0;
+
+            $this->mutate($userId, static function (array $plansIn) use ($valid, &$droppedPlans, &$droppedItems): array {
+                $next = [];
+
+                foreach ($plansIn as $plan) {
+                    $before = count($plan['items']);
+                    $plan['items'] = array_values(array_filter(
+                        $plan['items'],
+                        static fn (string $id): bool => isset($valid[$id]),
+                    ));
+                    $droppedItems += $before - count($plan['items']);
+
+                    if ($plan['items'] === []) {
+                        $droppedPlans++;
+                        continue;
+                    }
+
+                    $next[] = $plan;
+                }
+
+                return $next;
+            });
+
+            $users++;
+            $plans += $droppedPlans;
+            $items += $droppedItems;
+        }
+
+        return ['users' => $users, 'plans' => $plans, 'items' => $items];
+    }
+
+    /**
+     * 菜单目录下的账号 id 列表。
+     *
+     * @return list<string>
+     */
+    private function userIds(): array
+    {
+        $files = glob(rtrim($this->storageDirectory, '/\\') . DIRECTORY_SEPARATOR . '*.json');
+
+        if ($files === false) {
+            return [];
+        }
+
+        $ids = [];
+
+        foreach ($files as $file) {
+            $id = basename($file, '.json');
+
+            if (preg_match('/^[A-Za-z0-9_-]{4,64}$/', $id) === 1) {
+                $ids[] = $id;
+            }
+        }
+
+        return $ids;
     }
 
     public function find(string $userId, string $planId): ?array

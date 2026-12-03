@@ -131,41 +131,50 @@ final class FoodRepository
             $this->removeRecipe($id, $originalCategory);
         }
 
-        $list = $this->recipesInCategory($category);
-        $replaced = false;
+        // 读—改—写放在同一把排他锁里，否则两人同时保存会丢掉一条。
+        JsonFile::update($this->recipeFile($category), function (array $list) use ($recipe, $id): string {
+            $replaced = false;
 
-        foreach ($list as $index => $item) {
-            if (($item['id'] ?? null) === $id) {
-                $list[$index] = $recipe;
-                $replaced = true;
-                break;
+            foreach ($list as $index => $item) {
+                if (($item['id'] ?? null) === $id) {
+                    $list[$index] = $recipe;
+                    $replaced = true;
+                    break;
+                }
             }
-        }
 
-        if (!$replaced) {
-            $list[] = $recipe;
-        }
+            if (!$replaced) {
+                $list[] = $recipe;
+            }
 
-        $this->writeRecipes($category, $list);
+            return $this->encode(array_values($list));
+        });
     }
 
     public function removeRecipe(string $id, string $category, bool $write = true): bool
     {
-        $list = $this->recipesInCategory($category);
-        $filtered = array_values(array_filter(
-            $list,
-            static fn (array $item): bool => ($item['id'] ?? null) !== $id,
-        ));
+        $removed = false;
 
-        if (count($filtered) === count($list)) {
-            return false;
-        }
+        JsonFile::update($this->recipeFile($category), function (array $list) use ($id, $write, &$removed): ?string {
+            $filtered = array_values(array_filter(
+                $list,
+                static fn (array $item): bool => ($item['id'] ?? null) !== $id,
+            ));
 
-        if ($write) {
-            $this->writeRecipes($category, $filtered);
-        }
+            if (count($filtered) === count($list)) {
+                return null;
+            }
 
-        return true;
+            $removed = true;
+
+            if (!$write) {
+                return null;
+            }
+
+            return $this->encode($filtered);
+        });
+
+        return $removed;
     }
 
     /**
@@ -195,42 +204,49 @@ final class FoodRepository
      */
     public function saveIngredient(array $ingredient): void
     {
-        $list = $this->ingredients();
         $id = (string) $ingredient['id'];
-        $replaced = false;
 
-        foreach ($list as $index => $item) {
-            if (($item['id'] ?? null) === $id) {
-                $list[$index] = $ingredient;
-                $replaced = true;
-                break;
+        JsonFile::update($this->ingredientsFile(), function (array $list) use ($ingredient, $id): string {
+            $replaced = false;
+
+            foreach ($list as $index => $item) {
+                if (($item['id'] ?? null) === $id) {
+                    $list[$index] = $ingredient;
+                    $replaced = true;
+                    break;
+                }
             }
-        }
 
-        if (!$replaced) {
-            $list[] = $ingredient;
-        }
+            if (!$replaced) {
+                $list[] = $ingredient;
+            }
 
-        // 保持原有顺序：新增的追加到末尾，不重排已有数据，
-        // 否则每次保存都会产生整份文件的假 diff。
-        JsonFile::writeAtomic($this->ingredientsFile(), $this->encodeIngredients($list));
+            // 保持原有顺序：新增的追加到末尾，不重排已有数据，
+            // 否则每次保存都会产生整份文件的假 diff。
+            return $this->encodeIngredients(array_values($list));
+        });
     }
 
     public function removeIngredient(string $id): bool
     {
-        $list = $this->ingredients();
-        $filtered = array_values(array_filter(
-            $list,
-            static fn (array $item): bool => ($item['id'] ?? null) !== $id,
-        ));
+        $removed = false;
 
-        if (count($filtered) === count($list)) {
-            return false;
-        }
+        JsonFile::update($this->ingredientsFile(), function (array $list) use ($id, &$removed): ?string {
+            $filtered = array_values(array_filter(
+                $list,
+                static fn (array $item): bool => ($item['id'] ?? null) !== $id,
+            ));
 
-        JsonFile::writeAtomic($this->ingredientsFile(), $this->encodeIngredients($filtered));
+            if (count($filtered) === count($list)) {
+                return null;
+            }
 
-        return true;
+            $removed = true;
+
+            return $this->encodeIngredients($filtered);
+        });
+
+        return $removed;
     }
 
     public function ingredientsFile(): string
@@ -319,14 +335,6 @@ final class FoodRepository
         }
 
         return ['ok' => $issues === [], 'issues' => $issues];
-    }
-
-    /**
-     * @param list<array<string, mixed>> $list
-     */
-    private function writeRecipes(string $categoryId, array $list): void
-    {
-        JsonFile::writeAtomic($this->recipeFile($categoryId), $this->encode($list));
     }
 
     /**

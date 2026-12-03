@@ -73,6 +73,61 @@ final class JsonFile
         }
     }
 
+    /**
+     * 「加锁 → 读取 → 修改 → 写回」的原子更新，避免并发保存互相覆盖。
+     *
+     * 只把 writeAtomic 变成原子替换是不够的：两个请求同时读到旧列表、
+     * 各自追加一条、再先后写回，后写的那份会把先写的那条丢掉。
+     * 这里对同一路径的文件加排他锁，把「读—改—写」整段串起来。
+     *
+     * 锁文件放在 storage/locks（不落在 data 目录，避免污染版本库），
+     * 用路径哈希命名，因此不同数据文件互不阻塞。
+     *
+     * @param callable(array<int|string, mixed>): (string|null) $mutator
+     *        返回新的文件内容；返回 null 表示无需写盘。
+     */
+    public static function update(string $path, callable $mutator): void
+    {
+        $lock = self::acquireLock($path);
+
+        try {
+            $content = $mutator(self::read($path));
+
+            if ($content !== null) {
+                self::writeAtomic($path, $content);
+            }
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+
+    /**
+     * @return resource
+     */
+    private static function acquireLock(string $path)
+    {
+        $root = rtrim((string) (getenv('APP_STORAGE_DIR') ?: dirname(__DIR__, 2) . '/storage'), '/\\');
+        $directory = $root . DIRECTORY_SEPARATOR . 'locks';
+
+        if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+            throw new RuntimeException('无法创建锁目录。');
+        }
+
+        $handle = fopen($directory . DIRECTORY_SEPARATOR . sha1($path) . '.lock', 'c');
+
+        if ($handle === false) {
+            throw new RuntimeException('无法打开锁文件。');
+        }
+
+        if (!flock($handle, LOCK_EX)) {
+            fclose($handle);
+            throw new RuntimeException('无法锁定数据文件：' . basename($path));
+        }
+
+        return $handle;
+    }
+
     public static function remove(string $path): void
     {
         if (is_file($path)) {

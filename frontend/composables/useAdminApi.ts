@@ -66,6 +66,7 @@ export interface AdminUser {
   id: string
   username: string
   displayName: string
+  role: 'admin' | 'user'
   createdAt: string
   avatarEmoji: string
   avatarColor: string
@@ -85,6 +86,8 @@ export interface AdminUserSummary {
   total: number
   online: number
   sessions: number
+  admins: number
+  roleSource: 'role' | 'whitelist'
 }
 
 export type AdminAuditCategory = 'recipe' | 'ingredient' | 'user' | 'system'
@@ -198,5 +201,6 @@ export function useAdminApi() {
       endpoint('audit-log', query),
       { credentials: 'include' },
     ),
+    cleanupData: () => post<{ favorites: { users: number, items: number }, menus: { users: number, plans: number, items: number } }>('data-cleanup', {}),
   }
 }

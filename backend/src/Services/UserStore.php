@@ -79,7 +79,7 @@ final class UserStore
         return null;
     }
 
-    public function create(string $username, string $displayName, string $password): ?array
+    public function create(string $username, string $displayName, string $password, string $role = 'user'): ?array
     {
         $this->ensureDirectory();
         $handle = fopen($this->file, 'c+b');
@@ -107,6 +107,7 @@ final class UserStore
                 'username' => $username,
                 'displayName' => $displayName,
                 'passwordHash' => password_hash($password, PASSWORD_DEFAULT),
+                'role' => self::normalizeRole($role),
                 'createdAt' => gmdate(DATE_ATOM),
                 'avatarEmoji' => '食',
                 'avatarColor' => 'sage',
@@ -160,15 +161,15 @@ final class UserStore
     }
 
     /**
-     * 后台管理用：修改昵称与用户名；不会改动密码哈希与创建时间。
+     * 后台管理用：修改昵称、用户名与角色；不会改动密码哈希与创建时间。
      * 与前台 profile.php 使用的 updateProfile（个人资料/偏好）区分开。
      *
      * @return array<string, mixed>
      * @throws UserNameTaken 用户名被其他账号占用
      */
-    public function updateAccount(string $id, string $displayName, string $username): array
+    public function updateAccount(string $id, string $displayName, string $username, ?string $role = null): array
     {
-        return $this->mutate(static function (array $users) use ($id, $displayName, $username): array {
+        return $this->mutate(static function (array $users) use ($id, $displayName, $username, $role): array {
             $normalized = strtolower($username);
             $target = null;
 
@@ -194,6 +195,10 @@ final class UserStore
 
             $users[$target]['username'] = $username;
             $users[$target]['displayName'] = $displayName;
+
+            if ($role !== null) {
+                $users[$target]['role'] = self::normalizeRole($role);
+            }
 
             return [$users, self::toPublic($users[$target])];
         });
@@ -271,6 +276,67 @@ final class UserStore
         });
 
         return $result;
+    }
+
+    /**
+     * 是否已有管理员。老数据没有 role 字段，需要靠这里判断后再补一次。
+     */
+    public function hasAnyAdmin(): bool
+    {
+        foreach ($this->all() as $user) {
+            if (self::normalizeRole($user['role'] ?? null) === 'admin') {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * 把最早创建的账号提升为管理员，返回其 id。
+     *
+     * 用于历史数据迁移：引入角色之前注册的账号都没有 role，
+     * 若此时一个管理员都没有，后台会无人可进，这里一次性补齐。
+     */
+    public function promoteFirstToAdmin(): ?string
+    {
+        return $this->mutate(static function (array $users): array {
+            $candidate = null;
+            $candidateAt = null;
+
+            foreach ($users as $index => $user) {
+                $createdAt = (string) ($user['createdAt'] ?? '');
+
+                if ($candidate === null || ($createdAt !== '' && ($candidateAt === null || $createdAt < $candidateAt))) {
+                    $candidate = $index;
+                    $candidateAt = $createdAt;
+                }
+            }
+
+            if ($candidate === null) {
+                return [$users, null];
+            }
+
+            $users[$candidate]['role'] = 'admin';
+
+            return [$users, (string) ($users[$candidate]['id'] ?? '')];
+        });
+    }
+
+    /**
+     * 管理员数量，用于阻止「把最后一个管理员降级/删掉」。
+     */
+    public function countAdmins(): int
+    {
+        $count = 0;
+
+        foreach ($this->all() as $user) {
+            if (self::normalizeRole($user['role'] ?? null) === 'admin') {
+                $count++;
+            }
+        }
+
+        return $count;
     }
 
     /**
@@ -388,7 +454,7 @@ final class UserStore
      * 只暴露给前端的字段，务必不包含 passwordHash。
      *
      * @param array<string, mixed> $user
-     * @return array{id: string, username: string, displayName: string, createdAt: string, avatarEmoji: string, avatarColor: string, bio: string, preferences: array{taste: string, maxTime: int|null}}
+     * @return array{id: string, username: string, displayName: string, role: string, createdAt: string, avatarEmoji: string, avatarColor: string, bio: string, preferences: array{taste: string, maxTime: int|null}}
      */
     private static function toPublic(array $user): array
     {
@@ -398,6 +464,7 @@ final class UserStore
             'id' => (string) ($user['id'] ?? ''),
             'username' => (string) ($user['username'] ?? ''),
             'displayName' => (string) ($user['displayName'] ?? ''),
+            'role' => self::normalizeRole($user['role'] ?? null),
             'createdAt' => (string) ($user['createdAt'] ?? ''),
             'avatarEmoji' => (string) ($user['avatarEmoji'] ?? '食'),
             'avatarColor' => (string) ($user['avatarColor'] ?? 'sage'),
@@ -416,5 +483,11 @@ final class UserStore
         if (!is_dir($this->directory) && !mkdir($this->directory, 0700, true) && !is_dir($this->directory)) {
             throw new RuntimeException('Unable to create the user storage directory.');
         }
+    }
+
+    /** 角色只有两种；缺失或非法值一律按普通用户处理。 */
+    public static function normalizeRole(mixed $role): string
+    {
+        return is_string($role) && strtolower($role) === 'admin' ? 'admin' : 'user';
     }
 }

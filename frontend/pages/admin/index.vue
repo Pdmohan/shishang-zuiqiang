@@ -62,6 +62,19 @@
       <main class="admin-main">
         <div v-if="authState === 'checking'" class="admin-empty">正在检查登录状态…</div>
 
+        <div v-else-if="authState === 'forbidden'" class="admin-lock">
+          <UIcon name="i-ri-shield-check-line" size="34" />
+          <h1>没有后台权限</h1>
+          <p>
+            当前账号<template v-if="user">（@{{ user.username }}）</template>不是管理员。
+            管理员可以在「用户管理」里把账号角色改为管理员。
+          </p>
+          <div class="admin-lock-actions">
+            <NuxtLink to="/" class="admin-primary">回首页</NuxtLink>
+            <button type="button" class="admin-ghost" @click="openAuthModal('login')">换个账号登录</button>
+          </div>
+        </div>
+
         <div v-else-if="authState === 'denied'" class="admin-lock">
           <UIcon name="i-ri-lock-2-line" size="34" />
           <h1>需要登录</h1>
@@ -138,6 +151,18 @@
               </ul>
 
               <p v-else class="admin-muted">尚未检查。</p>
+
+              <div class="admin-cleanup">
+                <div>
+                  <strong>清理失效引用</strong>
+                  <p class="admin-muted">
+                    菜谱被删除后，个别账号的收藏或菜单里可能还留着它的 id。这里一次性清干净，后台统计才会和用户看到的一致。
+                  </p>
+                </div>
+                <button type="button" class="admin-ghost" :disabled="cleanupLoading" @click="runCleanup">
+                  {{ cleanupLoading ? '清理中…' : '立即清理' }}
+                </button>
+              </div>
             </section>
           </section>
 
@@ -338,16 +363,22 @@
             <div v-if="userSummary" class="admin-user-summary">
               <span>共 <strong>{{ userSummary.total }}</strong> 个账号</span>
               <span class="dot">·</span>
+              <span>管理员 <strong>{{ userSummary.admins }}</strong> 个</span>
+              <span class="dot">·</span>
               <span>当前在线 <strong class="ok">{{ userSummary.online }}</strong></span>
               <span class="dot">·</span>
               <span>活动会话 <strong>{{ userSummary.sessions }}</strong> 个</span>
             </div>
 
+            <p v-if="userSummary?.roleSource === 'whitelist'" class="admin-side-note admin-role-note">
+              当前用环境变量 <code>ADMIN_USERNAMES</code> 指定管理员名单，因此这里的角色标签只是展示；要按角色授权请去掉该变量。
+            </p>
+
             <div v-if="usersLoading" class="admin-empty">加载中…</div>
             <div v-else-if="!users.length" class="admin-empty">没有匹配的账号。</div>
 
             <div v-else class="admin-table-wrap">
-              <table class="admin-table">
+              <table class="admin-table wide">
                 <thead>
                   <tr>
                     <th>账号</th>
@@ -355,8 +386,7 @@
                     <th>状态</th>
                     <th>最近活动</th>
                     <th>加入时间</th>
-                    <th class="num">收藏</th>
-                    <th class="num">菜单</th>
+                    <th class="num">收藏 / 菜单</th>
                     <th class="num">操作</th>
                   </tr>
                 </thead>
@@ -369,6 +399,9 @@
                           <strong>
                             {{ item.displayName }}
                             <span v-if="item.isSelf" class="admin-badge self">本人</span>
+                            <span class="admin-badge" :class="item.role === 'admin' ? 'role-admin' : 'role-user'">
+                              {{ item.role === 'admin' ? '管理员' : '普通' }}
+                            </span>
                           </strong>
                           <span class="admin-id">{{ item.id }}</span>
                         </div>
@@ -383,16 +416,17 @@
                         {{ userState(item) }}
                       </span>
                     </td>
-                    <td>{{ lastSeenText(item.lastSeenAt) }}</td>
-                    <td>
+                    <td class="nowrap">{{ lastSeenText(item.lastSeenAt) }}</td>
+                    <td class="nowrap">
                       {{ joinedText(item.createdAt) }}
                       <span v-if="preferenceText(item)" class="admin-user-pref">{{ preferenceText(item) }}</span>
                     </td>
                     <td class="num">
-                      <span :class="item.favorites > 0 ? 'admin-count' : 'admin-count zero'">{{ item.favorites }}</span>
-                    </td>
-                    <td class="num">
-                      <span :class="item.menus > 0 ? 'admin-count menu' : 'admin-count zero'">{{ item.menus }}</span>
+                      <span class="admin-count-pair">
+                        <span :class="item.favorites > 0 ? 'admin-count' : 'admin-count zero'">{{ item.favorites }}</span>
+                        <i aria-hidden="true">/</i>
+                        <span :class="item.menus > 0 ? 'admin-count menu' : 'admin-count zero'">{{ item.menus }}</span>
+                      </span>
                     </td>
                     <td class="num">
                       <div class="admin-row-actions admin-row-actions-wide">
@@ -730,6 +764,13 @@
               <span>用户名 <em>*</em></span>
               <input v-model.trim="userEditor.form.username" type="text" placeholder="3–24 位字母、数字或下划线">
             </label>
+            <label class="admin-field full">
+              <span>角色</span>
+              <select v-model="userEditor.form.role">
+                <option value="user">普通用户 · 只能使用前台</option>
+                <option value="admin">管理员 · 可进入后台</option>
+              </select>
+            </label>
             <label v-if="userEditor.isNew" class="admin-field full">
               <span>初始密码 <em>*</em></span>
               <input v-model="userEditor.form.password" type="password" placeholder="至少 8 位">
@@ -740,6 +781,9 @@
             <h3>修改说明</h3>
             <p class="admin-muted">
               改名只影响昵称与用户名的显示，不会改动密码。需要更换密码请回到列表使用「重置密码」。
+            </p>
+            <p class="admin-muted">
+              管理员可以进入后台；不允许取消自己的权限，也不允许把最后一个管理员降级。
             </p>
           </div>
         </div>
@@ -774,7 +818,7 @@ import type {
 import type { AuthUser } from '~/composables/useAuth'
 
 type ModuleId = 'overview' | 'recipes' | 'ingredients' | 'users' | 'logs'
-type AuthState = 'checking' | 'denied' | 'ready'
+type AuthState = 'checking' | 'denied' | 'forbidden' | 'ready'
 
 const modules: Array<{ id: ModuleId, name: string, icon: string }> = [
   { id: 'overview', name: '数据总览', icon: 'i-ri-dashboard-line' },
@@ -802,6 +846,7 @@ const toast = ref<{ message: string, type: 'ok' | 'error' } | null>(null)
 const overview = ref<AdminOverview | null>(null)
 const audit = ref<{ ok: boolean, issues: Array<{ level: string, message: string, target: string }> } | null>(null)
 const auditLoading = ref(false)
+const cleanupLoading = ref(false)
 
 const recipeCategories = ref<AdminCategory[]>([])
 const recipes = ref<AdminRecipeSummary[]>([])
@@ -836,7 +881,7 @@ const overviewCards = computed(() => {
     { label: '菜谱总数', value: data.recipes, hint: `${data.categories} 个分类` },
     { label: '食材总数', value: data.ingredients, hint: `${data.ingredientCategories} 个分类` },
     { label: '数据体检', value: data.auditOk ? '通过' : `${data.issues} 项`, hint: data.auditOk ? '引用全部有效' : '建议检查' },
-    { label: '权限', value: data.adminRestricted ? '受限' : '开放', hint: data.adminRestricted ? '仅指定账号' : '已登录即可' },
+    { label: '权限', value: '仅管理员', hint: '按账号角色授权' },
   ]
 })
 
@@ -876,7 +921,8 @@ async function bootstrap() {
   } catch (error: unknown) {
     const status = (error as { statusCode?: number, response?: { status?: number } })?.statusCode
       ?? (error as { response?: { status?: number } })?.response?.status
-    authState.value = status === 401 || status === 403 ? 'denied' : 'denied'
+    // 401 = 没登录，403 = 登录了但不是管理员，这两种要让用户看到不同的提示。
+    authState.value = status === 403 ? 'forbidden' : 'denied'
   }
 }
 
@@ -909,7 +955,7 @@ onMounted(async () => {
 
 // 用户在其他标签页登录后再回来，自动恢复后台内容。
 watch(user, (current: AuthUser | null) => {
-  if (current && authState.value === 'denied') bootstrap()
+  if (current && (authState.value === 'denied' || authState.value === 'forbidden')) bootstrap()
 })
 
 async function switchModule(id: ModuleId) {
@@ -934,6 +980,23 @@ async function runAudit() {
     showToast('体检失败，请确认后端已启动。', 'error')
   } finally {
     auditLoading.value = false
+  }
+}
+
+async function runCleanup() {
+  if (!window.confirm('清理所有账号收藏与菜单里指向已删除菜谱的记录？此操作只删失效引用，不影响正常数据。')) return
+
+  cleanupLoading.value = true
+  try {
+    const response = await admin.cleanupData()
+    showToast(response.message ?? '清理完成。')
+    // 数量可能变化，顺手刷新概览
+    overview.value = await admin.overview()
+    if (active.value === 'users') await loadUsers()
+  } catch {
+    showToast('清理失败，请稍后再试。', 'error')
+  } finally {
+    cleanupLoading.value = false
   }
 }
 
@@ -1384,7 +1447,7 @@ interface UserFormState {
   isNew: boolean
   saving: boolean
   error: string
-  form: { id: string, username: string, displayName: string, password: string }
+  form: { id: string, username: string, displayName: string, password: string, role: 'admin' | 'user' }
 }
 
 const userEditor = reactive<UserFormState>({
@@ -1392,13 +1455,13 @@ const userEditor = reactive<UserFormState>({
   isNew: true,
   saving: false,
   error: '',
-  form: { id: '', username: '', displayName: '', password: '' },
+  form: { id: '', username: '', displayName: '', password: '', role: 'user' },
 })
 
 function startCreateUser() {
   userEditor.isNew = true
   userEditor.error = ''
-  userEditor.form = { id: '', username: '', displayName: '', password: '' }
+  userEditor.form = { id: '', username: '', displayName: '', password: '', role: 'user' }
   userEditor.open = true
 }
 
@@ -1410,6 +1473,7 @@ function editUser(item: AdminUser) {
     username: item.username,
     displayName: item.displayName,
     password: '',
+    role: item.role,
   }
   userEditor.open = true
 }
@@ -1433,6 +1497,7 @@ async function saveUser() {
     const body: Record<string, unknown> = {
       username: form.username,
       displayName: form.displayName,
+      role: form.role,
     }
 
     if (userEditor.isNew) body.password = form.password
@@ -1852,6 +1917,12 @@ useHead({ title: '内容管理后台 · 食上最强' })
 .admin-table tbody tr:hover { background: var(--surface); }
 
 .admin-table .num { text-align: right; white-space: nowrap; }
+.admin-table td.nowrap { white-space: nowrap; }
+.admin-table.wide { min-width: 720px; }
+.admin-table.wide th, .admin-table.wide td { padding-left: 12px; padding-right: 12px; }
+.admin-table.wide .admin-link { padding: 4px 6px; }
+.admin-count-pair { display: inline-flex; align-items: baseline; gap: 4px; }
+.admin-count-pair i { color: var(--muted); font-style: normal; opacity: 0.5; }
 .admin-table td strong { display: block; font-weight: 600; }
 
 .admin-id {
@@ -1873,6 +1944,7 @@ useHead({ title: '内容管理后台 · 食上最强' })
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
   text-align: center;
 }
 
@@ -1880,6 +1952,24 @@ useHead({ title: '内容管理后台 · 食上最强' })
 .admin-badge.online { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
 .admin-badge.self { margin-left: 6px; background: var(--surface); color: var(--muted); font-weight: 600; }
 .admin-badge.self + * { margin-left: 0; }
+.admin-badge.role-admin { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.admin-badge.role-user { background: var(--surface); color: var(--muted); font-weight: 600; }
+
+/* 数据体检底部的清理入口 */
+.admin-cleanup {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+
+.admin-cleanup strong { display: block; margin-bottom: 4px; font-size: 13px; }
+.admin-cleanup p { margin: 0; font-size: 12px; line-height: 1.6; }
+.admin-cleanup button { flex: 0 0 auto; }
+.admin-role-note { margin: -8px 0 16px; font-size: 12px; }
 
 /* 用户管理 */
 .admin-user-summary {

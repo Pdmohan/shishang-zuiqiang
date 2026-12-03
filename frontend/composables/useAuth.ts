@@ -2,6 +2,8 @@ export interface AuthUser {
   id: string
   username: string
   displayName: string
+  /** 角色：只有 admin 能进后台；游客/普通用户为 user */
+  role?: 'admin' | 'user'
   createdAt: string
   avatarEmoji: string
   avatarColor: string

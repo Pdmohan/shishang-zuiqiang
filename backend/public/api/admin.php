@@ -38,6 +38,7 @@ $writeActions = [
     'recipe-save', 'recipe-delete',
     'ingredient-save', 'ingredient-delete',
     'user-save', 'user-password', 'user-delete',
+    'data-cleanup',
 ];
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
@@ -492,14 +493,33 @@ switch ($action) {
         $repository->removeRecipe($id, (string) $recipe['category']);
         $logger->info('admin_recipe_delete', ['id' => $id, 'username' => $user['username']]);
 
+        // 菜谱没了，别人收藏与菜单里指向它的 id 也要清掉，
+        // 否则后台统计会比用户实际看到的数量多。
+        $favoriteHits = (new FavoriteStore())->removeFromAll($id);
+        $menuHits = (new MenuPlanStore())->removeRecipeFromAll($id);
+
         $auditLog->record(
             $user,
             'recipe.delete',
             ['type' => 'recipe', 'id' => $id, 'name' => (string) $recipe['name']],
-            sprintf('删除菜谱「%s」', (string) $recipe['name']),
+            sprintf(
+                '删除菜谱「%s」%s',
+                (string) $recipe['name'],
+                $favoriteHits === 0 && $menuHits['users'] === 0
+                    ? ''
+                    : sprintf(
+                        '（清理 %d 个账号的收藏、%d 个账号的菜单）',
+                        $favoriteHits,
+                        $menuHits['users'],
+                    ),
+            ),
         );
 
-        JsonApi::send(200, ['status' => 'ok', 'message' => '菜谱已删除。']);
+        JsonApi::send(200, [
+            'status' => 'ok',
+            'message' => '菜谱已删除。',
+            'data' => ['favoriteUsers' => $favoriteHits, 'menuUsers' => $menuHits['users']],
+        ]);
 
     case 'ingredient-save':
         $input = JsonApi::readJsonBody(16384);
@@ -632,6 +652,31 @@ switch ($action) {
     case 'audit':
         JsonApi::send(200, ['status' => 'ok', 'data' => $repository->audit()]);
 
+    // ---------- 数据维护 ----------
+
+    case 'data-cleanup':
+        $favoriteResult = (new FavoriteStore())->pruneInvalid();
+        $menuResult = (new MenuPlanStore())->pruneInvalid();
+        $totalRemoved = $favoriteResult['items'] + $menuResult['items'];
+
+        $auditLog->record(
+            $user,
+            'system.cleanup',
+            ['type' => 'system', 'id' => '', 'name' => '数据清理'],
+            sprintf(
+                '清理失效引用：收藏 %d 条、菜单 %d 道菜%s',
+                $favoriteResult['items'],
+                $menuResult['items'],
+                $totalRemoved === 0 ? '（没有发现残留）' : '',
+            ),
+        );
+
+        JsonApi::send(200, [
+            'status' => 'ok',
+            'message' => $totalRemoved === 0 ? '没有发现失效引用。' : sprintf('已清理 %d 条失效引用。', $totalRemoved),
+            'data' => ['favorites' => $favoriteResult, 'menus' => $menuResult],
+        ]);
+
     // ---------- 操作日志 ----------
 
     case 'audit-log':
@@ -677,6 +722,8 @@ switch ($action) {
                 'id' => $account['id'],
                 'username' => $account['username'],
                 'displayName' => $account['displayName'],
+                // 后台显示的是「实际生效的权限」：名单模式下列表里的人也算管理员。
+                'role' => AdminAuth::isAdmin($account) ? 'admin' : 'user',
                 'createdAt' => $account['createdAt'],
                 'avatarEmoji' => $account['avatarEmoji'] ?? '食',
                 'avatarColor' => $account['avatarColor'] ?? 'sage',
@@ -697,6 +744,9 @@ switch ($action) {
                 'total' => count($store->listAll()),
                 'online' => $summary['activeUsers'],
                 'sessions' => $summary['sessions'],
+                'admins' => $store->countAdmins(),
+                // 名单模式下角色由环境变量决定，界面上要说明清楚，避免误会。
+                'roleSource' => AdminAuth::hasConfiguredWhitelist() ? 'whitelist' : 'role',
             ],
         ]);
 
@@ -706,7 +756,12 @@ switch ($action) {
         $username = trim((string) ($input['username'] ?? ''));
         $displayName = trim((string) ($input['displayName'] ?? ''));
         $password = isset($input['password']) ? (string) $input['password'] : '';
+        $role = strtolower(trim((string) ($input['role'] ?? '')));
         $errors = [];
+
+        if ($role !== '' && !in_array($role, ['admin', 'user'], true)) {
+            $errors['role'] = '角色只能是管理员或普通用户。';
+        }
 
         if ($id === '') {
             if (!preg_match('/^[A-Za-z0-9_]{3,24}$/', $username)) {
@@ -730,7 +785,7 @@ switch ($action) {
 
         try {
             if ($id === '') {
-                $created = $store->create($username, $displayName, $password);
+                $created = $store->create($username, $displayName, $password, $role === 'admin' ? 'admin' : 'user');
 
                 if ($created === null) {
                     JsonApi::send(409, ['status' => 'error', 'message' => '这个用户名已经被使用。']);
@@ -742,14 +797,33 @@ switch ($action) {
                     $user,
                     'user.create',
                     ['type' => 'user', 'id' => (string) $created['id'], 'name' => $displayName],
-                    sprintf('创建账号「%s」（@%s）', $displayName, $username),
+                    sprintf(
+                        '创建账号「%s」（@%s%s）',
+                        $displayName,
+                        $username,
+                        $role === 'admin' ? '，管理员' : '',
+                    ),
                 );
 
                 JsonApi::send(201, ['status' => 'ok', 'data' => $created, 'message' => '账号已创建。']);
             }
 
             $beforeUser = $store->findById($id);
-            $updated = $store->updateAccount($id, $displayName, $username);
+
+            // 不允许把自己降级，也不允许把最后一个管理员降级，否则后台就没人能进了。
+            if ($role === 'user' && !AdminAuth::hasConfiguredWhitelist()) {
+                if ($id === $user['id']) {
+                    JsonApi::send(409, ['status' => 'error', 'message' => '不能取消自己的管理权限。']);
+                }
+
+                $wasAdmin = $beforeUser !== null && AdminAuth::isAdmin($beforeUser);
+
+                if ($wasAdmin && $store->countAdmins() <= 1) {
+                    JsonApi::send(409, ['status' => 'error', 'message' => '至少要保留一个管理员账号。']);
+                }
+            }
+
+            $updated = $store->updateAccount($id, $displayName, $username, $role === '' ? null : $role);
 
             $logger->info('admin_user_update', ['id' => $id, 'operator' => $user['username']]);
 
@@ -762,6 +836,10 @@ switch ($action) {
 
                 if (($beforeUser['username'] ?? '') !== $username) {
                     $changed[] = '用户名';
+                }
+
+                if ($role !== '' && ($beforeUser['role'] ?? 'user') !== $role) {
+                    $changed[] = $role === 'admin' ? '角色改为管理员' : '角色改为普通用户';
                 }
             }
 
@@ -832,6 +910,19 @@ switch ($action) {
 
         if ($id === $user['id']) {
             JsonApi::send(409, ['status' => 'error', 'message' => '不能删除当前登录的账号。']);
+        }
+
+        $deleteStore = new UserStore();
+        $deleteTarget = $deleteStore->findById($id);
+
+        // 最后一个管理员不能被删掉，否则后台再也没人能进。
+        if (
+            $deleteTarget !== null
+            && !AdminAuth::hasConfiguredWhitelist()
+            && AdminAuth::isAdmin($deleteTarget)
+            && $deleteStore->countAdmins() <= 1
+        ) {
+            JsonApi::send(409, ['status' => 'error', 'message' => '至少要保留一个管理员账号。']);
         }
 
         $deletedUser = (new UserStore())->findById($id);

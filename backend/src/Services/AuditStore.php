@@ -425,6 +425,7 @@ final class AuditStore
             'system.login' => '登录',
             'system.login_failed' => '登录失败',
             'system.logout' => '退出登录',
+            'system.cleanup' => '清理失效引用',
             default => $action,
         };
     }

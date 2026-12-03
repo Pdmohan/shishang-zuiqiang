@@ -134,10 +134,104 @@ final class FavoriteStore
 
     /**
      * 收藏数量，供后台用户列表使用。
+     *
+     * 按「用户实际能看到几条」统计：菜谱被删掉后残留的 id 不算数，
+     * 否则后台数量会比收藏页里多。
      */
     public function countFor(string $userId): int
     {
-        return count($this->readIds($userId));
+        return count($this->listFor($userId));
+    }
+
+    /**
+     * 菜谱被删除后，从所有账号的收藏里清掉这条 id。
+     *
+     * @return int 受影响的账号数
+     */
+    public function removeFromAll(string $recipeId): int
+    {
+        $affected = 0;
+
+        foreach ($this->userIds() as $userId) {
+            $has = false;
+
+            foreach ($this->readIds($userId) as $item) {
+                if ($item['id'] === $recipeId) {
+                    $has = true;
+                    break;
+                }
+            }
+
+            if (!$has) {
+                continue;
+            }
+
+            if ($this->remove($userId, $recipeId)) {
+                $affected++;
+            }
+        }
+
+        return $affected;
+    }
+
+    /**
+     * 清理所有账号里指向「已不存在的菜谱」的残留记录。
+     *
+     * @return array{users: int, items: int}
+     */
+    public function pruneInvalid(): array
+    {
+        $valid = $this->summaryIndex();
+        $users = 0;
+        $items = 0;
+
+        foreach ($this->userIds() as $userId) {
+            $before = $this->readIds($userId);
+            $stale = array_filter(
+                $before,
+                static fn (array $item): bool => !isset($valid[$item['id']]),
+            );
+
+            if ($stale === []) {
+                continue;
+            }
+
+            $this->mutate($userId, static fn (array $list): array => array_values(array_filter(
+                $list,
+                static fn (array $item): bool => isset($valid[$item['id']]),
+            )));
+
+            $users++;
+            $items += count($stale);
+        }
+
+        return ['users' => $users, 'items' => $items];
+    }
+
+    /**
+     * 收藏目录下的账号 id 列表。
+     *
+     * @return list<string>
+     */
+    private function userIds(): array
+    {
+        $files = glob(rtrim($this->storageDirectory, '/\\') . DIRECTORY_SEPARATOR . '*.json');
+
+        if ($files === false) {
+            return [];
+        }
+
+        $ids = [];
+
+        foreach ($files as $file) {
+            $id = basename($file, '.json');
+
+            if (preg_match('/^[A-Za-z0-9_-]{4,64}$/', $id) === 1) {
+                $ids[] = $id;
+            }
+        }
+
+        return $ids;
     }
 
     /**

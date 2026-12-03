@@ -30,12 +30,30 @@ frontend/
 ├── components/AuthModal.vue     # 左图右表单登录弹窗
 ├── components/ProfileSettings.vue # 头像、签名与偏好设置
 ├── components/UserAvatar.vue      # 通用账号头像
+├── components/MealPlanner.vue      # 菜谱页配餐助手
+├── components/IngredientSpotlight.vue # 食材页当季灵感
+├── components/FavoriteInsights.vue # 收藏页画像
+├── components/AccountProfilePulse.vue # 账号页资料完整度
+├── components/RelatedRecipes.vue   # 菜谱详情同菜系推荐
 ├── components/PageHero.vue      # 子页面视觉页头与照片拼贴
 ├── components/ThemeToggle.vue  # 导航栏主题切换菜单
 ├── components/BackToTop.vue    # 全站回到顶部按钮
 ├── components/TasteExplorer.vue    # 首页口味坐标
 ├── components/IngredientRadar.vue  # 首页食材分类
 ├── components/DailyNote.vue        # 首页轮播小贴士
+├── components/WeeklyMenuBoard.vue  # 首页一周便当灵感
+├── components/RecipeSpotlight.vue  # 菜谱页主厨精选
+├── components/RecipeFlavorProfile.vue # 菜谱详情口味坐标
+├── components/RecipePairingBoard.vue  # 菜谱详情一桌搭配
+├── components/RecipeServingScaler.vue # 菜谱详情人数与用量换算
+├── components/SeasonalHarvest.vue  # 食材页四季菜场
+├── components/IngredientPairingLab.vue # 食材详情同买搭配
+├── components/FavoriteMenuComposer.vue # 收藏页小菜单编辑器
+├── components/FavoriteStarter.vue  # 收藏空状态起步推荐
+├── components/KitchenPersona.vue   # 账号页厨房人格
+├── components/AccountStarterTrail.vue # 游客账号引导
+├── utils/recipeTheme.ts            # 菜系渐变配色
+├── utils/ingredientAmount.ts       # 食材用量按人数换算
 ├── pages/account/index.vue     # 登录、注册与账号资料
 ├── pages/index.vue             # 校园美食首页
 ├── app.vue
@@ -84,6 +102,9 @@ php -S 127.0.0.1:8000 -t public
 - `app.vue` 为页面切换提供 `page` 过渡，减少页面跳转时的生硬感。
 - 带 `.reveal` 类的内容由根组件统一使用 `IntersectionObserver` 在进入视口时显示，并通过 `--reveal-delay` 做卡片错峰。
 - 首页口味卡、食材卡、三餐卡和小纸条均有独立悬停/轮播动画。
+- 一周便当、主厨精选、口味坐标、四季菜场、收藏菜单和厨房人格都带有独立的切换或错峰动画。
+- 菜谱详情搭配模块会读取菜谱库，按主菜类型自动挑选主食、汤羹与小菜，避免使用不匹配的菜品图片。
+- 菜谱详情人数步进器会在 1–20 人份之间换算数字用量，克数、毫升和勺数等会同步更新，`适量 / 少许` 保持原样。
 - `prefers-reduced-motion: reduce` 下会关闭入场与轮播动画。
 
 ### 本地缓存与日志

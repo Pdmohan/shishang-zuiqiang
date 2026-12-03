@@ -44,7 +44,7 @@
               </span>
               <span>
                 <UIcon name="i-ri-user-3-line" size="15" />
-                {{ recipe.servings }} 人份
+                推荐 {{ recipe.servings }} 人份
               </span>
               <span>
                 <UIcon name="i-ri-sparkling-line" size="15" />
@@ -54,12 +54,28 @@
           </div>
         </section>
 
+        <RecipeFlavorProfile
+          :taste="recipe.taste"
+          :category="recipe.category"
+          :time="recipe.time"
+          :difficulty="recipe.difficulty"
+          :servings="currentServings"
+        />
+
+        <RecipeServingScaler
+          v-model="customServings"
+          :recommended="recipe.servings"
+        />
+
         <div class="layout">
           <section class="panel ingredient-panel">
             <div class="panel-heading">
               <div>
                 <p class="panel-kicker">Mise en place</p>
-                <h2 class="panel-title">备料清单</h2>
+                <div class="panel-title-row">
+                  <h2 class="panel-title">备料清单</h2>
+                  <span class="panel-serving-badge">{{ currentServings }} 人份</span>
+                </div>
               </div>
               <button
                 type="button"
@@ -74,6 +90,12 @@
 
             <p class="prep-summary" aria-live="polite">
               已备好 <strong>{{ checkedCount }}</strong> / {{ totalIngredients }} 种食材
+              <span
+                class="prep-scale-copy"
+                :class="{ adjusted: currentServings !== recipe.servings }"
+              >
+                按 {{ currentServings }} 人份换算
+              </span>
             </p>
             <div class="prep-progress" aria-hidden="true">
               <span :style="{ width: `${prepProgress}%` }" />
@@ -109,7 +131,17 @@
                       <strong>{{ item.name }}</strong>
                       <small>{{ categoryInfo(item.category).name }}</small>
                     </span>
-                    <span class="ingredient-amount">{{ item.amount }}</span>
+                    <span
+                      class="ingredient-amount"
+                      :class="{ adjusted: isAmountAdjusted(item) }"
+                      :title="amountTitle(item)"
+                    >
+                      <Transition name="amount-swap" mode="out-in">
+                        <span :key="`${item.id}-${currentServings}`">
+                          {{ scaledIngredientAmounts.get(item.id)?.text ?? item.amount }}
+                        </span>
+                      </Transition>
+                    </span>
                   </button>
                   <NuxtLink
                     :to="`/ingredients?id=${item.id}`"
@@ -152,7 +184,17 @@
                       <strong>{{ item.name }}</strong>
                       <small>{{ categoryInfo(item.category).name }}</small>
                     </span>
-                    <span class="ingredient-amount">{{ item.amount }}</span>
+                    <span
+                      class="ingredient-amount"
+                      :class="{ adjusted: isAmountAdjusted(item) }"
+                      :title="amountTitle(item)"
+                    >
+                      <Transition name="amount-swap" mode="out-in">
+                        <span :key="`${item.id}-${currentServings}`">
+                          {{ scaledIngredientAmounts.get(item.id)?.text ?? item.amount }}
+                        </span>
+                      </Transition>
+                    </span>
                   </button>
                   <NuxtLink
                     :to="`/ingredients?id=${item.id}`"
@@ -223,6 +265,8 @@
               </div>
             </div>
 
+            <CookingTimer :default-minutes="recipe.time" />
+
             <template v-if="recipe.tips?.length">
               <div class="tips-heading">
                 <div>
@@ -248,6 +292,17 @@
             </template>
           </section>
         </div>
+
+        <RecipePairingBoard
+          v-if="pairingRecipe"
+          :base-recipe="pairingRecipe"
+        />
+
+        <RelatedRecipes
+          :category="recipe.category"
+          :category-name="categoryName"
+          :current-id="recipe.id"
+        />
       </article>
     </main>
   </div>
@@ -255,6 +310,7 @@
 
 <script setup lang="ts">
 import type { FavoriteRecipe } from '~/composables/useFavorites'
+import { scaleIngredientAmount } from '~/utils/ingredientAmount'
 
 interface RecipeIngredient {
   id: string
@@ -301,6 +357,22 @@ const mainIngredients = computed(() => recipe.value?.ingredients.filter((item: R
 const seasoningIngredients = computed(() => recipe.value?.ingredients.filter((item: RecipeIngredient) => item.role !== 'main') ?? [])
 const checkedIngredients = ref<string[]>([])
 const completedSteps = ref<number[]>([])
+const customServings = ref(1)
+
+const currentServings = computed(() => Math.max(1, customServings.value))
+const servingsRatio = computed(() => {
+  const recommended = recipe.value?.servings ?? 1
+  return recommended > 0 ? currentServings.value / recommended : 1
+})
+const scaledIngredientAmounts = computed(() => {
+  const amounts = new Map<string, ReturnType<typeof scaleIngredientAmount>>()
+
+  recipe.value?.ingredients.forEach((item: RecipeIngredient) => {
+    amounts.set(item.id, scaleIngredientAmount(item.amount, servingsRatio.value))
+  })
+
+  return amounts
+})
 
 const totalIngredients = computed(() => recipe.value?.ingredients.length ?? 0)
 const checkedCount = computed(() =>
@@ -336,6 +408,17 @@ function categoryInfo(category: string | null) {
   return category && ingredientCategoryMap[category]
     ? ingredientCategoryMap[category]
     : { name: '食材', icon: 'i-ri-bowl-line' }
+}
+
+function isAmountAdjusted(item: RecipeIngredient): boolean {
+  return currentServings.value !== (recipe.value?.servings ?? currentServings.value)
+    && Boolean(scaledIngredientAmounts.value.get(item.id)?.scalable)
+}
+
+function amountTitle(item: RecipeIngredient): string {
+  return scaledIngredientAmounts.value.get(item.id)?.scalable
+    ? `按 ${currentServings.value} 人份换算`
+    : '按个人口味添加，不自动换算'
 }
 
 function isChecked(id: string): boolean {
@@ -374,6 +457,10 @@ watch(id, () => {
   checkedIngredients.value = []
   completedSteps.value = []
 })
+
+watch(recipe, (current: RecipeDetail | null) => {
+  customServings.value = current?.servings ?? 1
+}, { immediate: true })
 
 const categoryName = computed(() => recipe.value?.categoryName ?? '')
 
@@ -416,6 +503,18 @@ const favoriteRecipe = computed<FavoriteRecipe | null>(() => recipe.value
       servings: recipe.value.servings,
       taste: recipe.value.taste,
       summary: recipe.value.summary,
+    }
+  : null)
+
+const pairingRecipe = computed(() => recipe.value
+  ? {
+      id: recipe.value.id,
+      name: recipe.value.name,
+      category: recipe.value.category,
+      categoryName: recipe.value.categoryName,
+      difficulty: recipe.value.difficulty,
+      time: recipe.value.time,
+      taste: recipe.value.taste,
     }
   : null)
 
@@ -699,6 +798,29 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   letter-spacing: -0.02em;
 }
 
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.panel-serving-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 23px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--gold) 34%, var(--line));
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
 .prep-toggle {
   display: inline-flex;
   flex: none;
@@ -738,6 +860,16 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   font-size: 16px;
   font-style: italic;
   font-weight: 400;
+}
+
+.prep-scale-copy {
+  margin-left: 8px;
+  color: var(--faint);
+  font-size: 10px;
+}
+
+.prep-scale-copy.adjusted {
+  color: var(--gold);
 }
 
 .prep-progress {
@@ -899,6 +1031,27 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   color: var(--muted);
   font-size: 11px;
   white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.ingredient-amount.adjusted {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.amount-swap-enter-active,
+.amount-swap-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.amount-swap-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.amount-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 .ingredient-detail {
@@ -1310,7 +1463,10 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   .step-check,
   .step-copy p,
   .finish-note,
-  .tip-card {
+  .tip-card,
+  .ingredient-amount,
+  .amount-swap-enter-active,
+  .amount-swap-leave-active {
     animation: none;
     transition: none;
   }

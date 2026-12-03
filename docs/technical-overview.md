@@ -82,6 +82,7 @@ frontend/
 ├── components/HealthProfileForm.vue # 健康档案设置
 ├── components/HealthPlanBoard.vue  # 最近饮食复盘与健康饭单
 ├── components/WeatherFoodDuo.vue   # 地区风味与天气舒适餐双模块
+├── components/DessertSpotlight.vue # 首页甜品收尾推荐
 ├── utils/recipeTheme.ts            # 菜系渐变配色
 ├── utils/ingredientAmount.ts       # 食材用量按人数换算
 ├── utils/ingredientSubstitutes.ts  # 食材替换建议

@@ -177,6 +177,10 @@
         </div>
       </section>
 
+      <section id="甜品" class="page-shell dessert-section reveal">
+        <DessertSpotlight :recipes="recipePool" />
+      </section>
+
       <section id="一周" class="page-shell week-section">
         <WeeklyMenuBoard :recipes="weekRecipes" />
       </section>
@@ -753,6 +757,7 @@ onMounted(async () => {
 
 /* Pantry */
 .pantry-section { padding: 0 40px 120px; }
+.dessert-section { padding: 0 40px 120px; }
 .week-section { padding: 0 40px 120px; }
 .pantry-layout {
   display: grid;
@@ -844,6 +849,7 @@ onMounted(async () => {
   .weather-section { padding: 20px 20px 0; }
   .moments { padding: 0 20px 80px; }
   .taste-section,
+  .dessert-section,
   .week-section,
   .pantry-section { padding: 0 20px 80px; }
   .community { margin: 0 20px 80px; padding: 36px 28px; }

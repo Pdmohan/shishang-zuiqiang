@@ -89,7 +89,7 @@
           <div class="weather-place">
             <UIcon name="i-ri-water-percent-line" size="13" />
             湿度 {{ weather ? `${weather.humidity}%` : '—' }}
-            <small>风 {{ weather ? `${weather.wind} km/h` : '—' }}</small>
+            <small>风 {{ weather ? weather.windText : '—' }}</small>
           </div>
         </div>
 

@@ -4,106 +4,117 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Support\JsonFile;
+use App\Support\Database;
+use PDO;
 
-require_once dirname(__DIR__) . '/Support/JsonFile.php';
+require_once dirname(__DIR__) . '/Support/Database.php';
 
 /**
- * 登录/注册失败的次数限制。
- *
- * 当前没有数据库，先用一个 JSON 文件记录「谁在什么时候失败了几次」，
- * 迁移到数据库时只要换掉这个类的实现（对外方法不变），接口层不用动。
- *
- * 键包含业务前缀（login / register），因此不同场景互不影响。
+ * 登录/注册失败次数限制，存储在 MySQL。
  */
 final class LoginThrottle
 {
-    private readonly string $file;
+    private PDO $pdo;
 
-    public function __construct(?string $file = null)
+    public function __construct(?PDO $pdo = null)
     {
-        $this->file = $file ?? dirname(__DIR__, 2) . '/storage/security/attempts.json';
+        $this->pdo = $pdo ?? Database::connection();
     }
 
-    /**
-     * 剩余锁定秒数；0 表示未被锁定。
-     *
-     * 窗口期内失败次数达到上限即锁定，锁定期结束自动解锁（并清空计数）。
-     */
     public function lockSeconds(string $key, int $maxAttempts, int $windowSeconds, int $lockSeconds): int
     {
-        $entry = $this->entries()[$this->hash($key)] ?? null;
+        $entry = $this->entry($key);
 
-        if (!is_array($entry)) {
+        if ($entry === null) {
             return 0;
         }
 
         $now = time();
-        $lockedUntil = (int) ($entry['lockedUntil'] ?? 0);
+        $lockedUntil = (int) $entry['locked_until'];
 
         if ($lockedUntil > $now) {
             return $lockedUntil - $now;
         }
 
-        // 锁已过期：连计数一起清掉，避免解锁后第一次失败就被再次锁住。
         if ($lockedUntil > 0) {
             $this->forget($key);
-
             return 0;
         }
 
-        $firstAt = (int) ($entry['firstAt'] ?? 0);
+        $firstAt = (int) $entry['first_at'];
 
         if ($firstAt > 0 && $now - $firstAt > $windowSeconds) {
             $this->forget($key);
-
             return 0;
         }
 
         return 0;
     }
 
-    /**
-     * 记一次失败；达到上限时写入锁定截止时间。
-     */
     public function hit(string $key, int $maxAttempts, int $windowSeconds, int $lockSeconds): void
     {
         $hash = $this->hash($key);
         $now = time();
+        $this->pdo->beginTransaction();
 
-        JsonFile::update($this->file, static function (array $data) use ($hash, $now, $maxAttempts, $windowSeconds, $lockSeconds): string {
-            $entry = is_array($data[$hash] ?? null) ? $data[$hash] : [];
-            $firstAt = (int) ($entry['firstAt'] ?? 0);
+        try {
+            $statement = $this->pdo->prepare(
+                'SELECT failure_count, first_at FROM login_attempts WHERE key_hash = :key_hash FOR UPDATE',
+            );
+            $statement->execute(['key_hash' => $hash]);
+            $entry = $statement->fetch();
+            $firstAt = is_array($entry) ? (int) $entry['first_at'] : 0;
+            $count = is_array($entry) ? (int) $entry['failure_count'] : 0;
 
             if ($firstAt === 0 || $now - $firstAt > $windowSeconds) {
                 $firstAt = $now;
-                $entry['count'] = 0;
+                $count = 0;
             }
 
-            $entry['count'] = (int) ($entry['count'] ?? 0) + 1;
-            $entry['firstAt'] = $firstAt;
-            $entry['lastAt'] = $now;
+            $count++;
+            $lockedUntil = $count >= $maxAttempts ? $now + $lockSeconds : 0;
 
-            if ($entry['count'] >= $maxAttempts) {
-                $entry['lockedUntil'] = $now + $lockSeconds;
+            if (is_array($entry)) {
+                $update = $this->pdo->prepare(
+                    'UPDATE login_attempts
+                     SET failure_count = :failure_count, first_at = :first_at, last_at = :last_at, locked_until = :locked_until
+                     WHERE key_hash = :key_hash',
+                );
+                $update->execute([
+                    'key_hash' => $hash,
+                    'failure_count' => $count,
+                    'first_at' => $firstAt,
+                    'last_at' => $now,
+                    'locked_until' => $lockedUntil,
+                ]);
+            } else {
+                $insert = $this->pdo->prepare(
+                    'INSERT INTO login_attempts
+                        (key_hash, failure_count, first_at, last_at, locked_until)
+                     VALUES
+                        (:key_hash, :failure_count, :first_at, :last_at, :locked_until)',
+                );
+                $insert->execute([
+                    'key_hash' => $hash,
+                    'failure_count' => $count,
+                    'first_at' => $firstAt,
+                    'last_at' => $now,
+                    'locked_until' => $lockedUntil,
+                ]);
             }
 
-            $data[$hash] = $entry;
-
-            // 顺手清掉两周前的记录，文件不会无限增长。
-            foreach ($data as $storedKey => $stored) {
-                $lastAt = is_array($stored) ? (int) ($stored['lastAt'] ?? 0) : 0;
-
-                if ($lastAt > 0 && $now - $lastAt > 1209600) {
-                    unset($data[$storedKey]);
-                }
+            $prune = $this->pdo->prepare('DELETE FROM login_attempts WHERE last_at < :cutoff');
+            $prune->execute(['cutoff' => $now - 1209600]);
+            $this->pdo->commit();
+        } catch (\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
             }
 
-            return json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-        });
+            throw $error;
+        }
     }
 
-    /** 登录成功后清空计数。 */
     public function clear(string $key): void
     {
         $this->forget($key);
@@ -111,36 +122,24 @@ final class LoginThrottle
 
     private function forget(string $key): void
     {
-        if (!is_file($this->file)) {
-            return;
-        }
-
-        $hash = $this->hash($key);
-
-        JsonFile::update($this->file, static function (array $data) use ($hash): ?string {
-            if (!isset($data[$hash])) {
-                return null;
-            }
-
-            unset($data[$hash]);
-
-            return json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-        });
+        $statement = $this->pdo->prepare('DELETE FROM login_attempts WHERE key_hash = :key_hash');
+        $statement->execute(['key_hash' => $this->hash($key)]);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array<string, mixed>|null
      */
-    private function entries(): array
+    private function entry(string $key): ?array
     {
-        if (!is_file($this->file)) {
-            return [];
-        }
+        $statement = $this->pdo->prepare(
+            'SELECT failure_count, first_at, last_at, locked_until FROM login_attempts WHERE key_hash = :key_hash LIMIT 1',
+        );
+        $statement->execute(['key_hash' => $this->hash($key)]);
+        $row = $statement->fetch();
 
-        return JsonFile::read($this->file);
+        return is_array($row) ? $row : null;
     }
 
-    /** 键可能含 IP 与用户名，落盘时只存哈希，避免泄露。 */
     private function hash(string $key): string
     {
         return hash('sha256', $key);

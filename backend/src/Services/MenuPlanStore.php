@@ -4,156 +4,121 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Support\Database;
+use PDO;
 use RuntimeException;
 
-// 项目未引入 Composer 自动加载，入口文件是手动 require 的。
 require_once dirname(__DIR__) . '/Services/FoodCatalog.php';
+require_once dirname(__DIR__) . '/Support/Database.php';
 
 /**
- * 用户自建菜单（「我的菜单」）的持久化存储。
- *
- * 和收藏一样只存菜谱 id，展示字段读取时从菜谱目录现取，
- * 菜谱改名或下架后菜单列表会自动跟随。
- *
- * 每个账号一个文件：storage/menus/{userId}.json
- * 结构：{ userId, updatedAt, plans: [ { id, name, note, items: [id], createdAt, updatedAt } ] }
+ * 用户自建菜单的 MySQL 存储。
  */
 final class MenuPlanStore
 {
-    /** 单个账号最多保存的菜单份数。 */
     private const MAX_PLANS = 50;
 
-    /** 单份菜单最多放的菜数（前端编排器也是 4 道，这里放宽但不无限）。 */
     public const MAX_ITEMS = 12;
 
     private const MAX_NAME_LENGTH = 30;
 
     private const MAX_NOTE_LENGTH = 200;
 
-    private const EOL = "\n";
+    private PDO $pdo;
 
-    private readonly string $storageDirectory;
-
-    private readonly FoodCatalog $catalog;
+    private FoodCatalog $catalog;
 
     /** @var array<string, array<string, mixed>>|null */
     private ?array $summaryIndex = null;
 
-    public function __construct(?string $storageDirectory = null, ?FoodCatalog $catalog = null)
+    public function __construct(?PDO $pdo = null, ?FoodCatalog $catalog = null)
     {
-        $this->storageDirectory = $storageDirectory ?? dirname(__DIR__, 2) . '/storage/menus';
+        $this->pdo = $pdo ?? Database::connection();
         $this->catalog = $catalog ?? new FoodCatalog();
     }
 
     /**
-     * 列出账号的全部菜单，按更新时间倒序。
-     *
      * @return list<array<string, mixed>>
      */
     public function listFor(string $userId): array
     {
-        $plans = $this->read($userId);
+        $statement = $this->pdo->prepare(
+            'SELECT * FROM menu_plans
+             WHERE user_id = :user_id
+             ORDER BY updated_at DESC, created_at DESC, id DESC',
+        );
+        $statement->execute(['user_id' => $userId]);
+        $rows = $statement->fetchAll();
         $hydrated = [];
 
-        foreach ($plans as $plan) {
-            $items = $this->hydrateItems($plan['items']);
+        foreach ($rows as $row) {
+            $items = $this->hydrateItems($this->readItemIds((string) $row['id']));
 
-            // 菜谱全被删掉的空菜单没有意义，直接跳过。
             if ($items === []) {
                 continue;
             }
 
             $hydrated[] = [
-                'id' => $plan['id'],
-                'name' => $plan['name'],
-                'note' => $plan['note'],
+                'id' => (string) $row['id'],
+                'name' => (string) $row['name'],
+                'note' => (string) $row['note'],
                 'items' => $items,
                 'totalTime' => array_sum(array_column($items, 'time')),
-                'createdAt' => $plan['createdAt'],
-                'updatedAt' => $plan['updatedAt'],
+                'createdAt' => self::isoDate((string) $row['created_at']),
+                'updatedAt' => self::isoDate((string) $row['updated_at']),
             ];
         }
-
-        usort(
-            $hydrated,
-            static fn (array $a, array $b): int => strcmp((string) $b['updatedAt'], (string) $a['updatedAt']),
-        );
 
         return $hydrated;
     }
 
-    /**
-     * 账号保存的菜单份数。
-     *
-     * 只算「还能看到」的：菜谱全被删掉的空调度不显示在页面上，
-     * 也不该算进后台统计。
-     */
     public function countFor(string $userId): int
     {
         return count($this->listFor($userId));
     }
 
     /**
-     * 菜谱被删除后，从所有账号的菜单里摘掉这条 id。
-     * 摘完一份都不剩的菜单直接删掉（页面上本来就看不到它）。
-     *
      * @return array{users: int, plans: int, items: int}
      */
     public function removeRecipeFromAll(string $recipeId): array
     {
+        $statement = $this->pdo->prepare(
+            'SELECT DISTINCT p.user_id
+             FROM menu_plan_items i
+             JOIN menu_plans p ON p.id = i.plan_id
+             WHERE i.recipe_id = :recipe_id',
+        );
+        $statement->execute(['recipe_id' => $recipeId]);
+        $userIds = $statement->fetchAll(PDO::FETCH_COLUMN);
         $users = 0;
         $plans = 0;
         $items = 0;
 
-        foreach ($this->userIds() as $userId) {
-            $has = false;
+        foreach ($userIds as $userId) {
+            $this->pdo->beginTransaction();
 
-            foreach ($this->read($userId) as $plan) {
-                if (in_array($recipeId, $plan['items'], true)) {
-                    $has = true;
-                    break;
+            try {
+                $deleteItems = $this->pdo->prepare(
+                    'DELETE i FROM menu_plan_items i
+                     JOIN menu_plans p ON p.id = i.plan_id
+                     WHERE p.user_id = :user_id AND i.recipe_id = :recipe_id',
+                );
+                $deleteItems->execute(['user_id' => (string) $userId, 'recipe_id' => $recipeId]);
+                $removedItems = $deleteItems->rowCount();
+                $removedPlans = $this->deleteEmptyPlans((string) $userId);
+                $this->pdo->commit();
+
+                if ($removedItems > 0) {
+                    $users++;
+                    $items += $removedItems;
+                    $plans += $removedPlans;
                 }
-            }
-
-            if (!$has) {
-                continue;
-            }
-
-            $touched = false;
-            $droppedPlans = 0;
-            $droppedItems = 0;
-
-            $this->mutate($userId, static function (array $all) use ($recipeId, &$touched, &$droppedPlans, &$droppedItems): array {
-                $next = [];
-
-                foreach ($all as $plan) {
-                    if (!in_array($recipeId, $plan['items'], true)) {
-                        $next[] = $plan;
-                        continue;
-                    }
-
-                    $touched = true;
-                    $droppedItems++;
-                    $plan['items'] = array_values(array_filter(
-                        $plan['items'],
-                        static fn (string $id): bool => $id !== $recipeId,
-                    ));
-
-                    if ($plan['items'] === []) {
-                        $droppedPlans++;
-                        continue;
-                    }
-
-                    $next[] = $plan;
+            } catch (\Throwable $error) {
+                if ($this->pdo->inTransaction()) {
+                    $this->pdo->rollBack();
                 }
 
-                return $next;
-            });
-
-            if ($touched) {
-                $users++;
-                $plans += $droppedPlans;
-                $items += $droppedItems;
+                throw $error;
             }
         }
 
@@ -161,93 +126,60 @@ final class MenuPlanStore
     }
 
     /**
-     * 清理菜单里指向「已不存在的菜谱」的残留 id。
-     *
      * @return array{users: int, plans: int, items: int}
      */
     public function pruneInvalid(): array
     {
         $valid = $this->summaryIndex();
-        $users = 0;
-        $plans = 0;
+        $rows = $this->pdo->query(
+            'SELECT p.user_id, i.plan_id, i.recipe_id
+             FROM menu_plan_items i
+             JOIN menu_plans p ON p.id = i.plan_id',
+        )->fetchAll();
+        $users = [];
+        $plans = [];
         $items = 0;
+        $delete = $this->pdo->prepare(
+            'DELETE FROM menu_plan_items WHERE plan_id = :plan_id AND recipe_id = :recipe_id',
+        );
 
-        foreach ($this->userIds() as $userId) {
-            $all = $this->read($userId);
-            $stale = [];
+        $this->pdo->beginTransaction();
 
-            foreach ($all as $plan) {
-                $invalid = array_values(array_filter(
-                    $plan['items'],
-                    static fn (string $id): bool => !isset($valid[$id]),
-                ));
+        try {
+            foreach ($rows as $row) {
+                $recipeId = (string) $row['recipe_id'];
 
-                if ($invalid !== []) {
-                    $stale[$plan['id']] = $invalid;
-                }
-            }
-
-            if ($stale === []) {
-                continue;
-            }
-
-            $droppedPlans = 0;
-            $droppedItems = 0;
-
-            $this->mutate($userId, static function (array $plansIn) use ($valid, &$droppedPlans, &$droppedItems): array {
-                $next = [];
-
-                foreach ($plansIn as $plan) {
-                    $before = count($plan['items']);
-                    $plan['items'] = array_values(array_filter(
-                        $plan['items'],
-                        static fn (string $id): bool => isset($valid[$id]),
-                    ));
-                    $droppedItems += $before - count($plan['items']);
-
-                    if ($plan['items'] === []) {
-                        $droppedPlans++;
-                        continue;
-                    }
-
-                    $next[] = $plan;
+                if (isset($valid[$recipeId])) {
+                    continue;
                 }
 
-                return $next;
-            });
-
-            $users++;
-            $plans += $droppedPlans;
-            $items += $droppedItems;
-        }
-
-        return ['users' => $users, 'plans' => $plans, 'items' => $items];
-    }
-
-    /**
-     * 菜单目录下的账号 id 列表。
-     *
-     * @return list<string>
-     */
-    private function userIds(): array
-    {
-        $files = glob(rtrim($this->storageDirectory, '/\\') . DIRECTORY_SEPARATOR . '*.json');
-
-        if ($files === false) {
-            return [];
-        }
-
-        $ids = [];
-
-        foreach ($files as $file) {
-            $id = basename($file, '.json');
-
-            if (preg_match('/^[A-Za-z0-9_-]{4,64}$/', $id) === 1) {
-                $ids[] = $id;
+                $delete->execute([
+                    'plan_id' => (string) $row['plan_id'],
+                    'recipe_id' => $recipeId,
+                ]);
+                $items += $delete->rowCount();
+                $users[(string) $row['user_id']] = true;
             }
+
+            $planIds = $this->pdo->query(
+                'SELECT p.id FROM menu_plans p LEFT JOIN menu_plan_items i ON i.plan_id = p.id WHERE i.plan_id IS NULL',
+            )->fetchAll(PDO::FETCH_COLUMN);
+
+            if ($planIds !== []) {
+                $this->deletePlansByIds($planIds);
+                $plans = array_fill_keys(array_map('strval', $planIds), true);
+            }
+
+            $this->pdo->commit();
+        } catch (\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+
+            throw $error;
         }
 
-        return $ids;
+        return ['users' => count($users), 'plans' => count($plans), 'items' => $items];
     }
 
     public function find(string $userId, string $planId): ?array
@@ -262,15 +194,15 @@ final class MenuPlanStore
     }
 
     /**
-     * 新建或更新一份菜单。
-     *
-     * @param list<string> $items 菜谱 id，顺序即用户编排顺序
-     * @return array<string, mixed> 保存后的菜单
-     * @throws MenuPlanLimitReached 菜单数量或条目数超限
+     * @param list<string> $items
+     * @return array<string, mixed>
      */
     public function save(string $userId, ?string $planId, string $name, string $note, array $items): array
     {
-        $items = array_values(array_unique(array_filter($items, static fn ($id): bool => is_string($id) && $id !== '')));
+        $items = array_values(array_unique(array_filter(
+            $items,
+            static fn ($id): bool => is_string($id) && $id !== '',
+        )));
 
         if ($items === []) {
             throw new MenuPlanLimitReached('菜单至少要包含一道菜。');
@@ -287,88 +219,111 @@ final class MenuPlanStore
             $name = '我的菜单 · ' . date('n月j日 H:i');
         }
 
-        $saved = null;
+        $name = $this->truncate($name, self::MAX_NAME_LENGTH);
+        $note = $this->truncate($note, self::MAX_NOTE_LENGTH);
+        $now = gmdate('Y-m-d H:i:s');
+        $savedId = $planId;
 
-        $this->mutate($userId, function (array $plans) use ($userId, $planId, $name, $note, $items, &$saved): array {
-            $now = gmdate(DATE_ATOM);
-            $index = null;
+        $this->pdo->beginTransaction();
 
+        try {
             if ($planId !== null && $planId !== '') {
-                foreach ($plans as $position => $plan) {
-                    if ($plan['id'] === $planId) {
-                        $index = $position;
-                        break;
-                    }
-                }
+                $existing = $this->planForUser($userId, $planId, true);
 
-                if ($index === null) {
+                if ($existing === null) {
                     throw new MenuPlanMissing('要修改的菜单不存在。');
                 }
-            }
 
-            if ($index === null) {
-                if (count($plans) >= self::MAX_PLANS) {
+                $statement = $this->pdo->prepare(
+                    'UPDATE menu_plans SET name = :name, note = :note, updated_at = :updated_at
+                     WHERE id = :id AND user_id = :user_id',
+                );
+                $statement->execute([
+                    'id' => $planId,
+                    'user_id' => $userId,
+                    'name' => $name,
+                    'note' => $note,
+                    'updated_at' => $now,
+                ]);
+            } else {
+                $count = (int) $this->scalar(
+                    'SELECT COUNT(*) FROM menu_plans WHERE user_id = :user_id',
+                    ['user_id' => $userId],
+                );
+
+                if ($count >= self::MAX_PLANS) {
                     throw new MenuPlanLimitReached('最多保存 ' . self::MAX_PLANS . ' 份菜单，先删掉一些再保存。');
                 }
 
-                $plan = [
-                    'id' => bin2hex(random_bytes(8)),
-                    'name' => $this->truncate($name, self::MAX_NAME_LENGTH),
-                    'note' => $this->truncate($note, self::MAX_NOTE_LENGTH),
-                    'items' => $items,
-                    'createdAt' => $now,
-                    'updatedAt' => $now,
-                ];
-
-                array_unshift($plans, $plan);
-                $saved = $plan;
-
-                return $plans;
+                $savedId = bin2hex(random_bytes(8));
+                $statement = $this->pdo->prepare(
+                    'INSERT INTO menu_plans (id, user_id, name, note, created_at, updated_at)
+                     VALUES (:id, :user_id, :name, :note, :created_at, :updated_at)',
+                );
+                $statement->execute([
+                    'id' => $savedId,
+                    'user_id' => $userId,
+                    'name' => $name,
+                    'note' => $note,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]);
             }
 
-            $plans[$index]['name'] = $this->truncate($name, self::MAX_NAME_LENGTH);
-            $plans[$index]['note'] = $this->truncate($note, self::MAX_NOTE_LENGTH);
-            $plans[$index]['items'] = $items;
-            $plans[$index]['updatedAt'] = $now;
-            $saved = $plans[$index];
+            $delete = $this->pdo->prepare('DELETE FROM menu_plan_items WHERE plan_id = :plan_id');
+            $delete->execute(['plan_id' => $savedId]);
+            $insert = $this->pdo->prepare(
+                'INSERT INTO menu_plan_items (plan_id, recipe_id, position_index)
+                 VALUES (:plan_id, :recipe_id, :position_index)',
+            );
 
-            return $plans;
-        });
+            foreach ($items as $index => $recipeId) {
+                $insert->execute([
+                    'plan_id' => $savedId,
+                    'recipe_id' => $recipeId,
+                    'position_index' => $index,
+                ]);
+            }
 
-        // 返回给前端的版本要带上补全后的菜谱信息。
-        return $this->find($userId, (string) ($saved['id'] ?? '')) ?? [];
+            $this->pdo->commit();
+        } catch (\Throwable $error) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+
+            throw $error;
+        }
+
+        return $this->find($userId, (string) $savedId) ?? [];
     }
 
     public function remove(string $userId, string $planId): bool
     {
-        $removed = false;
+        $statement = $this->pdo->prepare(
+            'DELETE FROM menu_plans WHERE id = :id AND user_id = :user_id',
+        );
+        $statement->execute(['id' => $planId, 'user_id' => $userId]);
 
-        $this->mutate($userId, static function (array $plans) use ($planId, &$removed): array {
-            $filtered = array_values(array_filter(
-                $plans,
-                static function (array $plan) use ($planId, &$removed): bool {
-                    if ($plan['id'] === $planId) {
-                        $removed = true;
-                        return false;
-                    }
-
-                    return true;
-                },
-            ));
-
-            return $filtered;
-        });
-
-        return $removed;
+        return $statement->rowCount() > 0;
     }
 
     public function clear(string $userId): void
     {
-        $file = $this->fileFor($userId);
+        $statement = $this->pdo->prepare('DELETE FROM menu_plans WHERE user_id = :user_id');
+        $statement->execute(['user_id' => $userId]);
+    }
 
-        if (is_file($file)) {
-            @unlink($file);
-        }
+    /**
+     * @return list<string>
+     */
+    private function readItemIds(string $planId): array
+    {
+        $statement = $this->pdo->prepare(
+            'SELECT recipe_id FROM menu_plan_items WHERE plan_id = :plan_id ORDER BY position_index ASC',
+        );
+        $statement->execute(['plan_id' => $planId]);
+
+        return array_map('strval', $statement->fetchAll(PDO::FETCH_COLUMN));
     }
 
     /**
@@ -383,11 +338,9 @@ final class MenuPlanStore
         foreach ($ids as $id) {
             $recipe = $index[$id] ?? null;
 
-            if ($recipe === null) {
-                continue;
+            if ($recipe !== null) {
+                $items[] = $recipe;
             }
-
-            $items[] = $recipe;
         }
 
         return $items;
@@ -422,156 +375,56 @@ final class MenuPlanStore
     }
 
     /**
-     * @return list<array{id: string, name: string, note: string, items: list<string>, createdAt: string, updatedAt: string}>
+     * @return array<string, mixed>|null
      */
-    private function read(string $userId): array
+    private function planForUser(string $userId, string $planId, bool $forUpdate = false): ?array
     {
-        $file = $this->fileFor($userId);
+        $sql = 'SELECT * FROM menu_plans WHERE id = :id AND user_id = :user_id LIMIT 1'
+            . ($forUpdate ? ' FOR UPDATE' : '');
+        $statement = $this->pdo->prepare($sql);
+        $statement->execute(['id' => $planId, 'user_id' => $userId]);
+        $row = $statement->fetch();
 
-        if (!is_file($file)) {
-            return [];
-        }
+        return is_array($row) ? $row : null;
+    }
 
-        $handle = fopen($file, 'rb');
+    private function deleteEmptyPlans(string $userId): int
+    {
+        $statement = $this->pdo->prepare(
+            'DELETE p FROM menu_plans p
+             LEFT JOIN menu_plan_items i ON i.plan_id = p.id
+             WHERE p.user_id = :user_id AND i.plan_id IS NULL',
+        );
+        $statement->execute(['user_id' => $userId]);
 
-        if ($handle === false) {
-            return [];
-        }
-
-        try {
-            flock($handle, LOCK_SH);
-            $raw = stream_get_contents($handle);
-        } finally {
-            flock($handle, LOCK_UN);
-            fclose($handle);
-        }
-
-        if ($raw === false || trim($raw) === '') {
-            return [];
-        }
-
-        try {
-            $data = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
-        } catch (\JsonException) {
-            return [];
-        }
-
-        return $this->normalize(is_array($data['plans'] ?? null) ? $data['plans'] : []);
+        return $statement->rowCount();
     }
 
     /**
-     * @param mixed $plans
-     * @return list<array{id: string, name: string, note: string, items: list<string>, createdAt: string, updatedAt: string}>
+     * @param list<string> $planIds
      */
-    private function normalize(mixed $plans): array
+    private function deletePlansByIds(array $planIds): void
     {
-        if (!is_array($plans)) {
-            return [];
+        if ($planIds === []) {
+            return;
         }
 
-        $result = [];
-        $seen = [];
-
-        foreach ($plans as $plan) {
-            if (!is_array($plan)) {
-                continue;
-            }
-
-            $id = (string) ($plan['id'] ?? '');
-
-            if (preg_match('/^[a-f0-9]{16}$/', $id) !== 1 || isset($seen[$id])) {
-                continue;
-            }
-
-            $seen[$id] = true;
-            $items = [];
-
-            foreach ((array) ($plan['items'] ?? []) as $item) {
-                if (is_string($item) && $item !== '' && !in_array($item, $items, true)) {
-                    $items[] = $item;
-                }
-            }
-
-            $result[] = [
-                'id' => $id,
-                'name' => (string) ($plan['name'] ?? ''),
-                'note' => (string) ($plan['note'] ?? ''),
-                'items' => $items,
-                'createdAt' => (string) ($plan['createdAt'] ?? ''),
-                'updatedAt' => (string) ($plan['updatedAt'] ?? ''),
-            ];
-        }
-
-        return $result;
+        $placeholders = implode(',', array_fill(0, count($planIds), '?'));
+        $statement = $this->pdo->prepare("DELETE FROM menu_plans WHERE id IN ({$placeholders})");
+        $statement->execute(array_values($planIds));
     }
 
     /**
-     * 加锁读改写，避免并发保存互相覆盖。
-     *
-     * @param callable(list<array{id: string, name: string, note: string, items: list<string>, createdAt: string, updatedAt: string}>): list<array{id: string, name: string, note: string, items: list<string>, createdAt: string, updatedAt: string}> $callback
+     * @param array<string, mixed> $params
      */
-    private function mutate(string $userId, callable $callback): void
+    private function scalar(string $sql, array $params = []): mixed
     {
-        $file = $this->fileFor($userId);
-        $directory = dirname($file);
+        $statement = $this->pdo->prepare($sql);
+        $statement->execute($params);
 
-        if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
-            throw new RuntimeException('无法创建菜单目录。');
-        }
-
-        $handle = fopen($file, 'c+b');
-
-        if ($handle === false) {
-            throw new RuntimeException('无法打开菜单文件。');
-        }
-
-        try {
-            if (!flock($handle, LOCK_EX)) {
-                throw new RuntimeException('无法锁定菜单文件。');
-            }
-
-            $raw = stream_get_contents($handle);
-            $plans = [];
-
-            if (is_string($raw) && trim($raw) !== '') {
-                try {
-                    $data = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
-                    $plans = $this->normalize(is_array($data['plans'] ?? null) ? $data['plans'] : []);
-                } catch (\JsonException) {
-                    $plans = [];
-                }
-            }
-
-            $next = $callback($plans);
-
-            $payload = json_encode(
-                [
-                    'userId' => $userId,
-                    'updatedAt' => gmdate(DATE_ATOM),
-                    'plans' => array_values($next),
-                ],
-                JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR,
-            );
-
-            rewind($handle);
-            ftruncate($handle, 0);
-
-            if (fwrite($handle, $payload . self::EOL) === false || !fflush($handle)) {
-                throw new RuntimeException('无法写入菜单文件。');
-            }
-
-            @chmod($file, 0600);
-        } finally {
-            flock($handle, LOCK_UN);
-            fclose($handle);
-        }
+        return $statement->fetchColumn();
     }
 
-    /**
-     * 按「字符」截断，而不是按字节。
-     * 当前环境的 PHP 没有装 mbstring，直接 mb_substr 会致命错误，
-     * 这里用 UTF-8 续接字节的规则兜底，保证不会把汉字切一半。
-     */
     private function truncate(string $value, int $limit): string
     {
         if ($value === '' || $limit <= 0) {
@@ -586,7 +439,6 @@ final class MenuPlanStore
         $bytes = strlen($value);
 
         for ($index = 0; $index < $bytes; $index++) {
-            // 续接字节形如 10xxxxxx，跳过；遇到首字节才计一个字符。
             if ((ord($value[$index]) & 0xC0) === 0x80) {
                 continue;
             }
@@ -601,25 +453,16 @@ final class MenuPlanStore
         return $value;
     }
 
-    private function fileFor(string $userId): string
-    {        if (preg_match('/^[A-Za-z0-9_-]{4,64}$/', $userId) !== 1) {
-            throw new RuntimeException('非法的账号标识。');
-        }
-
-        return rtrim($this->storageDirectory, '/\\') . DIRECTORY_SEPARATOR . $userId . '.json';
+    private static function isoDate(string $value): string
+    {
+        return $value === '' ? '' : str_replace(' ', 'T', $value) . '+00:00';
     }
 }
 
-/**
- * 菜单数量或条目数超出限制。
- */
 final class MenuPlanLimitReached extends RuntimeException
 {
 }
 
-/**
- * 要修改的菜单不存在。
- */
 final class MenuPlanMissing extends RuntimeException
 {
 }

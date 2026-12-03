@@ -186,11 +186,11 @@
 
 ## 存储与安全
 
-- 用户数据：`backend/storage/users/users.json`，文件由 `flock()` 加锁读写。
-- 收藏数据：`backend/storage/favorites/<userId>.json`，同样加锁 + 原子写。
-- 菜单数据：`backend/storage/menus/<userId>.json`，同样加锁 + 原子写。
+- 用户数据：MySQL `users` 表，用户名由唯一索引保证不区分大小写唯一。
+- 收藏数据：MySQL `favorites` 表。
+- 菜单数据：MySQL `menu_plans` 与 `menu_plan_items` 表。
 - Session 文件：`backend/storage/sessions/`。
-- 以上目录均被 Git 忽略，不应把真实账号数据提交到仓库。
+- Session 目录被 Git 忽略，不应把真实账号数据提交到仓库。
 - 密码使用 PHP `password_hash()` 和 `password_verify()`。
-- 当前版本面向比赛演示，尚未加入邮箱验证、找回密码、CSRF Token 和多设备会话管理；账号仍存在 JSON 文件里，等数据库申请下来整体替换 `UserStore` 即可。
+- 当前版本尚未加入邮箱验证、找回密码、CSRF Token 和多设备会话管理；账号与个人资料已经迁移到 MySQL。
 - 角色字段 `role`（`admin` / `user`）随用户对象一起返回，后台据此控制访问。

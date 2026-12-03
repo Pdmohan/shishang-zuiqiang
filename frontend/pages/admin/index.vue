@@ -1,5 +1,5 @@
 <template>
-  <div class="page admin-shell" :data-bs-theme="isDark ? 'dark' : 'light'">
+  <div class="page admin-shell" :data-bs-theme="resolvedTheme">
     <!-- 左侧导航（Tabler 垂直导航） -->
     <aside class="navbar navbar-vertical navbar-expand-lg admin-side" :class="{ 'admin-side-open': sideOpen }">
       <div class="container-fluid">
@@ -41,6 +41,10 @@
             <UIcon name="i-ri-user-3-line" />
             <UIcon name="i-ri-history-line" />
             <UIcon name="i-ri-quill-pen-line" />
+            <UIcon name="i-ri-sun-line" />
+            <UIcon name="i-ri-moon-line" />
+            <UIcon name="i-ri-computer-line" />
+            <UIcon name="i-ri-check-line" />
           </span>
 
           <div v-if="overview" class="admin-side-stats mt-auto">
@@ -69,6 +73,28 @@
           </button>
 
           <div class="navbar-nav flex-row order-md-last ms-auto align-items-center gap-2">
+            <details ref="themeMenu" class="admin-theme-menu">
+              <summary class="btn btn-sm btn-outline-secondary admin-theme-trigger" :aria-label="`外观：${modeLabel}`" :title="`外观：${modeLabel}`">
+                <UIcon :name="isDark ? 'i-ri-moon-line' : 'i-ri-sun-line'" size="17" />
+              </summary>
+
+              <div class="admin-theme-popover">
+                <p class="admin-theme-title">外观</p>
+                <button
+                  v-for="option in themeOptions"
+                  :key="option.value"
+                  type="button"
+                  class="admin-theme-option"
+                  :class="{ active: mode === option.value }"
+                  @click="chooseTheme(option.value)"
+                >
+                  <UIcon :name="option.icon" size="16" />
+                  <span>{{ option.label }}</span>
+                  <UIcon v-if="mode === option.value" name="i-ri-check-line" size="15" class="check" />
+                </button>
+                <p class="admin-theme-hint">{{ modeHint }}</p>
+              </div>
+            </details>
             <a class="btn btn-sm btn-outline-secondary" href="/" target="_blank" rel="noopener">
               <UIcon name="i-ri-external-link-line" size="15" />
               <span>查看前台</span>
@@ -1035,6 +1061,7 @@ import type {
   AdminUserSummary,
 } from '~/composables/useAdminApi'
 import type { AuthUser } from '~/composables/useAuth'
+import type { AdminThemeMode } from '~/composables/useAdminTheme'
 
 type ModuleId = 'overview' | 'recipes' | 'ingredients' | 'users' | 'logs' | 'submissions'
 type AuthState = 'checking' | 'denied' | 'forbidden' | 'ready'
@@ -1061,7 +1088,28 @@ const router = useRouter()
 
 const active = ref<ModuleId>('overview')
 const sideOpen = ref(false)
-const { isDark } = useTheme()
+const { mode, modeLabel, modeHint, resolvedTheme, isDark, setMode } = useAdminTheme()
+const themeMenu = ref<HTMLDetailsElement | null>(null)
+
+const themeOptions: Array<{ value: AdminThemeMode, label: string, icon: string }> = [
+  { value: 'system', label: '跟随系统', icon: 'i-ri-computer-line' },
+  { value: 'light', label: '浅色', icon: 'i-ri-sun-line' },
+  { value: 'dark', label: '深色', icon: 'i-ri-moon-line' },
+]
+
+function chooseTheme(next: AdminThemeMode) {
+  setMode(next)
+  themeMenu.value?.removeAttribute('open')
+}
+
+function closeThemeMenuOnOutsideClick(event: MouseEvent) {
+  if (!themeMenu.value?.open) return
+  if (event.target instanceof Node && themeMenu.value.contains(event.target)) return
+  themeMenu.value.removeAttribute('open')
+}
+
+onMounted(() => document.addEventListener('click', closeThemeMenuOnOutsideClick))
+onBeforeUnmount(() => document.removeEventListener('click', closeThemeMenuOnOutsideClick))
 const authState = ref<AuthState>('checking')
 const toast = ref<{ message: string, type: 'ok' | 'error' } | null>(null)
 
@@ -1914,7 +1962,8 @@ useHead({
   --tblr-primary-rgb: 76, 154, 90;
   --tblr-primary-darken: #439552;
   --tblr-primary-lt: rgba(76, 154, 90, 0.18);
-  --tblr-primary-lt-rgb: 76, 154, 90;
+  /* Tabler 的 bg-primary-lt 走的是 rgb 分量，深色下必须给暗底，否则白字底同色看不清 */
+  --tblr-primary-lt-rgb: 30, 54, 36;
 }
 
 /* 侧栏 */
@@ -2004,6 +2053,14 @@ useHead({
 .admin-side .nav-link-icon { display: inline-flex; flex: none; color: inherit; }
 .admin-side .nav-link-title { flex: 1 1 auto; min-width: 0; }
 .admin-side .badge { font-size: 11px; }
+
+/* 深色下 -lt 徽标的文字提亮，保证数字可读 */
+.admin-shell[data-bs-theme='dark'] .badge.bg-primary-lt { color: #9ad8a6 !important; }
+
+/* Tabler 的 bg-* 只给底色不给文字色，深色下会变成灰字压彩底 */
+.admin-shell .badge.bg-success,
+.admin-shell .badge.bg-danger { color: #ffffff !important; }
+.admin-shell .badge.bg-warning { color: #241a05 !important; }
 
 .admin-side-stats {
   margin: 12px 4px 8px;
@@ -2196,6 +2253,11 @@ useHead({
 .admin-submission-status.pending { background: #fff3e0; color: #a15200; }
 .admin-submission-status.rejected { background: #fdebeb; color: #a52a2a; }
 
+/* 深色下换成半透明底 + 提亮文字，避免出现「白底胶囊」 */
+.admin-shell[data-bs-theme='dark'] .admin-submission-status.approved { background: rgba(47, 179, 68, 0.18); color: #8fd99b; }
+.admin-shell[data-bs-theme='dark'] .admin-submission-status.pending { background: rgba(245, 159, 0, 0.18); color: #f3c179; }
+.admin-shell[data-bs-theme='dark'] .admin-submission-status.rejected { background: rgba(214, 57, 57, 0.2); color: #f08e8e; }
+
 /* 抽屉 */
 .admin-drawer-mask {
   position: fixed;
@@ -2348,6 +2410,87 @@ useHead({
 
 /* 侧栏滚动条（Tabler 默认 scroll，会常显） */
 .admin-side.navbar-vertical { overflow-y: auto !important; }
+
+/* 顶栏外观切换 */
+.admin-theme-menu { position: relative; }
+
+.admin-theme-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.admin-theme-menu > summary::-webkit-details-marker { display: none; }
+
+.admin-theme-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--tblr-secondary);
+}
+
+.admin-theme-trigger:hover,
+.admin-theme-menu[open] .admin-theme-trigger {
+  color: var(--tblr-primary);
+  border-color: var(--tblr-primary);
+}
+
+.admin-theme-popover {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 214px;
+  padding: 8px;
+  border: var(--tblr-border-width) solid var(--tblr-border-color);
+  border-radius: var(--tblr-border-radius-lg);
+  background: var(--tblr-bg-surface);
+  box-shadow: var(--tblr-box-shadow-lg, 0 12px 32px rgba(0, 0, 0, 0.18));
+}
+
+.admin-theme-title {
+  margin: 2px 0 6px;
+  padding: 0 8px;
+  color: var(--tblr-secondary);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-theme-option {
+  display: grid;
+  grid-template-columns: 18px 1fr 18px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--tblr-border-radius);
+  background: transparent;
+  color: var(--tblr-body-color);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-theme-option:hover { background: var(--tblr-bg-surface-secondary); }
+
+.admin-theme-option.active { color: var(--tblr-primary); font-weight: 600; }
+
+.admin-theme-option .check { justify-self: end; }
+
+.admin-theme-hint {
+  margin: 6px 0 2px;
+  padding: 8px 8px 0;
+  border-top: var(--tblr-border-width) solid var(--tblr-border-color);
+  color: var(--tblr-secondary);
+  font-size: 11px;
+  line-height: 1.55;
+}
 
 /* 提示条 */
 .admin-toast {

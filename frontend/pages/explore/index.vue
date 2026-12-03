@@ -92,7 +92,7 @@ const features = [
   {
     to: '/canteens',
     icon: 'i-ri-store-3-line',
-    tone: 'teal',
+    tone: 'sky',
     kicker: 'Campus windows',
     title: '食堂窗口',
     description: '看营业时间、人均预算、排队情况和招牌菜。',
@@ -101,7 +101,7 @@ const features = [
   {
     to: '/meetups',
     icon: 'i-ri-group-line',
-    tone: 'red',
+    tone: 'coral',
     kicker: 'Better together',
     title: '拼饭广场',
     description: '发起或加入一顿饭，和同校同学一起探索新窗口。',
@@ -110,7 +110,7 @@ const features = [
   {
     to: '/submit',
     icon: 'i-ri-quill-pen-line',
-    tone: 'magenta',
+    tone: 'rose',
     kicker: 'Your recipe',
     title: '投稿菜谱',
     description: '把家里的拿手菜写进校园菜谱库，等待后台审核。',
@@ -143,7 +143,7 @@ useHead({ title: '探索 · 食上最强' })
 }
 
 .feature-card {
-  --feature-tone: var(--feature-tone-dark, var(--accent));
+  --feature-tone: var(--tone-mint);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -179,17 +179,13 @@ useHead({ title: '探索 · 食上最强' })
   transform: translateY(-4px);
 }
 
-.feature-mint { --feature-tone-dark: #9fdcae; --feature-tone-light: #347a52; }
-.feature-teal { --feature-tone-dark: #7fd8cb; --feature-tone-light: #176e62; }
-.feature-blue { --feature-tone-dark: #93b1f0; --feature-tone-light: #3a5a9e; }
-.feature-amber { --feature-tone-dark: #e8c66e; --feature-tone-light: #86611c; }
-.feature-red { --feature-tone-dark: #ef8f8f; --feature-tone-light: #a13f3f; }
-.feature-magenta { --feature-tone-dark: #eb8fd6; --feature-tone-light: #9b357f; }
-.feature-violet { --feature-tone-dark: #b49cf0; --feature-tone-light: #6546a4; }
-
-html[data-theme="light"] .feature-card {
-  --feature-tone: var(--feature-tone-light, var(--accent));
-}
+.feature-mint { --feature-tone: var(--tone-mint); }
+.feature-sky { --feature-tone: var(--tone-sky); }
+.feature-blue { --feature-tone: var(--tone-blue); }
+.feature-amber { --feature-tone: var(--tone-amber); }
+.feature-coral { --feature-tone: var(--tone-coral); }
+.feature-rose { --feature-tone: var(--tone-rose); }
+.feature-violet { --feature-tone: var(--tone-violet); }
 
 .feature-icon {
   display: grid;

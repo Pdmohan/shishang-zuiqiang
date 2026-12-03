@@ -743,6 +743,17 @@
                     </div>
 
                     <div class="card-body">
+                      <div v-if="item.recipe.image" class="admin-submission-photo">
+                        <a :href="item.recipe.image" target="_blank" rel="noopener">
+                          <img
+                            :src="thumbUrl(item.recipe.image)"
+                            :alt="`${item.recipe.name} 成品照片`"
+                            loading="lazy"
+                            @error="onImageError"
+                          >
+                        </a>
+                      </div>
+
                       <p class="text-secondary">{{ item.recipe.summary }}</p>
 
                       <dl class="admin-submission-facts">
@@ -2227,6 +2238,25 @@ useHead({
 }
 
 /* 投稿卡片 */
+.admin-submission-photo {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid var(--tblr-border-color);
+  border-radius: 10px;
+  background: var(--tblr-bg-surface-secondary);
+}
+
+.admin-submission-photo a { display: block; }
+
+.admin-submission-photo img {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+.admin-submission-photo img.is-broken { display: none; }
+
 .admin-submission-facts {
   display: flex;
   flex-wrap: wrap;

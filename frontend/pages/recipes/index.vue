@@ -152,12 +152,21 @@
               v-for="(recipe, index) in filteredRecipes"
               :key="recipe.id"
               class="recipe-card reveal"
+              :class="{ 'has-cover': recipe.image }"
               :style="{ '--reveal-delay': `${Math.min(index * 45, 315)}ms` }"
             >
               <NuxtLink
                 :to="`/recipes/${recipe.id}`"
                 class="site-card"
               >
+                <img
+                  v-if="recipe.image"
+                  class="card-cover"
+                  :src="thumbUrl(recipe.image)"
+                  :alt="`${recipe.name} 成品照片`"
+                  loading="lazy"
+                  @error="onImageError"
+                >
                 <span class="card-category">{{ categoryName(recipe.category) }}</span>
                 <h2 class="card-title">{{ recipe.name }}</h2>
                 <p class="card-summary">{{ recipe.summary }}</p>
@@ -195,6 +204,7 @@ interface RecipeSummary {
   servings: number
   taste: string
   summary: string
+  image?: string
 }
 
 interface RecipeList {
@@ -563,6 +573,34 @@ useHead({ title: '菜谱 · 食上最强' })
 
 .recipe-card > .site-card {
   flex: 1;
+}
+
+/* 有成品照片时让封面顶到卡片边缘，内容仍按原内边距排 */
+.recipe-card.has-cover > .site-card {
+  padding-top: 0;
+  overflow: hidden;
+}
+
+.card-cover {
+  display: block;
+  width: calc(100% + 48px);
+  /* preflight 给 img 加了 max-width: 100%，会把负边距撑出去的宽度压回来 */
+  max-width: none;
+  margin: 0 -24px;
+  /* 卡片 16px 圆角 + 1px 边框，封面顶部自己圆角最稳，不依赖父级裁剪 */
+  border-radius: 15px 15px 0 0;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--surface);
+  transition: transform 0.4s ease;
+}
+
+.recipe-card > .site-card:hover .card-cover {
+  transform: scale(1.03);
+}
+
+.card-cover.is-broken {
+  display: none;
 }
 
 .card-category {

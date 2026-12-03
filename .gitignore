@@ -70,7 +70,10 @@ tmp/
 logs/
 
 # Local uploads and generated data
-uploads/
+# 只忽略后端落盘目录，不能写成 uploads/，否则会把前端代理路由
+# frontend/server/routes/uploads/ 一起吞掉
+backend/storage/uploads/
+backend/public/uploads/
 storage/
 data/local/
 

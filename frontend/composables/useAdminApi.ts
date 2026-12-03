@@ -150,6 +150,7 @@ export interface AdminSubmission {
     servings: number
     taste: string
     summary: string
+    image?: string
     ingredients: Array<{ id: string, amount: string, role: string }>
     steps: string[]
     tips: string[]

@@ -9,7 +9,15 @@
       <div v-else-if="!recipe" class="site-state">没有找到这道菜谱。</div>
 
       <article v-else class="reveal">
-        <section class="recipe-hero" :style="heroThemeVars">
+        <section class="recipe-hero" :class="{ 'has-photo': recipe.image }" :style="heroThemeVars">
+          <img
+            v-if="recipe.image"
+            class="hero-cover"
+            :src="recipe.image"
+            alt=""
+            @error="onImageError"
+          >
+          <span v-if="recipe.image" class="hero-cover-tint" aria-hidden="true" />
           <span class="hero-orb hero-orb-one" aria-hidden="true" />
           <span class="hero-orb hero-orb-two" aria-hidden="true" />
           <span class="recipe-hero-shade" />
@@ -383,6 +391,7 @@ interface RecipeDetail {
   steps: string[]
   tips: string[]
   ingredients: RecipeIngredient[]
+  image?: string
 }
 
 interface RecipeResponse {
@@ -703,6 +712,33 @@ useHead({ title: () => `${recipe.value?.name ?? '菜谱'} · 食上最强` })
   opacity: 0.28;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   pointer-events: none;
+}
+
+/* 有成品照片时：照片打底，再压一层品牌绿调，保证标题与元信息始终可读 */
+.hero-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-cover-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(125deg, rgba(20, 26, 17, 0.78) 0%, rgba(46, 62, 34, 0.46) 52%, rgba(96, 118, 60, 0.3) 100%),
+    linear-gradient(0deg, rgba(6, 8, 5, 0.62) 0%, transparent 62%);
+}
+
+.recipe-hero.has-photo {
+  background: #141a11;
+}
+
+.hero-cover.is-broken {
+  display: none;
 }
 
 .hero-orb {

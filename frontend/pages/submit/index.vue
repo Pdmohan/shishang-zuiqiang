@@ -76,6 +76,55 @@
             <div class="form-section">
               <div class="section-head">
                 <div>
+                  <h3>成品照片</h3>
+                  <p>可选，一张就够。支持 JPG / PNG / WebP，不超过 8MB。</p>
+                </div>
+                <button v-if="form.image" type="button" @click="pickPhoto">换一张</button>
+              </div>
+
+              <div
+                v-if="!form.image"
+                class="photo-drop"
+                :class="{ 'is-dragging': dragActive, 'is-busy': uploading }"
+                @click="pickPhoto"
+                @dragover.prevent="dragActive = true"
+                @dragleave.prevent="dragActive = false"
+                @drop.prevent="onDrop"
+              >
+                <template v-if="uploading">
+                  <span class="photo-spin" aria-hidden="true" />
+                  <strong>正在上传…</strong>
+                  <small>图片会自动压缩到 1600 像素以内</small>
+                </template>
+                <template v-else>
+                  <UIcon name="i-ri-image-add-line" size="22" />
+                  <strong>点击选择照片，或直接拖进来</strong>
+                  <small>手机拍的照片会按拍摄方向自动摆正</small>
+                </template>
+              </div>
+
+              <div v-else class="photo-preview">
+                <img :src="form.image" alt="成品照片预览">
+                <div class="photo-meta">
+                  <span>{{ photoMeta }}</span>
+                  <button type="button" @click="removePhoto">移除</button>
+                </div>
+              </div>
+
+              <p v-if="photoError" class="form-error">{{ photoError }}</p>
+
+              <input
+                ref="photoInput"
+                class="photo-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                @change="onPickChange"
+              >
+            </div>
+
+            <div class="form-section">
+              <div class="section-head">
+                <div>
                   <h3>食材 *</h3>
                   <p>至少填写两种，用量可以写“300 克”“2 个”“适量”。</p>
                 </div>
@@ -231,6 +280,17 @@ interface SubmissionResponse {
   data: SubmissionItem[]
 }
 
+interface UploadResponse {
+  status: string
+  data: {
+    url: string
+    thumb: string
+    width: number
+    height: number
+    bytes: number
+  }
+}
+
 const config = useRuntimeConfig()
 const { user, ready: authReady } = useAuth()
 const { openAuthModal } = useAuthModal()
@@ -240,6 +300,13 @@ const formError = ref('')
 const formSuccess = ref('')
 const submissions = ref<SubmissionItem[]>([])
 
+// 配图上传（选图即上传，提交表单时只带回填的地址）
+const photoInput = ref<HTMLInputElement | null>(null)
+const uploading = ref(false)
+const dragActive = ref(false)
+const photoError = ref('')
+const photoMeta = ref('')
+
 const form = reactive({
   name: '',
   category: '',
@@ -248,6 +315,7 @@ const form = reactive({
   servings: 2,
   taste: '',
   summary: '',
+  image: '',
   ingredients: [
     { id: '', amount: '', role: 'main' as 'main' | 'seasoning' },
     { id: '', amount: '', role: 'seasoning' as 'main' | 'seasoning' },
@@ -301,6 +369,64 @@ function addIngredient() {
   form.ingredients.push({ id: '', amount: '', role: 'main' })
 }
 
+function pickPhoto() {
+  if (!uploading.value) photoInput.value?.click()
+}
+
+function onPickChange(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (file) void uploadPhoto(file)
+}
+
+function onDrop(event: DragEvent) {
+  dragActive.value = false
+  const file = event.dataTransfer?.files?.[0]
+  if (file) void uploadPhoto(file)
+}
+
+async function uploadPhoto(file: File) {
+  photoError.value = ''
+
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    photoError.value = '只支持 JPG、PNG、WebP 格式的图片。'
+    return
+  }
+
+  if (file.size > 8 * 1024 * 1024) {
+    photoError.value = '图片超过 8MB，请压缩后再上传。'
+    return
+  }
+
+  uploading.value = true
+
+  try {
+    const body = new FormData()
+    body.append('file', file)
+
+    const response = await $fetch<UploadResponse>(`${config.public.apiBase}/api/upload.php`, {
+      method: 'POST',
+      body,
+      credentials: 'include',
+    })
+
+    form.image = response.data.url
+    photoMeta.value = `${Math.round(response.data.bytes / 1024)} KB · ${response.data.width}×${response.data.height}`
+  } catch (cause) {
+    const message = (cause as { data?: { message?: string } })?.data?.message
+    photoError.value = typeof message === 'string' ? message : '图片上传失败，请重试。'
+  } finally {
+    uploading.value = false
+  }
+}
+
+function removePhoto() {
+  form.image = ''
+  photoMeta.value = ''
+  photoError.value = ''
+}
+
 function statusText(status: SubmissionItem['status']): string {
   if (status === 'approved') return '已收录'
   if (status === 'rejected') return '已退回'
@@ -321,12 +447,15 @@ function resetForm() {
   form.time = 30
   form.servings = 2
   form.difficulty = 'easy'
+  form.image = ''
   form.ingredients = [
     { id: '', amount: '', role: 'main' },
     { id: '', amount: '', role: 'seasoning' },
   ]
   form.steps = ['', '']
   form.tips = ['']
+  photoMeta.value = ''
+  photoError.value = ''
 }
 
 async function submitRecipe() {
@@ -350,6 +479,7 @@ async function submitRecipe() {
         servings: form.servings,
         taste: form.taste,
         summary: form.summary,
+        image: form.image,
         ingredients: form.ingredients,
         steps: form.steps,
         tips: form.tips,
@@ -498,6 +628,107 @@ useHead({ title: '投稿菜谱 · 食上最强' })
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.photo-input {
+  display: none;
+}
+
+.photo-drop {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 22px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.photo-drop:hover,
+.photo-drop.is-dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft, var(--surface-soft));
+  color: var(--accent);
+}
+
+.photo-drop.is-busy {
+  cursor: progress;
+  color: var(--muted);
+}
+
+.photo-drop strong {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.photo-drop small {
+  color: var(--faint);
+  font-size: 9px;
+}
+
+.photo-spin {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: photo-rotate 0.8s linear infinite;
+}
+
+@keyframes photo-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.photo-preview {
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.photo-preview img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  /* 让投稿人看到完整画面，避免误以为上传时被裁过 */
+  object-fit: contain;
+  background: var(--surface-soft);
+}
+
+.photo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.photo-meta span {
+  color: var(--faint);
+  font-size: 9px;
+}
+
+.photo-meta button {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.photo-meta button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .field {

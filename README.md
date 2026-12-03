@@ -92,8 +92,9 @@
 - 后端：PHP 8.2+，Slim 4 路由 + 控制器分层，所有接口统一从 `public/index.php` 进入
 - 账号：PHP Session + JSON 文件用户存储，密码使用 `password_hash` 加密
 - 社区内容：收藏、评价、拼饭、投稿和浏览统计使用带 `flock()` 的 JSON 存储
+- 配图：投稿照片经 `finfo` + `getimagesize` 双重校验后，由 GD 压缩为 1600px 主图与 480px 缩略图，存入 `backend/storage/uploads/YYYY/MM/`，访问地址为 `/uploads/...`
 - 缓存、日志、账号与 Session：开发期写入 `backend/storage/`，运行数据由 Git 忽略
-- 数据库、图片存储与正式部署方式：待团队评审
+- 数据库与正式部署方式：待团队评审
 
 ## 目录结构
 
@@ -109,7 +110,17 @@
 
 ## 本地开发
 
-环境要求：Node.js 20+、npm、PHP 8.2+（需启用 `mbstring` 与 `openssl` 扩展）。后端依赖已随仓库提交在 `backend/vendor/`，本机不需要安装 Composer。
+环境要求：Node.js 20+、npm、PHP 8.2+（需启用 `mbstring`、`openssl`、`fileinfo`、`gd` 扩展）。后端依赖已随仓库提交在 `backend/vendor/`，本机不需要安装 Composer。
+
+`gd` 用于投稿配图的缩放与缩略图生成；同时建议把上传限制调到：
+
+```ini
+file_uploads = On
+upload_max_filesize = 8M
+post_max_size = 12M
+memory_limit = 256M
+max_execution_time = 60
+```
 
 ```bash
 # 前端
@@ -166,6 +177,7 @@ npm run preview
 - [技术结构与本地开发](docs/technical-overview.md)
 - [账号 API](docs/account-api.md)
 - [社区与个性化 API](docs/community-api.md)
+- [投稿配图接口](docs/upload-api.md)
 - [健康饮食规划](docs/health-planning.md)
 - [天气与地区风味](docs/weather-food.md)
 - [后台数据管理](docs/admin-console.md)

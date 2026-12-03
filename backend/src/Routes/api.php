@@ -17,6 +17,7 @@ use App\Http\Controllers\FavoritesController;
 use App\Http\Controllers\FridgeController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\SubmissionController;
+use App\Http\Controllers\UploadController;
 use Slim\App;
 
 return static function (App $app): void {
@@ -50,4 +51,8 @@ return static function (App $app): void {
 
     // 后台：一个地址 + action 参数，与旧接口保持一致
     $app->map(['GET', 'POST'], '/api/admin', [AdminController::class, 'dispatch']);
+
+    // 投稿配图：上传接口需登录；图片本身公开读取
+    $app->post('/api/upload', [UploadController::class, 'store']);
+    $app->get('/uploads/{path:.*}', [UploadController::class, 'show']);
 };

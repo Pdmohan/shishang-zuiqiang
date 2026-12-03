@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Services\FoodRepository;
+use App\Services\UploadService;
 use App\Support\Text;
 
 /**
@@ -213,6 +214,13 @@ final class AdminSupport
             }
         }
 
+        // 配图可能在上传后被清理掉，这种情况只丢图、不阻断收录。
+        $image = trim((string) ($draft['image'] ?? ''));
+
+        if ($image !== '' && (new UploadService())->locate($image) === null) {
+            $image = '';
+        }
+
         return [
             'errors' => $errors,
             'dropped' => $dropped,
@@ -224,6 +232,7 @@ final class AdminSupport
                 'servings' => $servings,
                 'taste' => $taste,
                 'summary' => $summary,
+                'image' => $image,
                 'ingredients' => $ingredients,
                 'steps' => $steps,
                 'tips' => array_slice($tips, 0, 10),

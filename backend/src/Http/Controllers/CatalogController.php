@@ -156,6 +156,7 @@ final class CatalogController
                 'servings' => (int) $recipe['servings'],
                 'taste' => (string) $recipe['taste'],
                 'summary' => (string) $recipe['summary'],
+                'image' => (string) ($recipe['image'] ?? ''),
                 'score' => round($score, 1),
                 'favorites' => $favoriteCount,
                 'reviews' => (int) $review['count'],

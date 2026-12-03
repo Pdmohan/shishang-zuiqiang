@@ -9,6 +9,7 @@ use App\Http\Input;
 use App\Http\Json;
 use App\Services\CommunityStore;
 use App\Services\FoodRepository;
+use App\Services\UploadService;
 use App\Services\UserStore;
 use App\Support\AuthSession;
 use App\Support\Text;
@@ -69,6 +70,16 @@ final class SubmissionController
         $steps = is_array($input['steps'] ?? null) ? array_values($input['steps']) : [];
         $tips = is_array($input['tips'] ?? null) ? array_values($input['tips']) : [];
         $errors = [];
+
+        // 配图只接受本站上传产生的地址：既校验前缀，也确认文件真的存在，
+        // 避免有人把任意外链或伪造路径塞进菜谱数据。
+        $image = trim((string) ($input['image'] ?? ''));
+        $uploads = new UploadService();
+
+        if ($image !== '' && $uploads->locate($image) === null) {
+            $errors['image'] = '图片地址无效，请重新上传。';
+            $image = '';
+        }
 
         if (Text::length($name) < 2 || Text::length($name) > 40) {
             $errors['name'] = '菜名需为 2–40 个字符。';
@@ -165,6 +176,7 @@ final class SubmissionController
                 'servings' => $servings,
                 'taste' => $taste,
                 'summary' => $summary,
+                'image' => $image,
                 'ingredients' => $cleanIngredients,
                 'steps' => $cleanSteps,
                 'tips' => $cleanTips,

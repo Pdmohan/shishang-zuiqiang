@@ -148,7 +148,7 @@ function openRandom() {
 
 .insight-facts span {
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .insight-actions {
@@ -170,7 +170,7 @@ function openRandom() {
   background: var(--gold-soft);
   color: var(--gold);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
@@ -182,7 +182,7 @@ function openRandom() {
 
 .quickest-link {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -199,7 +199,7 @@ function openRandom() {
 .bars-title {
   margin: 0 0 18px;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -214,7 +214,7 @@ function openRandom() {
   gap: 12px;
   margin-bottom: 6px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .bar-label em {

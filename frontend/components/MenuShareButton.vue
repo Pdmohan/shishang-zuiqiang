@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
   margin: 0 0 4px;
   color: var(--accent);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.1em;
 }
@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
 
 .share-brand {
   color: var(--gold);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
 }
 
@@ -280,7 +280,7 @@ onBeforeUnmount(() => {
 .share-card > p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .share-card ol {
@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
 .share-card li span {
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
 }
 
@@ -312,7 +312,7 @@ onBeforeUnmount(() => {
 
 .share-card li em {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -324,7 +324,7 @@ onBeforeUnmount(() => {
   padding-top: 13px;
   border-top: 1px solid var(--line);
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .share-actions {
@@ -345,7 +345,7 @@ onBeforeUnmount(() => {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -364,7 +364,7 @@ onBeforeUnmount(() => {
 .share-message {
   margin: 10px 0 0;
   color: var(--accent);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .share-modal-enter-active,

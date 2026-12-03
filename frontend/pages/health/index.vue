@@ -161,7 +161,7 @@ useHead({ title: '健康饮食 · 食上最强' })
   max-width: 520px;
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -174,7 +174,7 @@ useHead({ title: '健康饮食 · 食上最强' })
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 

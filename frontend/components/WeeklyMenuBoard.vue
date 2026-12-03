@@ -217,7 +217,7 @@ watch(
 .week-no {
   color: var(--faint);
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
   letter-spacing: 0.12em;
 }
@@ -304,7 +304,7 @@ watch(
 .day-button span {
   color: var(--faint);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -316,7 +316,7 @@ watch(
 .day-button small {
   overflow: hidden;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -383,14 +383,14 @@ watch(
   border-radius: 999px;
   background: rgba(8, 9, 7, 0.18);
   color: rgba(255, 255, 255, 0.78);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
 .meal-card small {
   margin-top: 16px;
   color: rgba(255, 255, 255, 0.58);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .meal-card h3 {
@@ -413,7 +413,7 @@ watch(
   margin-top: auto;
   padding-top: 18px;
   color: rgba(255, 255, 255, 0.76);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .week-summary {
@@ -427,7 +427,7 @@ watch(
 
 .summary-label {
   color: var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -445,7 +445,7 @@ watch(
   margin-left: 5px;
   color: var(--faint);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -470,7 +470,7 @@ watch(
   align-items: center;
   gap: 7px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .week-summary li :deep(.iconify) {

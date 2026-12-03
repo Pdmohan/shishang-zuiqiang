@@ -522,7 +522,7 @@ useHead({ title: '菜谱 · 食上最强' })
   padding-top: 16px;
   border-top: 1px solid var(--line);
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 

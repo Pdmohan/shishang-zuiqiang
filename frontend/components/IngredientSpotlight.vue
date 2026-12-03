@@ -143,7 +143,7 @@ watch(
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
@@ -189,14 +189,14 @@ watch(
 
 .season-tag {
   color: var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
 }
 
 .spotlight-item small {
   margin-top: 14px;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .spotlight-item strong {
@@ -210,7 +210,7 @@ watch(
   overflow: hidden;
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -220,7 +220,7 @@ watch(
   margin-top: auto;
   padding-top: 12px;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .spotlight-card-enter-active,

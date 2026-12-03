@@ -245,7 +245,7 @@ watch(myReview, (review: ReviewItem | null) => {
 .review-head p:not(.panel-kicker) {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .review-score {
@@ -273,7 +273,7 @@ watch(myReview, (review: ReviewItem | null) => {
   display: block;
   margin-top: 4px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .review-distribution {
@@ -293,7 +293,7 @@ watch(myReview, (review: ReviewItem | null) => {
   gap: 5px;
   align-items: center;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .distribution-row i {
@@ -336,7 +336,7 @@ watch(myReview, (review: ReviewItem | null) => {
   border: 1px dashed var(--line-strong);
   border-radius: 14px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .review-empty p {
@@ -366,7 +366,7 @@ watch(myReview, (review: ReviewItem | null) => {
 }
 
 .review-user strong {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .review-user span {
@@ -378,13 +378,13 @@ watch(myReview, (review: ReviewItem | null) => {
 .review-user time {
   margin-left: auto;
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .review-item p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -412,7 +412,7 @@ watch(myReview, (review: ReviewItem | null) => {
 
 .form-head small {
   color: var(--gold);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .rating-picker {
@@ -441,7 +441,7 @@ watch(myReview, (review: ReviewItem | null) => {
 .rating-picker > span {
   margin-left: 5px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .review-form-card textarea {
@@ -455,7 +455,7 @@ watch(myReview, (review: ReviewItem | null) => {
   background: var(--surface-soft);
   color: var(--text);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   resize: vertical;
 }
@@ -481,7 +481,7 @@ watch(myReview, (review: ReviewItem | null) => {
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -499,7 +499,7 @@ watch(myReview, (review: ReviewItem | null) => {
 .review-form-card > p {
   margin: 6px 0 12px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -510,7 +510,7 @@ watch(myReview, (review: ReviewItem | null) => {
 .form-error {
   margin: 7px 0 0;
   color: var(--danger);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .review-item-enter-active,

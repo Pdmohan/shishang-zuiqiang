@@ -208,7 +208,7 @@ useHead({ title: '探索 · 食上最强' })
 .feature-card p {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -260,7 +260,7 @@ useHead({ title: '探索 · 食上最强' })
   max-width: 520px;
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -276,7 +276,7 @@ useHead({ title: '探索 · 食上最强' })
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .note-route i {

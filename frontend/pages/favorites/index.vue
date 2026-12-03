@@ -239,7 +239,7 @@ useHead({ title: '我的收藏 · 食上最强' })
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
 }
 

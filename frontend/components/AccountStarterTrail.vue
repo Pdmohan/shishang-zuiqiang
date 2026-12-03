@@ -101,7 +101,7 @@ const steps = [
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: filter 0.2s ease, transform 0.2s ease;
@@ -163,13 +163,13 @@ const steps = [
 .trail-steps p {
   margin: 3px 0 0;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
 .step-status {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
   white-space: nowrap;
 }
 

@@ -76,7 +76,7 @@ const slowCount = computed(() => props.recipes.filter(recipe => recipe.time > 45
 
 .time-pulse-head small {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .time-bars {
@@ -107,7 +107,7 @@ const slowCount = computed(() => props.recipes.filter(recipe => recipe.time > 45
 }
 
 .bar-label {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .bar-track {
@@ -128,7 +128,7 @@ const slowCount = computed(() => props.recipes.filter(recipe => recipe.time > 45
 .time-bar em {
   color: var(--faint);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   text-align: right;
 }
@@ -136,7 +136,7 @@ const slowCount = computed(() => props.recipes.filter(recipe => recipe.time > 45
 .slow-note {
   margin: 9px 0 0;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

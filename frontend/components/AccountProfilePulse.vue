@@ -134,7 +134,7 @@ const topFavoriteCategory = computed(() => {
   display: inline-block;
   margin-top: 9px;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -152,7 +152,7 @@ const topFavoriteCategory = computed(() => {
 
 .pulse-facts span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .pulse-facts strong {

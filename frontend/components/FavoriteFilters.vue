@@ -228,7 +228,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
 .filter-row > span,
 .sort-field > span {
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -246,7 +246,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -294,7 +294,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   background: var(--bg-elevated);
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -377,7 +377,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 

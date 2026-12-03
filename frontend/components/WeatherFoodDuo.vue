@@ -402,7 +402,7 @@ onMounted(() => {
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -432,7 +432,7 @@ onMounted(() => {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .city-search input::placeholder {
@@ -446,7 +446,7 @@ onMounted(() => {
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -463,7 +463,7 @@ onMounted(() => {
   border-radius: 9px;
   background: var(--danger-bg);
   color: var(--danger);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .weather-grid {
@@ -531,7 +531,7 @@ onMounted(() => {
 
 .weather-copy span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .weather-place {
@@ -540,13 +540,13 @@ onMounted(() => {
   gap: 4px;
   margin-left: auto;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   text-align: right;
 }
 
 .weather-place small {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .module-copy {
@@ -556,7 +556,7 @@ onMounted(() => {
 .module-kicker {
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -590,7 +590,7 @@ onMounted(() => {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .picks {
@@ -621,7 +621,7 @@ onMounted(() => {
 .pick-no {
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
 }
 
@@ -638,14 +638,14 @@ onMounted(() => {
   margin-top: 2px;
   overflow: hidden;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .pick-row em {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
   white-space: nowrap;
 }
@@ -662,7 +662,7 @@ onMounted(() => {
   margin-top: auto;
   padding-top: 12px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .weather-module footer button {
@@ -674,7 +674,7 @@ onMounted(() => {
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 

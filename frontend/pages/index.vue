@@ -552,7 +552,7 @@ onMounted(async () => {
 .menu-list h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
 .menu-list p { margin: 0; color: var(--faint); font-size: 12px; }
 .menu-list strong { display: inline-flex; align-items: baseline; gap: 2px; color: var(--accent); font-size: 20px; font-weight: 600; white-space: nowrap; }
-.menu-list strong small { color: var(--faint); font-size: 11px; font-weight: 400; }
+.menu-list strong small { color: var(--faint); font-size: 12px; font-weight: 400; }
 .menu-link:hover h3 { color: var(--accent); }
 .menu-link:hover strong { color: #e3f5a6; }
 .menu-foot { position: relative; margin: 14px 0 0; color: var(--faint); font-size: 12px; letter-spacing: 0.04em; }
@@ -587,7 +587,7 @@ onMounted(async () => {
 .food-tag {
   position: absolute; top: 16px; right: 16px; z-index: 1; padding: 6px 12px; border-radius: 999px;
   background: rgba(11, 12, 10, 0.6); backdrop-filter: blur(8px); border: 1px solid rgba(232, 201, 138, 0.35);
-  color: var(--gold); font-size: 11px; letter-spacing: 0.06em;
+  color: var(--gold); font-size: 12px; letter-spacing: 0.06em;
 }
 .food-body { display: flex; flex-direction: column; flex: 1; padding: 28px 28px 0; }
 .food-no { color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 15px; }
@@ -687,7 +687,7 @@ onMounted(async () => {
   border-radius: 999px;
   background: var(--surface-soft);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .moment-cta {
   display: inline-flex;

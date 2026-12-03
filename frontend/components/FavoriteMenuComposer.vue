@@ -63,10 +63,16 @@
 
         <div class="sheet-foot">
           <span>共 {{ totalTime }} 分钟</span>
-          <button type="button" :disabled="!selected.length" @click="copyMenu">
-            <UIcon :name="copyState === 'done' ? 'i-ri-check-line' : 'i-ri-file-copy-line'" size="13" />
-            {{ copyState === 'done' ? '已复制' : copyState === 'error' ? '复制失败' : '复制菜单' }}
-          </button>
+          <div class="sheet-foot-actions">
+            <button type="button" class="sheet-save" :disabled="!selected.length || saveState === 'saving'" @click="saveMenu">
+              <UIcon :name="saveState === 'done' ? 'i-ri-check-line' : 'i-ri-bookmark-line'" size="13" />
+              {{ saveState === 'saving' ? '保存中…' : saveState === 'done' ? '已保存' : '保存菜单' }}
+            </button>
+            <button type="button" :disabled="!selected.length" @click="copyMenu">
+              <UIcon :name="copyState === 'done' ? 'i-ri-check-line' : 'i-ri-file-copy-line'" size="13" />
+              {{ copyState === 'done' ? '已复制' : copyState === 'error' ? '复制失败' : '复制菜单' }}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -84,6 +90,11 @@ const props = defineProps<{
 const selectedIds = ref<string[]>([])
 const note = ref('')
 const copyState = ref<'idle' | 'done' | 'error'>('idle')
+const saveState = ref<'idle' | 'saving' | 'done'>('idle')
+
+const { save: savePlan, draft, isLoggedIn } = useMenuPlan()
+
+let saveTimer: ReturnType<typeof setTimeout> | undefined
 
 let noteTimer: ReturnType<typeof setTimeout> | undefined
 let copyTimer: ReturnType<typeof setTimeout> | undefined
@@ -185,6 +196,58 @@ async function copyMenu() {
   }, 2200)
 }
 
+async function saveMenu() {
+  if (!selected.value.length) return
+
+  if (!isLoggedIn.value) {
+    showNote('登录后才能把菜单保存到账号里。')
+    return
+  }
+
+  saveState.value = 'saving'
+
+  // 默认名称用浏览器本地时间，避免服务器时区（UTC）和用户看到的差 8 小时。
+  const now = new Date()
+  const stamp = `${now.getMonth() + 1}月${now.getDate()}日 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+
+  const saved = await savePlan({
+    name: `我的菜单 · ${stamp}`,
+    items: selected.value.map((recipe: FavoriteRecipe) => recipe.id),
+  })
+
+  if (!saved) {
+    saveState.value = 'idle'
+    showNote('保存失败，请稍后重试。')
+    return
+  }
+
+  saveState.value = 'done'
+  showNote('已保存到「我的菜单」。')
+
+  if (saveTimer) clearTimeout(saveTimer)
+  saveTimer = setTimeout(() => {
+    saveState.value = 'idle'
+  }, 2200)
+}
+
+// 从「我的菜单」点「载入编排」时，把菜谱送回这里继续编辑。
+watch(
+  () => draft.value.token,
+  () => {
+    const ids = draft.value.ids
+    const valid = new Set(props.favorites.map((recipe: FavoriteRecipe) => recipe.id))
+    const usable = ids.filter((id: string) => valid.has(id))
+
+    if (!usable.length) {
+      showNote('这些菜不在收藏里，没法载入编排。')
+      return
+    }
+
+    selectedIds.value = usable.slice(0, 4)
+    saveState.value = 'idle'
+  },
+)
+
 watch(
   () => props.favorites.map((recipe: FavoriteRecipe) => recipe.id).join('|'),
   () => {
@@ -203,6 +266,7 @@ watch(
 onBeforeUnmount(() => {
   if (noteTimer) clearTimeout(noteTimer)
   if (copyTimer) clearTimeout(copyTimer)
+  if (saveTimer) clearTimeout(saveTimer)
 })
 </script>
 
@@ -451,6 +515,25 @@ onBeforeUnmount(() => {
   padding-top: 14px;
   color: var(--faint);
   font-size: 9px;
+}
+
+.sheet-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 「保存菜单」是这一栏的主操作，用底色和「复制」区分开。 */
+.sheet-foot .sheet-save {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.sheet-foot .sheet-save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .sheet-foot button {

@@ -34,6 +34,7 @@
       <template v-else>
         <FavoriteInsights :favorites="favorites" />
         <FavoriteMenuComposer :favorites="favorites" />
+        <SavedMenus />
         <FavoriteFilters
           v-model:keyword="favoriteKeyword"
           v-model:category="favoriteCategory"

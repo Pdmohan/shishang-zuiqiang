@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__, 2) . '/src/Http/JsonApi.php';
 require_once dirname(__DIR__, 2) . '/src/Services/FoodRepository.php';
 require_once dirname(__DIR__, 2) . '/src/Services/FavoriteStore.php';
+require_once dirname(__DIR__, 2) . '/src/Services/MenuPlanStore.php';
 require_once dirname(__DIR__, 2) . '/src/Services/UserStore.php';
 require_once dirname(__DIR__, 2) . '/src/Support/AuthSession.php';
 require_once dirname(__DIR__, 2) . '/src/Support/LocalLogger.php';
@@ -14,6 +15,7 @@ require_once dirname(__DIR__, 2) . '/src/Support/SessionInspector.php';
 use App\Http\JsonApi;
 use App\Services\FavoriteStore;
 use App\Services\FoodRepository;
+use App\Services\MenuPlanStore;
 use App\Services\UserNameTaken;
 use App\Services\UserNotFound;
 use App\Services\UserStore;
@@ -526,6 +528,7 @@ switch ($action) {
     case 'users':
         $store = new UserStore();
         $favoriteStore = new FavoriteStore();
+        $menuStore = new MenuPlanStore();
         $sessionsDirectory = dirname(__DIR__, 2) . '/storage/sessions';
         $summary = SessionInspector::summary($sessionsDirectory, 30);
         $onlineIds = $summary['onlineUserIds'];
@@ -559,6 +562,7 @@ switch ($action) {
                 'online' => $isOnline,
                 'lastSeenAt' => $lastSeen,
                 'favorites' => $favoriteStore->countFor($account['id']),
+                'menus' => $menuStore->countFor($account['id']),
                 'isSelf' => $account['id'] === $user['id'],
             ];
         }
@@ -680,9 +684,10 @@ switch ($action) {
             JsonApi::send(500, ['status' => 'error', 'message' => '账号服务暂时不可用。']);
         }
 
-        // 账号没了，残留的登录会话与收藏文件要一并清掉。
+        // 账号没了，残留的登录会话、收藏与菜单文件要一并清掉。
         $killed = SessionInspector::destroyForUser(dirname(__DIR__, 2) . '/storage/sessions', $id);
         (new FavoriteStore())->clear($id);
+        (new MenuPlanStore())->clear($id);
         $logger->info('admin_user_delete', ['id' => $id, 'sessions' => $killed, 'operator' => $user['username']]);
 
         JsonApi::send(200, ['status' => 'ok', 'message' => '账号已删除。']);

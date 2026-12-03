@@ -124,10 +124,45 @@
 
 前端行为：未登录时收藏只写 `localStorage`（游客模式）；登录后自动调用 `merge` 把本地收藏并入账号，并以服务端结果为准；退出登录后回到游客自己的本地列表。
 
+## 我的菜单 API
+
+收藏是「存菜」，菜单是「用菜」：把几道菜编成一顿，按账号存下来，下次直接打开。
+同样要求登录，未登录返回 `401`。接口为 `GET|POST /api/menus.php`。
+
+| 操作 | 请求 | 说明 |
+| --- | --- | --- |
+| 列表 | `GET /api/menus.php` | 按更新时间倒序，附带每道菜的展示字段与总耗时 |
+| 保存 | `POST ?action=save` `{"name":"…","note":"…","items":["id1","id2"]}` | 不带 `id` 为新建，返回 `201` |
+| 更新 | `POST ?action=save` `{"id":"…","name":"…","items":[…]}` | id 必须属于当前账号，`createdAt` 保留 |
+| 删除 | `POST ?action=delete` `{"id":"…"}` | 幂等地删掉，重复删返回 `404` |
+
+返回结构：
+
+```json
+{
+  "status": "ok",
+  "data": {
+    "id": "f410e7e0d01c62e0",
+    "name": "周三晚餐",
+    "note": "两个人，快手为主",
+    "items": [{ "id": "gongbao-jiding", "name": "宫保鸡丁", "time": 30, "…": "…" }],
+    "totalTime": 60,
+    "createdAt": "2026-12-03T00:23:48+00:00",
+    "updatedAt": "2026-12-03T00:24:11+00:00"
+  }
+}
+```
+
+- 单账号最多 **50 份**菜单，单份最多 **12 道**菜，超出返回 `409`。
+- 名称为空时由服务端补默认名；名称上限 30 字、备注 200 字，超长返回 `422`。
+- 只存菜谱 id，菜谱修改后菜单列表自动跟随；菜谱被删除后该项自动略过，整份菜单都被删空则不展示。
+- 前端在收藏页的菜单编排器上提供「保存菜单」，保存后可在「我的菜单」里载入回编排器继续改。
+
 ## 存储与安全
 
 - 用户数据：`backend/storage/users/users.json`，文件由 `flock()` 加锁读写。
 - 收藏数据：`backend/storage/favorites/<userId>.json`，同样加锁 + 原子写。
+- 菜单数据：`backend/storage/menus/<userId>.json`，同样加锁 + 原子写。
 - Session 文件：`backend/storage/sessions/`。
 - 以上目录均被 Git 忽略，不应把真实账号数据提交到仓库。
 - 密码使用 PHP `password_hash()` 和 `password_verify()`。

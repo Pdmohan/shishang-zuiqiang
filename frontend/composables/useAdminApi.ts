@@ -75,6 +75,7 @@ export interface AdminUser {
   }
   online: boolean
   lastSeenAt: string | null
+  favorites: number
   isSelf: boolean
 }
 

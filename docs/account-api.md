@@ -82,9 +82,52 @@
 
 清除 Session 和登录 Cookie，返回 `{"status":"ok"}`。
 
+## 收藏 API
+
+收藏按账号保存在服务端，未登录访问一律返回 `401`。接口统一为 `GET|POST /api/favorites.php`，写操作通过 `?action=` 指定。
+
+| 操作 | 请求 | 说明 |
+| --- | --- | --- |
+| 读取 | `GET /api/favorites.php` | 返回当前账号的收藏，按收藏时间倒序 |
+| 加入 | `POST ?action=add` `{"id":"xihongshi-chao-jidan"}` | 重复加入不报错，保持原位置 |
+| 移除 | `POST ?action=remove` `{"id":"..."}` | 幂等；菜谱已删除时也能清理 |
+| 切换 | `POST ?action=toggle` `{"id":"..."}` | 已收藏则移除，否则加入 |
+| 合并 | `POST ?action=merge` `{"ids":["...","..."]}` | 登录时把访客本地收藏并入账号 |
+
+成功统一返回：
+
+```json
+{
+  "status": "ok",
+  "data": [
+    {
+      "id": "xihongshi-chao-jidan",
+      "name": "西红柿炒鸡蛋",
+      "category": "home",
+      "categoryName": "家常热菜",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "酸甜",
+      "summary": "…",
+      "image": null,
+      "addedAt": "2026-12-03T00:05:42+00:00"
+    }
+  ],
+  "count": 1
+}
+```
+
+- 只存「菜谱 id + 收藏时间」，名称、分类等字段在读取时从菜谱目录现取，菜谱改名后收藏列表会同步更新。
+- 加入不存在的菜谱返回 `404`；id 非法返回 `400`；单账号上限 200 条。
+- 读取时自动略过已被删除的菜谱，不会出现点进去 404 的收藏。
+
+前端行为：未登录时收藏只写 `localStorage`（游客模式）；登录后自动调用 `merge` 把本地收藏并入账号，并以服务端结果为准；退出登录后回到游客自己的本地列表。
+
 ## 存储与安全
 
 - 用户数据：`backend/storage/users/users.json`，文件由 `flock()` 加锁读写。
+- 收藏数据：`backend/storage/favorites/<userId>.json`，同样加锁 + 原子写。
 - Session 文件：`backend/storage/sessions/`。
 - 以上目录均被 Git 忽略，不应把真实账号数据提交到仓库。
 - 密码使用 PHP `password_hash()` 和 `password_verify()`。

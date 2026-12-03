@@ -351,6 +351,7 @@
                     <th>状态</th>
                     <th>最近活动</th>
                     <th>加入时间</th>
+                    <th class="num">收藏</th>
                     <th class="num">操作</th>
                   </tr>
                 </thead>
@@ -383,6 +384,9 @@
                       <span v-if="preferenceText(item)" class="admin-user-pref">{{ preferenceText(item) }}</span>
                     </td>
                     <td class="num">
+                      <span :class="item.favorites > 0 ? 'admin-count' : 'admin-count zero'">{{ item.favorites }}</span>
+                    </td>
+                    <td class="num">
                       <div class="admin-row-actions admin-row-actions-wide">
                         <button type="button" class="admin-link" @click="editUser(item)">编辑</button>
                         <span class="admin-row-sep" aria-hidden="true" />
@@ -402,7 +406,7 @@
             </div>
 
             <p class="admin-side-note admin-users-note">
-              收藏数据保存在浏览器的 localStorage 中，后台无法读取，因此这里不展示收藏数。
+              收藏按账号保存在服务端，这里显示的是真实数量；未登录时点的心形只存在本机，登录后会自动合并进账号。
             </p>
           </section>
         </template>
@@ -1714,6 +1718,19 @@ useHead({ title: '内容管理后台 · 食上最强' })
   color: var(--accent);
   font-size: 11px;
 }
+
+.admin-count {
+  display: inline-block;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gold-soft, rgba(232, 168, 95, 0.16));
+  color: var(--gold, #e8a85f);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.admin-count.zero { background: transparent; color: var(--muted); opacity: 0.5; }
 
 .admin-link:disabled { opacity: 0.4; cursor: not-allowed; }
 .admin-link.neutral { color: var(--muted); }

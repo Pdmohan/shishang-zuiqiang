@@ -394,15 +394,23 @@ const route = useRoute()
 const config = useRuntimeConfig()
 const id = computed(() => String(route.params.id))
 
+// 取不到菜谱时不能返回 null：useAsyncData 视 null/undefined 为「没拿到数据」，
+// 会在客户端重复请求，导致服务端渲染「没有找到」而客户端渲染「加载中」，触发水合不一致。
+// 这里返回一个可被 payload 序列化的占位对象，再在 computed 里还原成 null。
+const MISSING = { __missing: true } as unknown as RecipeDetail
 const { data, pending } = await useAsyncData(
   () => `recipe-${id.value}`,
   () => $fetch<RecipeResponse>(`${config.public.apiBase}/api/recipe.php`, { query: { id: id.value } })
     .then(res => res.data)
-    .catch(() => null),
+    .catch(() => MISSING),
+
   { watch: [id] },
 )
 
-const recipe = computed<RecipeDetail | null>(() => data.value ?? null)
+const recipe = computed<RecipeDetail | null>(() => {
+  const value = data.value as RecipeDetail & { __missing?: boolean }
+  return value && !value.__missing ? value : null
+})
 const mainIngredients = computed(() => recipe.value?.ingredients.filter((item: RecipeIngredient) => item.role === 'main') ?? [])
 const seasoningIngredients = computed(() => recipe.value?.ingredients.filter((item: RecipeIngredient) => item.role !== 'main') ?? [])
 const checkedIngredients = ref<string[]>([])

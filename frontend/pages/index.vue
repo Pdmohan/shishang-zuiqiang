@@ -3,7 +3,7 @@
     <SiteHeader />
 
     <main>
-      <div id="top" class="hero-wrap">
+      <div id="top" class="hero-wrap" :style="{ '--hero-image': heroImage }">
         <section class="page-shell hero">
           <div class="hero-copy">
             <p class="eyebrow rise" style="--d: 0ms"><span class="eyebrow-line" />校园美食 · 每日灵感</p>
@@ -86,7 +86,7 @@
             :style="{ '--reveal-delay': `${index * 80}ms` }"
           >
             <div class="food-photo">
-              <img :src="food.image" :alt="food.name" loading="lazy">
+              <img :src="asset(food.image)" :alt="food.name" loading="lazy">
               <span class="food-tag">{{ food.tag }}</span>
             </div>
             <div class="food-body">
@@ -270,6 +270,8 @@ interface MenuRecipe {
 }
 
 const config = useRuntimeConfig()
+const asset = useAssetPath()
+const heroImage = `url('${asset('/images/hero-dining.jpg')}')`
 const apiState = ref<'checking' | 'online' | 'offline'>('checking')
 const apiMessage = computed(() => {
   if (apiState.value === 'online') return '后端 API 已连接'
@@ -495,7 +497,7 @@ onMounted(async () => {
   background:
     radial-gradient(900px 620px at 78% 28%, rgba(213, 237, 139, 0.10), transparent 62%),
     linear-gradient(90deg, #0b0c0a 0%, rgba(11, 12, 10, 0.88) 40%, rgba(11, 12, 10, 0.5) 100%),
-    url('/images/hero-dining.jpg') center 40% / cover no-repeat,
+    var(--hero-image) center 40% / cover no-repeat,
     #0b0c0a;
 }
 .hero-wrap::after {
@@ -831,7 +833,7 @@ onMounted(async () => {
     background:
       radial-gradient(700px 500px at 80% 10%, rgba(213, 237, 139, 0.10), transparent 62%),
       linear-gradient(180deg, rgba(11, 12, 10, 0.55) 0%, rgba(11, 12, 10, 0.92) 70%),
-      url('/images/hero-dining.jpg') center / cover no-repeat,
+      var(--hero-image) center / cover no-repeat,
       #0b0c0a;
   }
   .hero { grid-template-columns: 1fr; gap: 64px; padding: 96px 40px 104px; }

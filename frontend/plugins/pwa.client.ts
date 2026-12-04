@@ -1,8 +1,9 @@
 export default defineNuxtPlugin(() => {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
 
+  const baseURL = useRuntimeConfig().app.baseURL || '/'
   const register = () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    navigator.serviceWorker.register(`${baseURL}sw.js`).catch(() => {
       // 离线缓存失败时不影响在线使用
     })
   }

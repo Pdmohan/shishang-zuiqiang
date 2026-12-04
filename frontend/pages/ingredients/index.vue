@@ -8,7 +8,7 @@
         title="食材"
         lead="选择一种食材，查看它的挑选与储存要点，以及能做出哪些菜。"
         icon="i-ri-leaf-line"
-        :images="['/images/food-chicken.jpg', '/images/food-dessert.jpg', '/images/food-noodle.jpg']"
+        :images="[asset('/images/food-chicken.jpg'), asset('/images/food-dessert.jpg'), asset('/images/food-noodle.jpg')]"
         :stats="heroStats"
       />
 
@@ -197,6 +197,7 @@ interface IngredientResponse {
 
 const route = useRoute()
 const config = useRuntimeConfig()
+const asset = useAssetPath()
 
 const category = ref(typeof route.query.category === 'string' ? route.query.category : '')
 const keyword = ref('')

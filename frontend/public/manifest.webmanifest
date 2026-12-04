@@ -2,14 +2,14 @@
   "name": "食上最强 · 校园美食",
   "short_name": "食上最强",
   "description": "校园菜谱、冰箱模式、一周饭单与拼饭广场",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0b0c0a",
   "theme_color": "#d5ed8b",
   "lang": "zh-CN",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

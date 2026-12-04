@@ -8,7 +8,7 @@
         title="菜谱"
         lead="按家常、荤菜、海鲜、素菜、汤羹等分类收录，每道菜都标注了用到的食材，可以从食材反查能做的菜。"
         icon="i-ri-book-open-line"
-        :images="['/images/food-noodle.jpg', '/images/food-dessert.jpg', '/images/food-chicken.jpg']"
+        :images="[asset('/images/food-noodle.jpg'), asset('/images/food-dessert.jpg'), asset('/images/food-chicken.jpg')]"
         :stats="heroStats"
       >
         <template #actions>
@@ -214,6 +214,7 @@ interface RecipeList {
 }
 
 const config = useRuntimeConfig()
+const asset = useAssetPath()
 const route = useRoute()
 const router = useRouter()
 const category = ref(typeof route.query.category === 'string' ? route.query.category : '')

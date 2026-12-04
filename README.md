@@ -167,6 +167,24 @@ npm run preview
 
 构建产物位于 `frontend/.output/`，已被 Git 忽略。预览时仍需保持 PHP API 运行。
 
+### GitHub Pages 前端部署
+
+`main` 分支更新 `frontend/` 后会自动运行 `.github/workflows/deploy-pages.yml`，把前端静态构建发布到：
+
+```text
+https://pdmohan.github.io/shishang-zuiqiang/
+```
+
+部署使用 `/shishang-zuiqiang/` 作为基础路径，并生成 `404.html` 支持 SPA 内页直达。前端资源会按该路径自动处理，本地开发仍使用根路径 `/`。
+
+GitHub Pages 只能托管静态页面，不包含 PHP 与 MySQL。需要恢复账号、收藏和数据库功能时，在仓库 `Settings → Secrets and variables → Actions → Variables` 添加：
+
+```text
+NUXT_PUBLIC_API_BASE=https://你的后端域名
+```
+
+重新运行 Pages 工作流后，前端会改为直连该 API 地址。
+
 请勿把真实密码、API Key、数据库连接串或其他密钥提交到仓库。
 
 ## 团队协作

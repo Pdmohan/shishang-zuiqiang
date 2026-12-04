@@ -16,7 +16,7 @@
           tabindex="-1"
         >
           <div class="auth-visual" aria-hidden="true">
-            <img src="/images/hero-dining.jpg" alt="">
+            <img :src="asset('/images/hero-dining.jpg')" alt="">
             <span class="auth-visual-shade" />
             <div class="auth-visual-brand">
               <span class="visual-icon">
@@ -207,6 +207,7 @@
 <script setup lang="ts">
 const { isOpen, mode, closeAuthModal } = useAuthModal()
 const { pending, error, login, register, clearError } = useAuth()
+const asset = useAssetPath()
 
 const dialog = ref<HTMLElement | null>(null)
 const firstInput = ref<HTMLInputElement | null>(null)

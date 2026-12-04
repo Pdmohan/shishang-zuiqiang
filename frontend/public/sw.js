@@ -1,6 +1,10 @@
 const CACHE_NAME = 'sszq-shell-v2'
-const APP_SHELL = ['/', '/recipes', '/ingredients', '/explore', '/health', '/manifest.webmanifest', '/icon.svg']
-const SAFE_API = ['/api/recipes.php', '/api/ingredients.php', '/api/canteens.php']
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '')
+const ROOT = `${BASE}/`
+const APP_SHELL = ['', 'recipes', 'ingredients', 'explore', 'health', 'manifest.webmanifest', 'icon.svg']
+  .map(path => `${BASE}/${path}`)
+const SAFE_API = ['recipes.php', 'ingredients.php', 'canteens.php']
+  .map(path => `${BASE}/api/${path}`)
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -39,7 +43,7 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return
+  if (url.pathname.startsWith(`${BASE}/api/`) || url.pathname.startsWith(`${BASE}/admin`)) return
 
   if (request.mode === 'navigate') {
     event.respondWith(
@@ -49,7 +53,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy))
           return response
         })
-        .catch(async () => (await caches.match(request)) || caches.match('/')),
+        .catch(async () => (await caches.match(request)) || caches.match(ROOT)),
     )
     return
   }

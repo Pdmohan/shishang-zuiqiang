@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    namespace 'com.shishang.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.shishang.app'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // 用 debug 签名，方便直接安装测试；正式发布时替换成自己的 keystore
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 不引入 androidx，避免额外依赖下载
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+}

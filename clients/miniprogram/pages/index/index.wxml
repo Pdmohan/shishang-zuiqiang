@@ -1,0 +1,42 @@
+<view class="webview-box" wx:if="{{!showSetup}}">
+  <view wx:if="{{loading}}" class="loading-mask">
+    <view class="loading-dot"></view>
+    <text class="loading-text">正在打开…</text>
+  </view>
+  <web-view
+    wx:if="{{url}}"
+    src="{{url}}"
+    binderror="onWebviewError"
+    bindload="onWebviewLoad"
+  ></web-view>
+</view>
+
+<view class="setup" wx:else>
+  <text class="setup-brand">食上最强</text>
+  <text class="setup-title">先设置一下\n站点地址</text>
+  <text class="setup-desc">
+    小程序用网页容器承载站点。填写你的站点地址后即可进入，设置会保存在本机。
+  </text>
+
+  <view class="setup-field">
+    <text class="setup-label">站点地址</text>
+    <input
+      class="setup-input"
+      type="text"
+      value="{{draftUrl}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="setup-input-ph"
+      bindinput="onInputUrl"
+      confirm-type="done"
+    />
+    <text class="setup-tip">
+      线上发布必须使用 https 域名，并在小程序后台「开发管理 → 服务器域名」里配置。本地调试可在开发者工具中勾选「不校验合法域名」。
+    </text>
+  </view>
+
+  <view wx:if="{{errorMsg}}" class="setup-error">{{errorMsg}}</view>
+
+  <view class="setup-btn" bindtap="onSave">保存并进入</view>
+  <view class="setup-btn-ghost" bindtap="onForceOpen">仍然尝试打开</view>
+  <view wx:if="{{url}}" class="setup-btn-ghost" bindtap="onCloseSetup">返回到当前页面</view>
+</view>

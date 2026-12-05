@@ -82,3 +82,20 @@ data/local/
 backend/storage/*
 !backend/storage/.gitignore
 
+
+# 客户端工程（小程序 / 安卓）
+clients/android/.gradle/
+clients/android/build/
+clients/android/app/build/
+clients/android/local.properties
+clients/android/*.iml
+clients/miniprogram/node_modules/
+clients/miniprogram/.miniprogram/
+*.apk
+*.keystore
+*.jks
+clients/android/dist/
+
+# Gradle wrapper 的 jar 是工程的一部分，必须提交，
+# 否则别人克隆下来 ./gradlew 跑不起来
+!clients/android/gradle/wrapper/gradle-wrapper.jar

@@ -1,0 +1,109 @@
+page {
+  background: #0b1210;
+  color: #e8f5ec;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.setup {
+  min-height: 100vh;
+  padding: 96rpx 56rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.setup-brand {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #c6f26b;
+  letter-spacing: 2rpx;
+}
+
+.setup-title {
+  margin-top: 24rpx;
+  font-size: 56rpx;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f2fbf5;
+}
+
+.setup-desc {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #8fa89a;
+}
+
+.setup-field {
+  margin-top: 56rpx;
+}
+
+.setup-label {
+  font-size: 24rpx;
+  color: #6f8578;
+  letter-spacing: 2rpx;
+  text-transform: uppercase;
+}
+
+.setup-input {
+  margin-top: 16rpx;
+  height: 96rpx;
+  padding: 0 28rpx;
+  border-radius: 20rpx;
+  background: #131f1a;
+  border: 1rpx solid #22322b;
+  color: #e8f5ec;
+  font-size: 30rpx;
+}
+
+.setup-tip {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #6f8578;
+}
+
+.setup-btn {
+  margin-top: 48rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  background: #c6f26b;
+  color: #101a15;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.setup-btn-ghost {
+  margin-top: 24rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  background: transparent;
+  border: 1rpx solid #2c3f36;
+  color: #a9c2b3;
+  font-size: 28rpx;
+}
+
+.setup-error {
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 107, 107, 0.12);
+  border: 1rpx solid rgba(255, 107, 107, 0.3);
+  color: #ffb3b3;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.webview-box {
+  width: 100vw;
+  height: 100vh;
+}
+
+.webview {
+  width: 100%;
+  height: 100%;
+}

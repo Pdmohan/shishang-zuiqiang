@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 碗身 -->
+    <path
+        android:fillColor="#C6F26B"
+        android:pathData="M28,50 L80,50 C80,64.5 68.5,76 54,76 C39.5,76 28,64.5 28,50 Z" />
+    <!-- 碗口 -->
+    <path
+        android:fillColor="#E8FFB0"
+        android:pathData="M26,47 L82,47 C82,50.3 79.5,53 76.4,53 L31.6,53 C28.5,53 26,50.3 26,47 Z" />
+    <!-- 热气 -->
+    <path
+        android:fillColor="#9BC94A"
+        android:pathData="M45,30 C45,34 48,35 48,39 L45,39 C45,35 42,34 42,30 Z" />
+    <path
+        android:fillColor="#9BC94A"
+        android:pathData="M54,26 C54,31 57,32 57,37 L54,37 C54,32 51,31 51,26 Z" />
+    <path
+        android:fillColor="#9BC94A"
+        android:pathData="M63,30 C63,34 66,35 66,39 L63,39 C63,35 60,34 60,30 Z" />
+</vector>

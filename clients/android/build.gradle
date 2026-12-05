@@ -1,0 +1,7 @@
+// Gradle 缓存与 Android 构建缓存全部指向 D 盘，避免占用 C 盘空间
+def cacheRoot = new File('D:/下载/_cache/gradle-home')
+cacheRoot.mkdirs()
+
+gradle.beforeProject { project ->
+    project.layout.buildDirectory.set(new File(project.rootDir, "build/${project.name}"))
+}

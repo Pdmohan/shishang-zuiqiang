@@ -1,0 +1,9 @@
+{
+  "name": "shishang-miniprogram",
+  "version": "1.0.0",
+  "description": "食上最强 微信小程序端（web-view 套壳）",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check.js"
+  }
+}

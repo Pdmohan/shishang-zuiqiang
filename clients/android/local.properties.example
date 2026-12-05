@@ -1,0 +1,3 @@
+# 复制本文件为 local.properties，并改成你自己的 SDK 路径
+# Windows 路径里的反斜杠要写两次，或用正斜杠
+sdk.dir=D:\\Android\\Sdk

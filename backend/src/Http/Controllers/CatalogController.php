@@ -10,6 +10,8 @@ use App\Http\Json;
 use App\Services\CommunityStore;
 use App\Services\FavoriteStore;
 use App\Services\FoodCatalog;
+use App\Services\IngredientNutrition;
+use App\Support\Database;
 use App\Support\JsonFile;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -33,13 +35,24 @@ final class CatalogController
         // 健康检查会被探活脚本与前端频繁调用，不写日志，避免把业务日志淹掉。
         $storage = dirname(__DIR__, 3) . '/storage';
         $writable = is_dir($storage) && is_writable($storage);
+        $databaseReady = false;
+
+        try {
+            Database::connection()->query('SELECT 1');
+            $databaseReady = true;
+        } catch (\Throwable) {
+            $databaseReady = false;
+        }
+
+        $healthy = $writable && $databaseReady;
 
         return Json::ok($response, [
-            'status' => $writable ? 'ok' : 'degraded',
+            'status' => $healthy ? 'ok' : 'degraded',
             'service' => 'shishang-zuiqiang-api',
             'storage' => $writable ? 'writable' : 'unwritable',
+            'database' => $databaseReady ? 'ok' : 'unavailable',
             'timestamp' => gmdate(DATE_ATOM),
-        ], $writable ? 200 : 503);
+        ], $healthy ? 200 : 503);
     }
 
     public function canteens(Request $request, ResponseInterface $response): ResponseInterface
@@ -107,6 +120,27 @@ final class CatalogController
         }
 
         return Json::ok($response, ['status' => 'ok', 'data' => $ingredient]);
+    }
+
+    public function ingredientNutrition(Request $request, ResponseInterface $response): ResponseInterface
+    {
+        $name = Input::query($request, 'name');
+        $code = Input::query($request, 'code');
+
+        if ($name === '' && $code === '') {
+            throw HttpException::badRequest('请提供食材名称或编码。');
+        }
+
+        try {
+            $nutrition = (new IngredientNutrition())->lookup($name, $code);
+        } catch (\Throwable $error) {
+            throw new HttpException(502, $error->getMessage());
+        }
+
+        return Json::ok($response, [
+            'status' => 'ok',
+            'data' => $nutrition,
+        ]);
     }
 
     /** 本周热度榜：收藏 5 分、评价 7 分、评分 2 分、浏览 0.25 分。 */

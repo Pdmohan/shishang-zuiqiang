@@ -83,6 +83,7 @@
 - 做法步骤支持逐项完成、进度记录和全部完成/重置，小贴士使用独立提示卡
 - 菜谱详情使用按菜系生成的沉浸式渐变头图，叠加标题、标签和收藏操作
 - 食材列表支持分类与关键词搜索，并可从食材反查相关菜谱
+- 食材详情接入 UApi 营养详情，展示热量、蛋白质、脂肪、碳水、膳食纤维、钠与健康提示，后端缓存 7 天
 - 首页展示后端 API 连接状态，API 未启动时仍保留静态内容可浏览
 
 ## 技术栈
@@ -212,6 +213,7 @@ NUXT_PUBLIC_API_BASE=https://你的后端域名
 - [客户端（小程序 / APK）](clients/README.md)
 - [健康饮食规划](docs/health-planning.md)
 - [天气与地区风味](docs/weather-food.md)
+- [食材营养详情接口](docs/nutrition-api.md)
 - [后台数据管理](docs/admin-console.md)
 - [团队协作规范](CONTRIBUTING.md)
 

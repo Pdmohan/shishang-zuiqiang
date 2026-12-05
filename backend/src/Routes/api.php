@@ -28,6 +28,7 @@ return static function (App $app): void {
     $app->get('/api/recipe', [CatalogController::class, 'recipe']);
     $app->get('/api/ingredients', [CatalogController::class, 'ingredients']);
     $app->get('/api/ingredient', [CatalogController::class, 'ingredient']);
+    $app->get('/api/ingredient-nutrition', [CatalogController::class, 'ingredientNutrition']);
     $app->get('/api/rankings', [CatalogController::class, 'rankings']);
     $app->get('/api/recipe-batch', [CatalogController::class, 'recipeBatch']);
     $app->get('/api/fridge', [FridgeController::class, 'show']);

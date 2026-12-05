@@ -9,33 +9,39 @@
               ref="searchInput"
               v-model.trim="query"
               type="search"
-              placeholder="搜索页面，快速跳转"
+              placeholder="搜索页面、菜谱或食材"
               @keydown="handleKeydown"
             >
             <kbd>Esc</kbd>
           </label>
 
           <div class="result-scroll" aria-live="polite">
-            <p class="group-label">页面</p>
-            <button
-              v-for="(page, index) in filteredPages"
-              :key="page.to"
-              type="button"
-              class="result-item"
-              :class="{ active: index === activeIndex }"
-              @mouseenter="activeIndex = index"
-              @click="goTo(page.to)"
-            >
-              <span class="result-icon"><UIcon :name="page.icon" size="18" /></span>
-              <span class="result-copy">
-                <strong>{{ page.name }}</strong>
-                <small>{{ page.meta }}</small>
-              </span>
-              <UIcon name="i-ri-arrow-right-up-line" size="15" />
-            </button>
+            <template v-for="group in resultGroups" :key="group.label">
+              <p class="group-label">{{ group.label }}</p>
+              <button
+                v-for="item in group.items"
+                :key="item.to"
+                type="button"
+                class="result-item"
+                :class="{ active: item.index === activeIndex }"
+                @mouseenter="activeIndex = item.index"
+                @click="goTo(item.to)"
+              >
+                <span class="result-icon"><UIcon :name="item.icon" size="18" /></span>
+                <span class="result-copy">
+                  <strong>{{ item.name }}</strong>
+                  <small>{{ item.meta }}</small>
+                </span>
+                <UIcon name="i-ri-arrow-right-up-line" size="15" />
+              </button>
+            </template>
 
-            <div v-if="!filteredPages.length" class="empty-state">
-              <p>没有匹配的页面。</p>
+            <div v-if="catalogLoading && query && !flatResults.length" class="empty-state">
+              <p>正在加载菜谱与食材…</p>
+            </div>
+
+            <div v-else-if="!flatResults.length" class="empty-state">
+              <p>没有匹配的页面、菜谱或食材。</p>
             </div>
           </div>
 
@@ -58,6 +64,35 @@ interface LauncherPage {
   meta: string
 }
 
+interface LauncherRecipe {
+  id: string
+  name: string
+  category: string
+  categoryName: string
+  time: number
+  taste: string
+  summary: string
+}
+
+interface LauncherIngredient {
+  id: string
+  name: string
+  category: string
+  categoryName: string
+  season?: string
+}
+
+interface LauncherItem {
+  to: string
+  icon: string
+  name: string
+  meta: string
+}
+
+interface LauncherResult extends LauncherItem {
+  index: number
+}
+
 const pages: LauncherPage[] = [
   { to: '/', icon: 'i-ri-home-5-line', name: '首页', meta: '今日推荐与饭桌灵感' },
   { to: '/recipes', icon: 'i-ri-book-open-line', name: '菜谱', meta: '搜索、筛选全部菜谱' },
@@ -76,9 +111,14 @@ const pages: LauncherPage[] = [
 const route = useRoute()
 const router = useRouter()
 const { isOpen, close } = useQuickLauncher()
+const { fetchRecipeList, fetchIngredientList } = useCatalogFallback()
+const catalogRecipes = useState<LauncherRecipe[]>('quick-launcher-recipes', () => [])
+const catalogIngredients = useState<LauncherIngredient[]>('quick-launcher-ingredients', () => [])
+const catalogReady = useState('quick-launcher-catalog-ready', () => false)
 const query = ref('')
 const activeIndex = ref(0)
 const searchInput = ref<HTMLInputElement | null>(null)
+const catalogLoading = ref(false)
 
 const filteredPages = computed(() => {
   const word = query.value.toLowerCase()
@@ -86,14 +126,107 @@ const filteredPages = computed(() => {
   return pages.filter(page => `${page.name}${page.meta}`.toLowerCase().includes(word))
 })
 
-watch(filteredPages, () => {
+const recipeResults = computed(() => {
+  const word = query.value.toLowerCase()
+  if (!word) return []
+
+  return catalogRecipes.value
+    .filter(recipe => `${recipe.name}${recipe.taste}${recipe.categoryName}${recipe.summary}`
+      .toLowerCase()
+      .includes(word))
+    .slice(0, 6)
+    .map(recipe => ({
+      to: `/recipes/${recipe.id}`,
+      icon: 'i-ri-restaurant-2-line',
+      name: recipe.name,
+      meta: `${recipe.categoryName} · ${recipe.time} 分钟 · ${recipe.taste}`,
+    }))
+})
+
+const ingredientResults = computed(() => {
+  const word = query.value.toLowerCase()
+  if (!word) return []
+
+  return catalogIngredients.value
+    .filter(ingredient => `${ingredient.name}${ingredient.categoryName}`
+      .toLowerCase()
+      .includes(word))
+    .slice(0, 5)
+    .map(ingredient => ({
+      to: `/ingredients?id=${ingredient.id}`,
+      icon: 'i-ri-seedling-line',
+      name: ingredient.name,
+      meta: `${ingredient.categoryName}${ingredient.season ? ` · ${ingredient.season}` : ''}`,
+    }))
+})
+
+const flatResults = computed<LauncherResult[]>(() => {
+  const groups: Array<{ label: string, items: LauncherItem[] }> = [
+    { label: '页面', items: filteredPages.value },
+    { label: '菜谱', items: recipeResults.value },
+    { label: '食材', items: ingredientResults.value },
+  ].filter(group => group.items.length)
+
+  let index = 0
+  return groups.flatMap(group => group.items.map(item => ({ ...item, index: index++ })))
+})
+
+const resultGroups = computed(() => {
+  const groups: Array<{ label: string, items: LauncherItem[] }> = [
+    { label: '页面', items: filteredPages.value },
+    { label: '菜谱', items: recipeResults.value },
+    { label: '食材', items: ingredientResults.value },
+  ].filter(group => group.items.length)
+
+  let index = 0
+  return groups.map(group => ({
+    ...group,
+    items: group.items.map(item => ({ ...item, index: index++ })),
+  }))
+})
+
+watch(flatResults, () => {
   activeIndex.value = 0
 })
+
+async function ensureCatalog() {
+  if (catalogReady.value || catalogLoading.value) return
+
+  catalogLoading.value = true
+  const [recipeResponse, ingredientResponse] = await Promise.allSettled([
+    fetchRecipeList<{ categories: Array<{ id: string, name: string }>, data: LauncherRecipe[] }>(),
+    fetchIngredientList<{ categories: Array<{ id: string, name: string }>, data: LauncherIngredient[] }>(),
+  ])
+
+  if (recipeResponse.status === 'fulfilled') {
+    const categories = Object.fromEntries(
+      recipeResponse.value.categories.map(category => [category.id, category.name]),
+    )
+    catalogRecipes.value = recipeResponse.value.data.map(recipe => ({
+      ...recipe,
+      categoryName: categories[recipe.category] ?? recipe.category,
+    }))
+  }
+
+  if (ingredientResponse.status === 'fulfilled') {
+    const categories = Object.fromEntries(
+      ingredientResponse.value.categories.map(category => [category.id, category.name]),
+    )
+    catalogIngredients.value = ingredientResponse.value.data.map(ingredient => ({
+      ...ingredient,
+      categoryName: categories[ingredient.category] ?? ingredient.category,
+    }))
+  }
+
+  catalogReady.value = true
+  catalogLoading.value = false
+}
 
 function openLauncher() {
   isOpen.value = true
   query.value = ''
   activeIndex.value = 0
+  void ensureCatalog()
   nextTick(() => searchInput.value?.focus())
 }
 
@@ -103,22 +236,22 @@ function goTo(target: string) {
 }
 
 function handleKeydown(event: KeyboardEvent) {
-  if (!filteredPages.value.length) return
+  if (!flatResults.value.length) return
 
   if (event.key === 'ArrowDown') {
     event.preventDefault()
-    activeIndex.value = (activeIndex.value + 1) % filteredPages.value.length
+    activeIndex.value = (activeIndex.value + 1) % flatResults.value.length
     return
   }
 
   if (event.key === 'ArrowUp') {
     event.preventDefault()
-    activeIndex.value = (activeIndex.value - 1 + filteredPages.value.length) % filteredPages.value.length
+    activeIndex.value = (activeIndex.value - 1 + flatResults.value.length) % flatResults.value.length
     return
   }
 
   if (event.key === 'Enter') {
-    const target = filteredPages.value[activeIndex.value]
+    const target = flatResults.value[activeIndex.value]
     if (target) goTo(target.to)
   }
 }

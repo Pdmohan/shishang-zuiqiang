@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sszq-shell-v2'
+const CACHE_NAME = 'sszq-shell-v3'
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '')
 const ROOT = `${BASE}/`
 const APP_SHELL = ['', 'recipes', 'ingredients', 'explore', 'health', 'manifest.webmanifest', 'icon.svg']

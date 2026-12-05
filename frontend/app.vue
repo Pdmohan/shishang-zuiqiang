@@ -2,6 +2,7 @@
   <UApp>
     <NuxtPage :transition="{ name: 'page', mode: 'out-in' }" />
     <BackToTop />
+    <QuickLauncher />
     <AuthModal />
   </UApp>
 </template>

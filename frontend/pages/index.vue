@@ -207,7 +207,10 @@
           <h2>一个人吃饭？不如找个饭搭子。</h2>
           <p>发布拼饭邀请，和同校同学一起发现新口味。</p>
         </div>
-        <span class="soon-btn" aria-disabled="true">拼饭功能即将开放</span>
+        <NuxtLink to="/meetups" class="soon-btn">
+          <UIcon name="i-ri-group-line" size="16" />
+          进入拼饭广场
+        </NuxtLink>
       </section>
     </main>
 
@@ -779,8 +782,16 @@ onMounted(async () => {
 .community h2 { margin: 16px 0 14px; font-size: clamp(28px, 3vw, 36px); font-weight: 600; letter-spacing: -0.035em; }
 .community-text p:last-child { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
 .soon-btn {
-  flex: 0 0 auto; padding: 16px 28px; border-radius: 999px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 16px 28px; border-radius: 999px; white-space: nowrap; text-decoration: none;
   border: 1px solid rgba(232, 201, 138, 0.4); color: var(--gold); font-size: 14px; letter-spacing: 0.02em;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.soon-btn:hover {
+  border-color: var(--gold);
+  background: rgba(232, 201, 138, 0.08);
+  color: var(--text);
+  transform: translateY(-2px);
 }
 
 /* Footer */

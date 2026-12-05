@@ -4,7 +4,7 @@
 
 ## 健康档案
 
-资料随账号保存在 `backend/storage/users/users.json`，通过 `POST /api/auth/profile.php` 的 `health` 字段更新。
+资料随账号保存在 MySQL `users.health` 字段中，通过 `POST /api/auth/profile.php` 的 `health` 字段更新。
 
 - 身高、体重、年龄用于计算 BMI 和参考能量。
 - 活动量使用久坐、轻度、中等、高强度四档系数。

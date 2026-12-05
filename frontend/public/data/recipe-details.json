@@ -1,0 +1,6317 @@
+{
+  "xihongshi-chao-jidan": {
+    "status": "ok",
+    "data": {
+      "id": "xihongshi-chao-jidan",
+      "name": "西红柿炒鸡蛋",
+      "category": "home",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "酸甜",
+      "summary": "最家常也最百搭的一道菜，番茄的酸甜裹着滑嫩的鸡蛋，拌饭一绝。",
+      "ingredients": [
+        {
+          "id": "fanqie",
+          "name": "番茄",
+          "category": "veg",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "3 个",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鸡蛋打散，加一小撮盐搅匀。",
+        "热锅冷油，倒入蛋液，炒至凝固但仍嫩滑，盛出备用。",
+        "番茄切块，葱切段。锅中留底油，放葱段炒香。",
+        "放入番茄翻炒，出汁后加白糖和少许盐调味。",
+        "倒回鸡蛋，快速翻匀即可出锅。"
+      ],
+      "tips": [
+        "番茄先炒出汁，颜色更红、口感更沙。",
+        "鸡蛋不要炒过老，离火后余温会继续凝固。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "qingjiao-rousi": {
+    "status": "ok",
+    "data": {
+      "id": "qingjiao-rousi",
+      "name": "青椒肉丝",
+      "category": "home",
+      "difficulty": "easy",
+      "time": 20,
+      "servings": 2,
+      "taste": "咸鲜微辣",
+      "summary": "肉丝滑嫩，青椒脆爽，是食堂窗口和家里饭桌都常见的快手菜。",
+      "ingredients": [
+        {
+          "id": "zhulijian",
+          "name": "猪里脊",
+          "category": "meat",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "猪里脊切细丝，加生抽、料酒、淀粉和少许油抓匀，腌 10 分钟。",
+        "青椒切丝，姜切丝。",
+        "热锅下油，肉丝滑炒至变色盛出。",
+        "原锅爆香姜丝，放入青椒丝炒至断生。",
+        "倒回肉丝，加盐和少许生抽，翻炒均匀即可。"
+      ],
+      "tips": [
+        "肉丝用淀粉上浆后再下锅，口感更嫩。",
+        "青椒要大火快炒，保持脆感。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "yuxiang-rousi": {
+    "status": "ok",
+    "data": {
+      "id": "yuxiang-rousi",
+      "name": "鱼香肉丝",
+      "category": "home",
+      "difficulty": "medium",
+      "time": 30,
+      "servings": 2,
+      "taste": "酸甜咸辣",
+      "summary": "没有鱼的鱼香味，靠豆瓣、葱姜蒜与醋糖平衡出的复合滋味。",
+      "ingredients": [
+        {
+          "id": "zhulijian",
+          "name": "猪里脊",
+          "category": "meat",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "muer",
+          "name": "黑木耳",
+          "category": "dry",
+          "amount": "10 克（泡发）",
+          "role": "main"
+        },
+        {
+          "id": "huluobo",
+          "name": "胡萝卜",
+          "category": "veg",
+          "amount": "半根",
+          "role": "main"
+        },
+        {
+          "id": "doubanjiang",
+          "name": "豆瓣酱",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "1 小块",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "2 瓣",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "猪里脊切丝，用生抽、淀粉、少许油腌 10 分钟。",
+        "胡萝卜、木耳切丝，葱姜蒜切末。",
+        "把生抽、白糖、白醋、淀粉和少许水调成料汁。",
+        "热油滑炒肉丝至七成熟盛出，锅中爆香豆瓣、葱姜蒜末。",
+        "放入木耳和胡萝卜丝翻炒，倒入肉丝，淋入料汁快速翻匀。"
+      ],
+      "tips": [
+        "豆瓣要小火炒出红油，香味才够。",
+        "醋和糖的比例决定鱼香感，可以先少放再尝味。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "gongbao-jiding": {
+    "status": "ok",
+    "data": {
+      "id": "gongbao-jiding",
+      "name": "宫保鸡丁",
+      "category": "home",
+      "difficulty": "medium",
+      "time": 30,
+      "servings": 2,
+      "taste": "咸甜微辣",
+      "summary": "干辣椒与花椒的香麻，配上脆香的花生，是经典川菜里最受欢迎的一道。",
+      "ingredients": [
+        {
+          "id": "jixiong",
+          "name": "鸡胸肉",
+          "category": "meat",
+          "amount": "250 克",
+          "role": "main"
+        },
+        {
+          "id": "huasheng",
+          "name": "花生",
+          "category": "dry",
+          "amount": "50 克",
+          "role": "main"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "8 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "1 小把",
+          "role": "seasoning"
+        },
+        {
+          "id": "doubanjiang",
+          "name": "豆瓣酱",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "2 瓣",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鸡胸肉切丁，加生抽、料酒、淀粉抓匀。",
+        "碗中调好糖、醋、生抽和淀粉的料汁。",
+        "花生米放入冷油中小火炸至金黄，捞出沥油。",
+        "锅内留底油，小火炒香花椒和干辣椒，再放入豆瓣、葱姜蒜末。",
+        "下鸡丁大火炒至变色，淋入料汁，最后放花生米翻匀。"
+      ],
+      "tips": [
+        "干辣椒要用小火炒，避免发苦。",
+        "花生最后下锅，才能保持脆感。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "huiguo-rou": {
+    "status": "ok",
+    "data": {
+      "id": "huiguo-rou",
+      "name": "回锅肉",
+      "category": "home",
+      "difficulty": "medium",
+      "time": 45,
+      "servings": 3,
+      "taste": "香辣回甜",
+      "summary": "先煮后炒的五花肉，肥而不腻，甜面酱与豆瓣的香气让它成为川菜里的“国民菜”。",
+      "ingredients": [
+        {
+          "id": "wuhuarou",
+          "name": "五花肉",
+          "category": "meat",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "doubanjiang",
+          "name": "豆瓣酱",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "tianmianjiang",
+          "name": "甜面酱",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "半小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "2 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "五花肉冷水下锅，加葱姜和料酒煮至七成熟，捞出晾凉。",
+        "切成约 3 毫米厚的薄片，青椒切片，葱切段，蒜切片。",
+        "锅中少油，小火慢煸肉片，直到出油、边缘微卷。",
+        "推到一边，下豆瓣和甜面酱炒出红油。",
+        "放入青椒和葱段快炒，加少许生抽、白糖调味即可。"
+      ],
+      "tips": [
+        "肉片要先煸出油，之后再下酱料，避免糊锅。",
+        "煮肉时加少许葱姜和料酒能去腥。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "tangcu-lijiang": {
+    "status": "ok",
+    "data": {
+      "id": "tangcu-lijiang",
+      "name": "糖醋里脊",
+      "category": "home",
+      "difficulty": "medium",
+      "time": 35,
+      "servings": 2,
+      "taste": "酸甜",
+      "summary": "外酥里嫩、酸甜挂汁，适合当作家宴中的一道“开胃主菜”。",
+      "ingredients": [
+        {
+          "id": "zhulijian",
+          "name": "猪里脊",
+          "category": "meat",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "1 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "4 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "fanqiejiang",
+          "name": "番茄酱",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "适量（炸用）",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "猪里脊切条，加盐、蛋液和淀粉拌匀，形成挂糊。",
+        "油温六成热，下肉条炸至金黄，捞出。",
+        "锅中留少许底油，加水、白糖、白醋、番茄酱煮成浓稠的糖醋汁。",
+        "放入炸好的里脊快速翻炒，让每一块都裹上酱汁。"
+      ],
+      "tips": [
+        "复炸一遍会更酥脆，出锅后再裹汁。",
+        "酱汁收得太干会发黏，可以少量加水调整。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "suanla-tudousi": {
+    "status": "ok",
+    "data": {
+      "id": "suanla-tudousi",
+      "name": "酸辣土豆丝",
+      "category": "home",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "酸辣爽脆",
+      "summary": "土豆丝切得细、炒得快，醋的酸味和干辣椒的香辣让人一口接一口。",
+      "ingredients": [
+        {
+          "id": "tudou",
+          "name": "土豆",
+          "category": "veg",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "4 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "土豆切细丝，用清水漂洗两遍去淀粉，沥干。",
+        "青椒切丝，干辣椒剪成段。",
+        "热锅热油，放入干辣椒炒出香味。",
+        "下土豆丝大火翻炒约 1 分钟，加入青椒丝。",
+        "淋入白醋、加盐，快速翻匀即可出锅。"
+      ],
+      "tips": [
+        "土豆丝必须漂洗去淀粉，否则会粘成一团。",
+        "醋最后下，才能保持酸香。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "difan-xian": {
+    "status": "ok",
+    "data": {
+      "id": "difan-xian",
+      "name": "地三鲜",
+      "category": "home",
+      "difficulty": "medium",
+      "time": 30,
+      "servings": 2,
+      "taste": "咸鲜软糯",
+      "summary": "土豆、茄子、青椒三样食材一起炸与炒，是东北家常菜的代表。",
+      "ingredients": [
+        {
+          "id": "tudou",
+          "name": "土豆",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "qiezi",
+          "name": "茄子",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "laochou",
+          "name": "老抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "土豆、茄子切滚刀块，青椒切块。",
+        "土豆块和茄子块分别用油炸或煎至表面金黄。",
+        "锅中留底油，爆香蒜末，放入青椒块炒至断生。",
+        "加入炸好的土豆和茄子，倒入生抽、老抽和白糖。",
+        "加少量水焖煮 2 分钟，用水淀粉勾薄芡即可。"
+      ],
+      "tips": [
+        "茄子吸油多，可以先过一遍油再炒，颜色更亮。",
+        "芡汁要薄，才能把食材的软糯感保留下来。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "mapo-doufu": {
+    "status": "ok",
+    "data": {
+      "id": "mapo-doufu",
+      "name": "麻婆豆腐",
+      "category": "home",
+      "difficulty": "easy",
+      "time": 20,
+      "servings": 2,
+      "taste": "麻辣鲜香",
+      "summary": "嫩滑的豆腐包裹着肉末与红油，麻、辣、烫、香、鲜一次尝够。",
+      "ingredients": [
+        {
+          "id": "doufu",
+          "name": "豆腐",
+          "category": "soy",
+          "amount": "1 盒（约 400 克）",
+          "role": "main"
+        },
+        {
+          "id": "zhulijian",
+          "name": "猪里脊",
+          "category": "meat",
+          "amount": "80 克（肉末）",
+          "role": "main"
+        },
+        {
+          "id": "doubanjiang",
+          "name": "豆瓣酱",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "1 小把（研碎）",
+          "role": "seasoning"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "2 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "2 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 小勺（水淀粉）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "豆腐切 2 厘米方块，放入加了少许盐的开水中焯 1 分钟，沥干。",
+        "锅中下油，炒香肉末至出油变色。",
+        "加入豆瓣、干辣椒、蒜末炒出红油。",
+        "加水煮开，放豆腐小火煮 3 分钟，让味道入味。",
+        "用水淀粉勾芡，撒花椒粉和葱花即可。"
+      ],
+      "tips": [
+        "豆腐焯水后更不易碎，也能去掉豆腥味。",
+        "花椒粉最后撒，麻味更鲜明。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "mu-xu-rou": {
+    "status": "ok",
+    "data": {
+      "id": "mu-xu-rou",
+      "name": "木须肉",
+      "category": "home",
+      "difficulty": "easy",
+      "time": 25,
+      "servings": 2,
+      "taste": "咸鲜",
+      "summary": "鸡蛋、木耳、胡萝卜和肉丝炒在一起，颜色鲜亮，营养均衡。",
+      "ingredients": [
+        {
+          "id": "zhulijian",
+          "name": "猪里脊",
+          "category": "meat",
+          "amount": "150 克",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "3 个",
+          "role": "main"
+        },
+        {
+          "id": "muer",
+          "name": "黑木耳",
+          "category": "dry",
+          "amount": "15 克（泡发）",
+          "role": "main"
+        },
+        {
+          "id": "huluobo",
+          "name": "胡萝卜",
+          "category": "veg",
+          "amount": "半根",
+          "role": "main"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "猪里脊切丝，用生抽和料酒腌 10 分钟。",
+        "鸡蛋打散，热油炒成块盛出。",
+        "胡萝卜、木耳切丝，葱切段。",
+        "锅中炒肉丝至变色，加入木耳和胡萝卜丝翻炒。",
+        "倒入炒好的鸡蛋，加盐和葱段翻匀即可。"
+      ],
+      "tips": [
+        "鸡蛋要炒成小块，才有“木须”的口感。",
+        "木耳泡发后要充分清洗。"
+      ],
+      "categoryName": "家常热菜"
+    }
+  },
+  "luobo-dun-niunan": {
+    "status": "ok",
+    "data": {
+      "id": "luobo-dun-niunan",
+      "name": "萝卜炖牛腩",
+      "category": "meat",
+      "difficulty": "hard",
+      "time": 120,
+      "servings": 4,
+      "taste": "咸鲜软糯",
+      "summary": "牛腩慢炖至软烂入味，白萝卜吸饱汤汁，冬天一锅就能暖透整个宿舍。",
+      "ingredients": [
+        {
+          "id": "niunan",
+          "name": "牛腩",
+          "category": "meat",
+          "amount": "500 克",
+          "role": "main"
+        },
+        {
+          "id": "luobo",
+          "name": "白萝卜",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "main"
+        },
+        {
+          "id": "bajiao",
+          "name": "八角",
+          "category": "dry",
+          "amount": "2 颗",
+          "role": "seasoning"
+        },
+        {
+          "id": "guipi",
+          "name": "桂皮",
+          "category": "dry",
+          "amount": "1 小段",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangye",
+          "name": "香叶",
+          "category": "dry",
+          "amount": "2 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "4 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "1 小块",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "牛腩切块，冷水下锅焯去血沫，捞出洗净。",
+        "锅中少油炒香姜片、葱段和香料，放入牛腩翻炒至表面上色。",
+        "加入料酒、生抽和冰糖，倒入热水没过牛腩，大火烧开后转小火炖 60 分钟。",
+        "白萝卜切块，放入锅中，继续小火炖 30 分钟。",
+        "萝卜变透明、牛腩软烂时加盐调味，大火收汁即可。"
+      ],
+      "tips": [
+        "炖煮时保持微沸，火太大牛腩会变柴。",
+        "萝卜最后放，能保持形状且吸足汤汁。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "hongshao-paigu": {
+    "status": "ok",
+    "data": {
+      "id": "hongshao-paigu",
+      "name": "红烧排骨",
+      "category": "meat",
+      "difficulty": "medium",
+      "time": 60,
+      "servings": 3,
+      "taste": "咸甜浓郁",
+      "summary": "排骨先煎后炖，色泽红亮，收汁后裹满酱香，是家宴必备的硬菜。",
+      "ingredients": [
+        {
+          "id": "paigu",
+          "name": "猪排骨",
+          "category": "meat",
+          "amount": "500 克",
+          "role": "main"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "laochou",
+          "name": "老抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "1 小块",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "bajiao",
+          "name": "八角",
+          "category": "dry",
+          "amount": "1 颗",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "排骨冷水焯去血沫，捞出沥干。",
+        "锅中少油，把排骨煎至两面金黄。",
+        "加葱姜、八角、料酒、生抽、老抽，炒出香味。",
+        "加入没过排骨的热水和冰糖，大火烧开后转小火炖 40 分钟。",
+        "大火收汁至浓稠，表面挂上光泽即可出锅。"
+      ],
+      "tips": [
+        "煎排骨时别急着翻动，等表面定型后会更好看。",
+        "老抽只用少许，主要为了上色。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "kele-jichi": {
+    "status": "ok",
+    "data": {
+      "id": "kele-jichi",
+      "name": "可乐鸡翅",
+      "category": "meat",
+      "difficulty": "easy",
+      "time": 30,
+      "servings": 2,
+      "taste": "甜咸",
+      "summary": "鸡翅煎至金黄后用可乐收汁，甜香入味，老少皆宜。",
+      "ingredients": [
+        {
+          "id": "jichi",
+          "name": "鸡翅",
+          "category": "meat",
+          "amount": "8 只",
+          "role": "main"
+        },
+        {
+          "id": "kele",
+          "name": "可乐",
+          "category": "sweet",
+          "amount": "1 罐（330 毫升）",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鸡翅两面各划两刀，冷水下锅焯 2 分钟，捞出沥干。",
+        "热锅少油，中小火把鸡翅煎至两面金黄。",
+        "加入姜片和料酒炒香，倒入可乐没过鸡翅。",
+        "加入生抽，大火烧开后转中小火煮约 15 分钟。",
+        "开大火收汁，让酱汁裹住鸡翅即可。"
+      ],
+      "tips": [
+        "选用原味可乐，甜度更好控制。",
+        "收汁时一直翻动，避免糊锅。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "huangmen-ji": {
+    "status": "ok",
+    "data": {
+      "id": "huangmen-ji",
+      "name": "黄焖鸡",
+      "category": "meat",
+      "difficulty": "medium",
+      "time": 40,
+      "servings": 2,
+      "taste": "咸鲜微甜",
+      "summary": "鸡腿块与香菇、土豆一起焖煮，汤汁浓稠，是很多人心中的校门口经典。",
+      "ingredients": [
+        {
+          "id": "jitui",
+          "name": "鸡腿",
+          "category": "meat",
+          "amount": "2 只",
+          "role": "main"
+        },
+        {
+          "id": "xianggu",
+          "name": "香菇",
+          "category": "fungi",
+          "amount": "4 朵",
+          "role": "main"
+        },
+        {
+          "id": "tudou",
+          "name": "土豆",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "laochou",
+          "name": "老抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "1 小块",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鸡腿剁成块，冷水焯去血沫；香菇泡软切块，土豆切滚刀块。",
+        "锅中少油，炒香姜葱，放鸡块煸至表面微黄。",
+        "加入料酒、生抽、老抽、冰糖和香菇炒匀。",
+        "加热水没过食材，放入土豆，中小火焖 20 分钟。",
+        "大火收汁，让汤汁浓稠挂在鸡块上即可。"
+      ],
+      "tips": [
+        "焖的时候盖上锅盖，汤汁更容易浓稠。",
+        "土豆最好用面一点的品种，焖后口感绵软。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "sanbei-ji": {
+    "status": "ok",
+    "data": {
+      "id": "sanbei-ji",
+      "name": "三杯鸡",
+      "category": "meat",
+      "difficulty": "medium",
+      "time": 30,
+      "servings": 2,
+      "taste": "咸香回甜",
+      "summary": "一杯酱油、一杯米酒、一杯香油，小火慢收，香气扑鼻。",
+      "ingredients": [
+        {
+          "id": "jitui",
+          "name": "鸡腿",
+          "category": "meat",
+          "amount": "2 只",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "6 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "6 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "4 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "1 小块",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鸡腿切块，姜切片，蒜去皮，干辣椒剪段。",
+        "热锅下油，小火把鸡块煎至金黄。",
+        "加入姜片、蒜瓣、干辣椒炒香。",
+        "加入生抽、料酒、冰糖，盖锅小火焖 10 分钟。",
+        "开盖收汁，最后淋入香油翻匀即可。"
+      ],
+      "tips": [
+        "传统做法用米酒，用料酒也可以，但建议少放盐。",
+        "香油最后淋，香味最足。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "baiqie-ji": {
+    "status": "ok",
+    "data": {
+      "id": "baiqie-ji",
+      "name": "白切鸡",
+      "category": "meat",
+      "difficulty": "medium",
+      "time": 60,
+      "servings": 3,
+      "taste": "清鲜",
+      "summary": "保留鸡肉本味的一道粤式经典，皮滑肉嫩，配姜葱蘸汁最能吃出原味。",
+      "ingredients": [
+        {
+          "id": "jitui",
+          "name": "鸡腿",
+          "category": "meat",
+          "amount": "3 只（或整鸡 1 只）",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "1 大块",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "2 根",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鸡洗净，冷水下锅，加入姜片、葱段和料酒。",
+        "大火烧开后转小火煮 10 分钟，关火焖 20 分钟。",
+        "捞出过冰水，让鸡皮更有弹性。",
+        "蘸汁：姜末、葱末加少许盐，淋热油，再加生抽和香油调匀。",
+        "鸡肉斩块摆盘，配姜葱蘸汁食用。"
+      ],
+      "tips": [
+        "焖鸡的时间要足，鸡肉才能熟透又保持嫩滑。",
+        "过冰水是关键步骤，能让鸡皮紧实有光泽。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "qingjiao-chao-zhugan": {
+    "status": "ok",
+    "data": {
+      "id": "qingjiao-chao-zhugan",
+      "name": "青椒炒猪肝",
+      "category": "meat",
+      "difficulty": "easy",
+      "time": 20,
+      "servings": 2,
+      "taste": "咸鲜",
+      "summary": "猪肝处理干净、快炒断生，既补血又下饭，是最适合学生党的小炒。",
+      "ingredients": [
+        {
+          "id": "zhugan",
+          "name": "猪肝",
+          "category": "meat",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "猪肝切薄片，用清水泡 20 分钟，中途换水两次去除腥味。",
+        "猪肝沥干，加料酒、淀粉抓匀腌 5 分钟。",
+        "青椒切片，姜切丝，葱切段。",
+        "热锅热油，猪肝大火快炒至变色盛出。",
+        "原锅炒青椒和姜葱，倒回猪肝，加盐快速翻炒即可。"
+      ],
+      "tips": [
+        "猪肝炒到刚熟就好，过老会发柴。",
+        "泡猪肝时加少许醋或姜，去腥效果更好。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "lu-zhuti": {
+    "status": "ok",
+    "data": {
+      "id": "lu-zhuti",
+      "name": "卤猪蹄",
+      "category": "meat",
+      "difficulty": "hard",
+      "time": 150,
+      "servings": 4,
+      "taste": "咸香软糯",
+      "summary": "猪蹄用卤汤慢卤至胶质丰满，香料与酱油的味道层层渗透。",
+      "ingredients": [
+        {
+          "id": "zhuti",
+          "name": "猪蹄",
+          "category": "meat",
+          "amount": "2 只",
+          "role": "main"
+        },
+        {
+          "id": "bajiao",
+          "name": "八角",
+          "category": "dry",
+          "amount": "2 颗",
+          "role": "seasoning"
+        },
+        {
+          "id": "guipi",
+          "name": "桂皮",
+          "category": "dry",
+          "amount": "1 小段",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangye",
+          "name": "香叶",
+          "category": "dry",
+          "amount": "2 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "chenpi",
+          "name": "陈皮",
+          "category": "dry",
+          "amount": "半片",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "4 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "laochou",
+          "name": "老抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "2 小块",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "猪蹄刮洗干净，冷水下锅焯 5 分钟，捞出洗去浮沫。",
+        "锅中加水，放入八角、桂皮、香叶、陈皮、姜片、葱段。",
+        "加入生抽、老抽、冰糖和料酒，烧开成卤汤。",
+        "放入猪蹄，小火卤 90 分钟，中途翻动一次。",
+        "关火浸泡 30 分钟入味，切块装盘，淋少许卤汁。"
+      ],
+      "tips": [
+        "卤汤可以冷藏后重复使用，味道会越来越醇厚。",
+        "猪蹄卤好后用冷水浸泡，口感会更劲道。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "ziran-yangrou": {
+    "status": "ok",
+    "data": {
+      "id": "ziran-yangrou",
+      "name": "孜然羊肉",
+      "category": "meat",
+      "difficulty": "easy",
+      "time": 25,
+      "servings": 2,
+      "taste": "咸香微辣",
+      "summary": "孜然与辣椒粉在大火中炒出香气，羊肉嫩、洋葱甜，适合当下酒菜。",
+      "ingredients": [
+        {
+          "id": "yangrou",
+          "name": "羊肉",
+          "category": "meat",
+          "amount": "250 克",
+          "role": "main"
+        },
+        {
+          "id": "yangcong",
+          "name": "洋葱",
+          "category": "veg",
+          "amount": "半个",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "ziran",
+          "name": "孜然",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "lajiaofen",
+          "name": "辣椒粉",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "羊肉切薄片，加生抽、料酒、淀粉抓匀腌 10 分钟。",
+        "洋葱切丝，青椒切块。",
+        "热锅热油，羊肉大火快炒至变色盛出。",
+        "原锅炒洋葱和青椒至微软。",
+        "倒回羊肉，撒孜然和辣椒粉，加盐快速翻炒出香味即可。"
+      ],
+      "tips": [
+        "孜然和辣椒粉最后下，香味更足，不容易焦。",
+        "羊肉大火快炒，锅要烧热。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "gali-jitui": {
+    "status": "ok",
+    "data": {
+      "id": "gali-jitui",
+      "name": "咖喱鸡腿",
+      "category": "meat",
+      "difficulty": "easy",
+      "time": 40,
+      "servings": 3,
+      "taste": "咸香浓郁",
+      "summary": "一块咖喱，一锅浓香。鸡腿、土豆、胡萝卜慢煮至汤汁浓稠，米饭的最佳拍档。",
+      "ingredients": [
+        {
+          "id": "jitui",
+          "name": "鸡腿",
+          "category": "meat",
+          "amount": "3 只",
+          "role": "main"
+        },
+        {
+          "id": "tudou",
+          "name": "土豆",
+          "category": "veg",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "huluobo",
+          "name": "胡萝卜",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "main"
+        },
+        {
+          "id": "yangcong",
+          "name": "洋葱",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "gali",
+          "name": "咖喱块",
+          "category": "season",
+          "amount": "2 块",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鸡腿切块，土豆、胡萝卜切滚刀块，洋葱切块。",
+        "锅中少油，把鸡块煎至两面微黄，盛出。",
+        "炒香洋葱，加入土豆和胡萝卜翻炒 2 分钟。",
+        "放回鸡块，加热水没过食材，中火煮 15 分钟。",
+        "关火放入咖喱块搅化，小火再煮 5 分钟，加生抽和盐调味。"
+      ],
+      "tips": [
+        "咖喱块要关火后放，避免煳底。",
+        "想要更浓稠，可以多煮几分钟，让土豆释放淀粉。"
+      ],
+      "categoryName": "荤菜与炖煮"
+    }
+  },
+  "qingzheng-luyu": {
+    "status": "ok",
+    "data": {
+      "id": "qingzheng-luyu",
+      "name": "清蒸鲈鱼",
+      "category": "seafood",
+      "difficulty": "easy",
+      "time": 25,
+      "servings": 2,
+      "taste": "清鲜",
+      "summary": "最能吃出鱼肉本味的做法，蒸锅出鲜，淋上热油和豉油就是宴客的门面。",
+      "ingredients": [
+        {
+          "id": "luyu",
+          "name": "鲈鱼",
+          "category": "seafood",
+          "amount": "1 条（约 600 克）",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "4 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "2 根",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鱼去鳞去内脏洗净，两面各划几刀，抹少许盐和料酒腌 10 分钟。",
+        "盘底铺姜片、葱段，把鱼放在上面。",
+        "水开后上锅，大火蒸 8 分钟，关火焖 2 分钟。",
+        "倒掉盘中腥水，撒上葱丝、姜丝。",
+        "烧热油淋在鱼身上，再浇生抽即可。"
+      ],
+      "tips": [
+        "蒸的时间依鱼的大小调整，以筷子能轻松插入为准。",
+        "倒掉蒸出的腥水再调味，鱼肉更鲜。"
+      ],
+      "categoryName": "海鲜水产"
+    }
+  },
+  "shuizhu-caoyu": {
+    "status": "ok",
+    "data": {
+      "id": "shuizhu-caoyu",
+      "name": "水煮草鱼",
+      "category": "seafood",
+      "difficulty": "medium",
+      "time": 40,
+      "servings": 3,
+      "taste": "麻辣鲜香",
+      "summary": "鱼片嫩滑，汤底红亮，豆芽垫底，花椒和辣椒的香麻让人停不下筷子。",
+      "ingredients": [
+        {
+          "id": "caoyu",
+          "name": "草鱼",
+          "category": "seafood",
+          "amount": "1 条（约 800 克）",
+          "role": "main"
+        },
+        {
+          "id": "douya",
+          "name": "豆芽",
+          "category": "veg",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "15 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "1 大把",
+          "role": "seasoning"
+        },
+        {
+          "id": "doubanjiang",
+          "name": "豆瓣酱",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 小勺（腌鱼用）",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "草鱼取两片净肉，切薄片，加盐、料酒、淀粉和蛋清抓匀腌 15 分钟。",
+        "鱼骨和剩余部分用于熬汤，豆芽铺入碗底。",
+        "锅中热油，小火炒香豆瓣、姜蒜，加水煮开后去渣。",
+        "汤汁煮开后，放入鱼片滑熟，倒在豆芽上。",
+        "另起油锅，炒香干辣椒和花椒，淋在鱼片上即可。"
+      ],
+      "tips": [
+        "鱼片要用薄片，烫的时间短才能嫩。",
+        "油要够多，才能让麻辣香味均匀。"
+      ],
+      "categoryName": "海鲜水产"
+    }
+  },
+  "suancai-yu": {
+    "status": "ok",
+    "data": {
+      "id": "suancai-yu",
+      "name": "酸菜鱼",
+      "category": "seafood",
+      "difficulty": "medium",
+      "time": 40,
+      "servings": 3,
+      "taste": "酸辣鲜嫩",
+      "summary": "酸菜的爽口与鱼片的嫩滑相得益彰，汤色乳白，是川味家常的代表。",
+      "ingredients": [
+        {
+          "id": "caoyu",
+          "name": "草鱼",
+          "category": "seafood",
+          "amount": "1 条（约 800 克）",
+          "role": "main"
+        },
+        {
+          "id": "suancai",
+          "name": "酸菜",
+          "category": "veg",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "10 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "1 小把",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鱼片取肉切片，加盐、料酒、淀粉和蛋清腌 15 分钟。",
+        "酸菜切丝，冲洗去掉多余盐分，挤干水分。",
+        "锅中热油，爆香姜蒜、酸菜和干辣椒，加水煮开。",
+        "加白醋调味，放入鱼片滑熟。",
+        "撒花椒，淋热油即可。"
+      ],
+      "tips": [
+        "酸菜要先炒香，汤汁才会更醇厚。",
+        "鱼片在汤中不要久煮，断生即可。"
+      ],
+      "categoryName": "海鲜水产"
+    }
+  },
+  "suan-fensi-xia": {
+    "status": "ok",
+    "data": {
+      "id": "suan-fensi-xia",
+      "name": "蒜蓉粉丝蒸虾",
+      "category": "seafood",
+      "difficulty": "easy",
+      "time": 20,
+      "servings": 2,
+      "taste": "鲜咸",
+      "summary": "粉丝吸饱虾汁和蒜香，蒸好直接端上桌，适合懒人版的海鲜。",
+      "ingredients": [
+        {
+          "id": "xia",
+          "name": "虾",
+          "category": "seafood",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "fensi",
+          "name": "粉丝",
+          "category": "grain",
+          "amount": "1 小把",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "5 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "粉丝泡软，铺在盘底。",
+        "虾剪去虾须和虾枪，挑去虾线，摆在粉丝上。",
+        "蒜末爆香后淋在虾身上，撒少许盐。",
+        "水开后上锅，大火蒸 5–6 分钟，至虾身变红。",
+        "撒葱花，淋热油和生抽即可。"
+      ],
+      "tips": [
+        "蒸虾时间不宜过长，否则肉质会发柴。",
+        "蒜末用热油炝香，香味会更浓。"
+      ],
+      "categoryName": "海鲜水产"
+    }
+  },
+  "jiaoyan-xia": {
+    "status": "ok",
+    "data": {
+      "id": "jiaoyan-xia",
+      "name": "椒盐虾",
+      "category": "seafood",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "咸香微辣",
+      "summary": "外壳酥脆、肉质鲜嫩，椒盐的咸香配上干辣椒，是街边小吃的家里版。",
+      "ingredients": [
+        {
+          "id": "xia",
+          "name": "虾",
+          "category": "seafood",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "1 小把",
+          "role": "seasoning"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "5 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "适量（炸用）",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "虾去虾线，剪去虾须和虾脚，用料酒和少许盐腌 5 分钟。",
+        "虾裹上薄薄一层淀粉，沥去多余粉。",
+        "油温六成热，炸虾至外壳金黄酥脆，捞出沥油。",
+        "锅中留少许油，炒香花椒和干辣椒，放入少许盐。",
+        "倒入炸好的虾翻炒，让椒盐均匀裹上即可。"
+      ],
+      "tips": [
+        "虾要先沥干水分，油炸时才不会溅油。",
+        "炒椒盐时火不要太大，避免焦糊。"
+      ],
+      "categoryName": "海鲜水产"
+    }
+  },
+  "ganbian-youyu": {
+    "status": "ok",
+    "data": {
+      "id": "ganbian-youyu",
+      "name": "干煸鱿鱼",
+      "category": "seafood",
+      "difficulty": "medium",
+      "time": 25,
+      "servings": 2,
+      "taste": "麻辣香脆",
+      "summary": "鱿鱼干煸到边缘微卷，香脆有嚼劲，配上青椒与花椒，越嚼越香。",
+      "ingredients": [
+        {
+          "id": "youyu",
+          "name": "鱿鱼",
+          "category": "seafood",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "6 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "1 小把",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "4 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鱿鱼清洗干净，剞上斜纹刀花，切成条。",
+        "开水中焯烫 30 秒，捞出沥干水分。",
+        "锅中热油，小火慢煸鱿鱼至水分收干、表面卷曲。",
+        "加入姜蒜、干辣椒和花椒炒香，放青椒丝。",
+        "加入生抽、白糖、盐和料酒，大火翻炒出香味即可。"
+      ],
+      "tips": [
+        "焯水要快，否则鱿鱼会变韧。",
+        "煸的过程要有耐心，水分收干才香脆。"
+      ],
+      "categoryName": "海鲜水产"
+    }
+  },
+  "suan-kao-shanbei": {
+    "status": "ok",
+    "data": {
+      "id": "suan-kao-shanbei",
+      "name": "蒜蓉烤扇贝",
+      "category": "seafood",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "鲜香蒜味",
+      "summary": "扇贝铺满蒜蓉与葱花，烤至冒泡，是最适合夜宵的一道海鲜。",
+      "ingredients": [
+        {
+          "id": "shanbei",
+          "name": "扇贝",
+          "category": "seafood",
+          "amount": "8 只",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "6 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "扇贝洗净，撬开壳，去掉内脏和腮，保留贝肉和贝壳。",
+        "蒜剁成蓉，加少许油、盐和生抽调成蒜蓉。",
+        "把蒜蓉均匀铺在扇贝肉上，撒葱花。",
+        "烤箱预热 200 摄氏度，烤 8–10 分钟，直到蒜蓉微焦冒泡。",
+        "出炉趁热食用。"
+      ],
+      "tips": [
+        "扇贝要选壳闭合紧的，新鲜度更好。",
+        "蒜蓉要铺得均匀，避免烤焦。"
+      ],
+      "categoryName": "海鲜水产"
+    }
+  },
+  "geli-chao-niangao": {
+    "status": "ok",
+    "data": {
+      "id": "geli-chao-niangao",
+      "name": "蛤蜊炒年糕",
+      "category": "seafood",
+      "difficulty": "easy",
+      "time": 20,
+      "servings": 2,
+      "taste": "鲜咸",
+      "summary": "年糕吸饱了蛤蜊的鲜汁，口感软糯，是上海人最爱的家常小炒。",
+      "ingredients": [
+        {
+          "id": "geli",
+          "name": "蛤蜊",
+          "category": "seafood",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "niangao",
+          "name": "年糕",
+          "category": "grain",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "4 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "蛤蜊用盐水浸泡 2 小时吐沙，冲洗干净。",
+        "年糕切片，用冷水泡软；青椒切丝，蒜切末。",
+        "热油爆香蒜末，放入年糕小火炒至软化。",
+        "放入蛤蜊，加少量水，盖锅煮至蛤蜊全部张开。",
+        "加入青椒丝、生抽和料酒，翻匀后即可出锅。"
+      ],
+      "tips": [
+        "不开口的蛤蜊要丢掉，以免影响口感。",
+        "年糕要泡软再炒，避免粘锅。"
+      ],
+      "categoryName": "海鲜水产"
+    }
+  },
+  "hongshao-daiyu": {
+    "status": "ok",
+    "data": {
+      "id": "hongshao-daiyu",
+      "name": "红烧带鱼",
+      "category": "seafood",
+      "difficulty": "medium",
+      "time": 35,
+      "servings": 2,
+      "taste": "咸甜微酸",
+      "summary": "带鱼煎至金黄后红烧入味，骨刺少、肉质嫩，是食堂与家庭的常青菜。",
+      "ingredients": [
+        {
+          "id": "daiyu",
+          "name": "带鱼",
+          "category": "seafood",
+          "amount": "2 段（约 400 克）",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "laochou",
+          "name": "老抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "带鱼去除头尾和内脏，切成段，抹少许盐和料酒腌 10 分钟。",
+        "平底锅热油，小火把带鱼煎至两面金黄。",
+        "加入姜片、蒜末炒香，倒入生抽、老抽、白糖和少量水。",
+        "中小火焖煮 8 分钟，让汤汁渗入鱼肉。",
+        "大火收汁，淋少许白醋提味即可。"
+      ],
+      "tips": [
+        "煎带鱼时火候要小，否则容易粘锅碎皮。",
+        "白醋出锅前放，能去腥并提鲜。"
+      ],
+      "categoryName": "海鲜水产"
+    }
+  },
+  "suan-chao-xilanhua": {
+    "status": "ok",
+    "data": {
+      "id": "suan-chao-xilanhua",
+      "name": "蒜蓉西兰花",
+      "category": "veg",
+      "difficulty": "easy",
+      "time": 10,
+      "servings": 2,
+      "taste": "清爽咸鲜",
+      "summary": "焯水后快炒，颜色翠绿、口感脆嫩，是最好做又最百搭的一道素菜。",
+      "ingredients": [
+        {
+          "id": "xilanhua",
+          "name": "西兰花",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "4 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "haoyou",
+          "name": "蚝油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "西兰花掰成小朵，用清水冲洗。",
+        "水中加盐和少许油，西兰花焯水 1 分钟，捞出沥干。",
+        "热锅热油，爆香蒜末。",
+        "放入西兰花大火翻炒 1 分钟。",
+        "加入盐和蚝油调味，炒匀即可。"
+      ],
+      "tips": [
+        "焯水时加少许油，西兰花颜色更亮。",
+        "蒜末不要炒焦，否则会发苦。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "cu-liu-baicai": {
+    "status": "ok",
+    "data": {
+      "id": "cu-liu-baicai",
+      "name": "醋溜白菜",
+      "category": "veg",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "酸甜",
+      "summary": "白菜炒至软嫩，醋香扑鼻，是北方餐桌上最家常的一道素菜。",
+      "ingredients": [
+        {
+          "id": "baicai",
+          "name": "白菜",
+          "category": "veg",
+          "amount": "半颗",
+          "role": "main"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "2 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "白菜梗和叶分开，梗切条，叶切片。",
+        "热锅热油，放干辣椒和蒜末炒香。",
+        "先下白菜梗大火翻炒 1 分钟，再放菜叶。",
+        "加入白醋、白糖和盐，中火翻炒至菜叶软化。",
+        "大火收干多余汤汁，出锅即可。"
+      ],
+      "tips": [
+        "醋最好在菜快熟时下，酸香更明显。",
+        "白菜梗先下锅，口感更有层次。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "qingchao-bocai": {
+    "status": "ok",
+    "data": {
+      "id": "qingchao-bocai",
+      "name": "清炒菠菜",
+      "category": "veg",
+      "difficulty": "easy",
+      "time": 8,
+      "servings": 2,
+      "taste": "清鲜",
+      "summary": "大火快炒保住菠菜的翠绿与清甜，三五分钟就能出锅。",
+      "ingredients": [
+        {
+          "id": "bocai",
+          "name": "菠菜",
+          "category": "veg",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "2 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "菠菜去根，择洗干净，切成段。",
+        "热锅热油，爆香蒜末。",
+        "放入菠菜大火快速翻炒。",
+        "菠菜变软后加盐调味，炒匀出锅。"
+      ],
+      "tips": [
+        "菠菜不宜久炒，颜色会变暗、口感发烂。",
+        "焯水可以去掉草酸，口感更好。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "ganbian-sijidou": {
+    "status": "ok",
+    "data": {
+      "id": "ganbian-sijidou",
+      "name": "干煸四季豆",
+      "category": "veg",
+      "difficulty": "medium",
+      "time": 25,
+      "servings": 2,
+      "taste": "咸香微辣",
+      "summary": "四季豆煸至表皮起皱、略带焦香，配上肉末，香而不油。",
+      "ingredients": [
+        {
+          "id": "sijidou",
+          "name": "四季豆",
+          "category": "veg",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "zhulijian",
+          "name": "猪里脊",
+          "category": "meat",
+          "amount": "50 克（肉末）",
+          "role": "main"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "5 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "1 小把",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "四季豆去筋，掰成段，洗净沥干。",
+        "锅中多放油，小火慢煸四季豆至表皮起皱、颜色发暗。",
+        "盛出多余油，留底油炒香肉末。",
+        "加入干辣椒、花椒和蒜末炒香。",
+        "倒回四季豆，加生抽和盐翻炒均匀即可。"
+      ],
+      "tips": [
+        "四季豆必须充分煸熟，生豆角含有皂素，不可食用。",
+        "煸的时候要耐心，表面起皱才香。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "suanla-oupian": {
+    "status": "ok",
+    "data": {
+      "id": "suanla-oupian",
+      "name": "酸辣藕片",
+      "category": "veg",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "酸辣爽脆",
+      "summary": "藕片脆嫩爽口，花椒与干辣椒的香辣搭配白醋的酸，开胃又解馋。",
+      "ingredients": [
+        {
+          "id": "lianou",
+          "name": "莲藕",
+          "category": "veg",
+          "amount": "1 节（约 300 克）",
+          "role": "main"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "4 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "1 小把",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "莲藕去皮切薄片，立即放入加了少许白醋的清水中浸泡防氧化。",
+        "开水中加少许醋和盐，藕片焯水 1 分钟，捞出过凉。",
+        "热锅热油，炒香花椒和干辣椒。",
+        "放入藕片快速翻炒 1 分钟。",
+        "加白醋、白糖和盐调味，炒匀即可。"
+      ],
+      "tips": [
+        "藕片切好后泡醋水，颜色不会发黑。",
+        "焯水时间不要太长，保持脆感。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "chao-shengcai-haoyou": {
+    "status": "ok",
+    "data": {
+      "id": "chao-shengcai-haoyou",
+      "name": "蚝油生菜",
+      "category": "veg",
+      "difficulty": "easy",
+      "time": 8,
+      "servings": 2,
+      "taste": "鲜咸",
+      "summary": "生菜大火炒至刚断生，蚝油的鲜味包裹着脆嫩的菜叶，快速又清爽。",
+      "ingredients": [
+        {
+          "id": "shengcai",
+          "name": "生菜",
+          "category": "veg",
+          "amount": "1 颗",
+          "role": "main"
+        },
+        {
+          "id": "haoyou",
+          "name": "蚝油",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "生菜撕成大片，洗净沥干。",
+        "热锅热油，爆香蒜末。",
+        "放入生菜大火快炒 30 秒。",
+        "加入蚝油和少许盐，迅速翻匀出锅。"
+      ],
+      "tips": [
+        "生菜容易出水，要用大火快炒，保持脆感。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "xianggu-chao-baicai": {
+    "status": "ok",
+    "data": {
+      "id": "xianggu-chao-baicai",
+      "name": "香菇炒白菜",
+      "category": "veg",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "鲜咸",
+      "summary": "香菇的鲜香渗进白菜里，简单几步就能做出一盘有滋味的素菜。",
+      "ingredients": [
+        {
+          "id": "baicai",
+          "name": "白菜",
+          "category": "veg",
+          "amount": "半颗",
+          "role": "main"
+        },
+        {
+          "id": "xianggu",
+          "name": "香菇",
+          "category": "fungi",
+          "amount": "4 朵",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "haoyou",
+          "name": "蚝油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "香菇泡发后去蒂切片，泡香菇的水留用。",
+        "白菜切块，蒜切末。",
+        "热锅热油，炒香蒜末和香菇片。",
+        "加入白菜翻炒，倒入少许香菇水焖 2 分钟。",
+        "加盐和蚝油调味，大火收汁即可。"
+      ],
+      "tips": [
+        "香菇水很鲜，比清水更能提味。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "chao-sigua": {
+    "status": "ok",
+    "data": {
+      "id": "chao-sigua",
+      "name": "蒜蓉炒丝瓜",
+      "category": "veg",
+      "difficulty": "easy",
+      "time": 10,
+      "servings": 2,
+      "taste": "清鲜",
+      "summary": "丝瓜炒至翠绿软嫩，蒜香清爽，夏天吃一盘很解暑。",
+      "ingredients": [
+        {
+          "id": "sigua",
+          "name": "丝瓜",
+          "category": "veg",
+          "amount": "2 根",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "4 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "丝瓜去皮切滚刀块或片。",
+        "热锅热油，爆香蒜末。",
+        "放入丝瓜大火快炒 2 分钟，至颜色变得翠绿。",
+        "加入盐和生抽调味，炒匀出锅。"
+      ],
+      "tips": [
+        "丝瓜出汁快，可以用大火快炒，减少出水。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "xihulu-chao-jidan": {
+    "status": "ok",
+    "data": {
+      "id": "xihulu-chao-jidan",
+      "name": "西葫芦炒鸡蛋",
+      "category": "veg",
+      "difficulty": "easy",
+      "time": 12,
+      "servings": 2,
+      "taste": "咸鲜",
+      "summary": "西葫芦的清甜与鸡蛋的香滑搭配得很好，清淡又有营养。",
+      "ingredients": [
+        {
+          "id": "xihulu",
+          "name": "西葫芦",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "3 个",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "2 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "西葫芦切片或切丁，撒少许盐腌 5 分钟，挤去水分。",
+        "鸡蛋打散，热油炒成块盛出。",
+        "原锅爆香蒜末，放入西葫芦炒至断生。",
+        "倒回鸡蛋，加盐翻匀即可。"
+      ],
+      "tips": [
+        "西葫芦要挤干水分，才不会炒出汤汁。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "qingchao-douya": {
+    "status": "ok",
+    "data": {
+      "id": "qingchao-douya",
+      "name": "韭黄炒豆芽",
+      "category": "veg",
+      "difficulty": "easy",
+      "time": 8,
+      "servings": 2,
+      "taste": "咸鲜",
+      "summary": "豆芽脆爽、韭菜香气足，十分钟就能出锅的素炒小菜。",
+      "ingredients": [
+        {
+          "id": "douya",
+          "name": "豆芽",
+          "category": "veg",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "jiucai",
+          "name": "韭菜",
+          "category": "veg",
+          "amount": "50 克",
+          "role": "main"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "豆芽洗净，去掉头尾（可选）。",
+        "韭菜切段。",
+        "热锅热油，大火炒豆芽 1 分钟。",
+        "加入韭菜段翻炒 30 秒。",
+        "加盐调味，快速出锅。"
+      ],
+      "tips": [
+        "豆芽要大火快炒，保持脆感，避免出水。"
+      ],
+      "categoryName": "素菜小炒"
+    }
+  },
+  "fanqie-jidan-tang": {
+    "status": "ok",
+    "data": {
+      "id": "fanqie-jidan-tang",
+      "name": "番茄蛋花汤",
+      "category": "soup",
+      "difficulty": "easy",
+      "time": 10,
+      "servings": 2,
+      "taste": "酸鲜",
+      "summary": "番茄先炒出汁，加水煮开后淋入蛋液，五分钟就能端上桌。",
+      "ingredients": [
+        {
+          "id": "fanqie",
+          "name": "番茄",
+          "category": "veg",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "番茄切块，鸡蛋打散。",
+        "热锅热油，炒番茄至出汁。",
+        "加入约 800 毫升热水煮开。",
+        "边搅拌边淋入蛋液，形成蛋花。",
+        "加盐调味，撒葱花，淋香油即可。"
+      ],
+      "tips": [
+        "蛋液要慢慢倒入，蛋花才会更细。"
+      ],
+      "categoryName": "汤羹"
+    }
+  },
+  "zicai-jidan-tang": {
+    "status": "ok",
+    "data": {
+      "id": "zicai-jidan-tang",
+      "name": "紫菜蛋花汤",
+      "category": "soup",
+      "difficulty": "easy",
+      "time": 8,
+      "servings": 2,
+      "taste": "鲜咸",
+      "summary": "一把紫菜加一个鸡蛋，宿舍里最省事的快速汤品。",
+      "ingredients": [
+        {
+          "id": "zicai",
+          "name": "紫菜",
+          "category": "dry",
+          "amount": "1 小把",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "xiami",
+          "name": "虾米",
+          "category": "dry",
+          "amount": "1 小把",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "紫菜撕成小片，虾米用温水泡软。",
+        "水烧开后放入虾米和虾米水煮 2 分钟。",
+        "放入紫菜，淋入蛋液搅成蛋花。",
+        "加盐和香油调味，撒葱花即可。"
+      ],
+      "tips": [
+        "紫菜要最后放，煮太久会发硬。"
+      ],
+      "categoryName": "汤羹"
+    }
+  },
+  "donggua-paigu-tang": {
+    "status": "ok",
+    "data": {
+      "id": "donggua-paigu-tang",
+      "name": "冬瓜排骨汤",
+      "category": "soup",
+      "difficulty": "medium",
+      "time": 60,
+      "servings": 3,
+      "taste": "清鲜",
+      "summary": "排骨炖出的汤底清甜，冬瓜吸饱了汤汁，清爽又不油腻。",
+      "ingredients": [
+        {
+          "id": "paigu",
+          "name": "猪排骨",
+          "category": "meat",
+          "amount": "400 克",
+          "role": "main"
+        },
+        {
+          "id": "donggua",
+          "name": "冬瓜",
+          "category": "veg",
+          "amount": "半个",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "4 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "排骨冷水焯去血沫，洗净。",
+        "冬瓜去皮去籽，切厚块。",
+        "排骨加水、姜片、葱段和料酒，大火烧开后转小火炖 40 分钟。",
+        "放入冬瓜，继续小火炖 15 分钟，至冬瓜变透明。",
+        "加盐调味即可。"
+      ],
+      "tips": [
+        "冬瓜要最后放，煮久了会过于绵软。"
+      ],
+      "categoryName": "汤羹"
+    }
+  },
+  "yumi-paigu-tang": {
+    "status": "ok",
+    "data": {
+      "id": "yumi-paigu-tang",
+      "name": "玉米排骨汤",
+      "category": "soup",
+      "difficulty": "medium",
+      "time": 90,
+      "servings": 3,
+      "taste": "甜鲜",
+      "summary": "玉米的甜香与胡萝卜的清甜融进排骨汤里，是一锅香甜滋补的家常汤。",
+      "ingredients": [
+        {
+          "id": "paigu",
+          "name": "猪排骨",
+          "category": "meat",
+          "amount": "400 克",
+          "role": "main"
+        },
+        {
+          "id": "yumi",
+          "name": "玉米",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "main"
+        },
+        {
+          "id": "huluobo",
+          "name": "胡萝卜",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "4 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "排骨焯水去血沫，玉米切段，胡萝卜切滚刀块。",
+        "锅中加水、排骨、姜片、葱段和料酒，大火烧开后转小火炖 45 分钟。",
+        "放入玉米段和胡萝卜，继续炖 30 分钟。",
+        "加盐调味即可。"
+      ],
+      "tips": [
+        "玉米段切得稍大，炖煮后不易散。"
+      ],
+      "categoryName": "汤羹"
+    }
+  },
+  "suanla-tang": {
+    "status": "ok",
+    "data": {
+      "id": "suanla-tang",
+      "name": "酸辣汤",
+      "category": "soup",
+      "difficulty": "medium",
+      "time": 25,
+      "servings": 3,
+      "taste": "酸辣鲜香",
+      "summary": "醋与胡椒的酸辣直冲鼻尖，木耳、豆腐和蛋花让汤浓郁又丰富。",
+      "ingredients": [
+        {
+          "id": "doufu",
+          "name": "豆腐",
+          "category": "soy",
+          "amount": "100 克",
+          "role": "main"
+        },
+        {
+          "id": "muer",
+          "name": "黑木耳",
+          "category": "dry",
+          "amount": "10 克（泡发）",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "heihujiao",
+          "name": "黑胡椒",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "lajiaojiang",
+          "name": "辣椒酱",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "1 大勺（水淀粉）",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "豆腐、木耳切丝，鸡蛋打散。",
+        "锅中加水烧开，放入豆腐丝、木耳丝煮 3 分钟。",
+        "加入生抽、盐、辣椒酱和黑胡椒调味。",
+        "用水淀粉勾薄芡，边搅边淋入蛋液。",
+        "最后加白醋和香油，出锅前搅匀即可。"
+      ],
+      "tips": [
+        "白醋最后放，酸味才够鲜明。",
+        "芡汁要薄，口感更清爽。"
+      ],
+      "categoryName": "汤羹"
+    }
+  },
+  "xianggu-doufu-tang": {
+    "status": "ok",
+    "data": {
+      "id": "xianggu-doufu-tang",
+      "name": "菌菇豆腐汤",
+      "category": "soup",
+      "difficulty": "easy",
+      "time": 20,
+      "servings": 2,
+      "taste": "鲜咸",
+      "summary": "多种菌菇同煮，汤色奶白，豆腐嫩滑，素食者也能喝得鲜美。",
+      "ingredients": [
+        {
+          "id": "xianggu",
+          "name": "香菇",
+          "category": "fungi",
+          "amount": "3 朵",
+          "role": "main"
+        },
+        {
+          "id": "jinzhengu",
+          "name": "金针菇",
+          "category": "fungi",
+          "amount": "1 小把",
+          "role": "main"
+        },
+        {
+          "id": "doufu",
+          "name": "豆腐",
+          "category": "soy",
+          "amount": "1 盒",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "香菇切片，金针菇去根，豆腐切块。",
+        "锅中少油，炒香姜片和葱段。",
+        "加入热水和香菇片，大火煮开。",
+        "放入豆腐和金针菇，中火煮 8 分钟。",
+        "加盐调味，淋香油即可。"
+      ],
+      "tips": [
+        "先炒香菇，汤底会更鲜。"
+      ],
+      "categoryName": "汤羹"
+    }
+  },
+  "lianou-paigu-tang": {
+    "status": "ok",
+    "data": {
+      "id": "lianou-paigu-tang",
+      "name": "莲藕排骨汤",
+      "category": "soup",
+      "difficulty": "medium",
+      "time": 90,
+      "servings": 3,
+      "taste": "清甜",
+      "summary": "藕粉香甜，排骨软嫩，一锅汤带来秋天的温润感觉。",
+      "ingredients": [
+        {
+          "id": "paigu",
+          "name": "猪排骨",
+          "category": "meat",
+          "amount": "400 克",
+          "role": "main"
+        },
+        {
+          "id": "lianou",
+          "name": "莲藕",
+          "category": "veg",
+          "amount": "半节",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "4 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "heihujiao",
+          "name": "黑胡椒",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "排骨焯水去血沫，莲藕去皮切块。",
+        "锅中加水、排骨、姜葱和料酒，大火煮开后转小火炖 50 分钟。",
+        "放入莲藕块，再炖 30 分钟。",
+        "加盐和少许黑胡椒调味即可。"
+      ],
+      "tips": [
+        "莲藕切块后尽快入锅，减少氧化变色。"
+      ],
+      "categoryName": "汤羹"
+    }
+  },
+  "haidai-paigu-tang": {
+    "status": "ok",
+    "data": {
+      "id": "haidai-paigu-tang",
+      "name": "海带排骨汤",
+      "category": "soup",
+      "difficulty": "medium",
+      "time": 80,
+      "servings": 3,
+      "taste": "鲜咸",
+      "summary": "海带煮至软滑，汤底带着海味的鲜，是一碗经典的家常营养汤。",
+      "ingredients": [
+        {
+          "id": "paigu",
+          "name": "猪排骨",
+          "category": "meat",
+          "amount": "400 克",
+          "role": "main"
+        },
+        {
+          "id": "haidai",
+          "name": "海带",
+          "category": "dry",
+          "amount": "1 把（泡发）",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "4 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "海带干品泡软，切成小块。",
+        "排骨焯水去血沫，洗净。",
+        "锅中加水、排骨、姜葱和料酒，大火烧开后转小火炖 40 分钟。",
+        "放入海带，继续炖 30 分钟至软烂。",
+        "加盐调味即可。"
+      ],
+      "tips": [
+        "海带要泡透再煮，否则口感会发硬。"
+      ],
+      "categoryName": "汤羹"
+    }
+  },
+  "sigua-jidan-tang": {
+    "status": "ok",
+    "data": {
+      "id": "sigua-jidan-tang",
+      "name": "丝瓜蛋汤",
+      "category": "soup",
+      "difficulty": "easy",
+      "time": 10,
+      "servings": 2,
+      "taste": "清鲜",
+      "summary": "丝瓜煮至翠绿，鸡蛋轻轻搅散，清爽的一碗汤适合夏天的晚饭。",
+      "ingredients": [
+        {
+          "id": "sigua",
+          "name": "丝瓜",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "2 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "丝瓜去皮切片，鸡蛋打散。",
+        "锅中加水和姜片烧开。",
+        "放入丝瓜煮 3 分钟，至颜色变得翠绿。",
+        "淋入蛋液，搅散成蛋花。",
+        "加盐和香油调味即可。"
+      ],
+      "tips": [
+        "丝瓜煮太久会发黄，断生即可。"
+      ],
+      "categoryName": "汤羹"
+    }
+  },
+  "lengban-huanggua": {
+    "status": "ok",
+    "data": {
+      "id": "lengban-huanggua",
+      "name": "拍黄瓜",
+      "category": "cold",
+      "difficulty": "easy",
+      "time": 10,
+      "servings": 2,
+      "taste": "酸甜微辣",
+      "summary": "拍裂的黄瓜更入味，蒜香与醋香一拌即食，是夏天的开胃第一名。",
+      "ingredients": [
+        {
+          "id": "huanggua",
+          "name": "黄瓜",
+          "category": "veg",
+          "amount": "2 根",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "lajiaojiang",
+          "name": "辣椒酱",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "黄瓜洗净，用刀背拍裂，切成段。",
+        "蒜拍碎成蓉。",
+        "碗中加入蒜蓉、白醋、生抽、白糖、辣椒酱和香油调匀。",
+        "把调好的汁淋在黄瓜上，拌匀腌 5 分钟即可。"
+      ],
+      "tips": [
+        "拍裂的黄瓜断面多，更容易入味。"
+      ],
+      "categoryName": "凉菜小吃"
+    }
+  },
+  "liangban-tudousi": {
+    "status": "ok",
+    "data": {
+      "id": "liangban-tudousi",
+      "name": "凉拌土豆丝",
+      "category": "cold",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "酸辣爽口",
+      "summary": "土豆丝焯至刚好断生，过凉后脆爽，醋与香油一拌就是一道经典小凉菜。",
+      "ingredients": [
+        {
+          "id": "tudou",
+          "name": "土豆",
+          "category": "veg",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "半个",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "ganlajiao",
+          "name": "干辣椒",
+          "category": "dry",
+          "amount": "2 个",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "土豆切细丝，清水漂洗去淀粉。",
+        "沸水中焯 1 分钟，捞出过凉水，沥干。",
+        "青椒切丝，干辣椒剪段，在热油中炸香。",
+        "土豆丝中加入青椒丝、白醋、盐和香油拌匀。",
+        "淋上辣椒油即可。"
+      ],
+      "tips": [
+        "焯的时间要短，过凉水后口感才脆。"
+      ],
+      "categoryName": "凉菜小吃"
+    }
+  },
+  "koushui-ji": {
+    "status": "ok",
+    "data": {
+      "id": "koushui-ji",
+      "name": "口水鸡",
+      "category": "cold",
+      "difficulty": "medium",
+      "time": 60,
+      "servings": 3,
+      "taste": "麻辣鲜香",
+      "summary": "鸡肉煮至嫩滑，淋上红油、花椒与芝麻调成的酱汁，麻辣过瘾。",
+      "ingredients": [
+        {
+          "id": "jitui",
+          "name": "鸡腿",
+          "category": "meat",
+          "amount": "3 只",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 段",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "lajiaofen",
+          "name": "辣椒粉",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "1 小把",
+          "role": "seasoning"
+        },
+        {
+          "id": "zhima",
+          "name": "芝麻",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鸡腿冷水下锅，加姜、葱和料酒，大火烧开后转小火煮 15 分钟，关火焖 10 分钟。",
+        "捞出过冰水，切块摆盘。",
+        "辣椒粉中淋入热油，激出香味，加入花椒和芝麻。",
+        "加入生抽、白糖、香油和少许鸡汤，调成酱汁。",
+        "将酱汁淋在鸡块上即可。"
+      ],
+      "tips": [
+        "鸡肉过冰水能保持弹性，口感更佳。",
+        "红油要热油淋，香味才能被激出来。"
+      ],
+      "categoryName": "凉菜小吃"
+    }
+  },
+  "pidan-doufu": {
+    "status": "ok",
+    "data": {
+      "id": "pidan-doufu",
+      "name": "皮蛋豆腐",
+      "category": "cold",
+      "difficulty": "easy",
+      "time": 10,
+      "servings": 2,
+      "taste": "咸鲜微辣",
+      "summary": "嫩豆腐配皮蛋，淋上酱油醋与香油，清爽开胃，几分钟就能完成。",
+      "ingredients": [
+        {
+          "id": "doufu",
+          "name": "豆腐",
+          "category": "soy",
+          "amount": "1 盒（嫩豆腐）",
+          "role": "main"
+        },
+        {
+          "id": "pidan",
+          "name": "皮蛋",
+          "category": "soy",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "1 小块（姜末）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangcu",
+          "name": "香醋",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "豆腐切块，摆在盘中。",
+        "皮蛋去壳，切成小块，铺在豆腐上。",
+        "撒上葱花和姜末。",
+        "淋入生抽、香醋和香油即可。"
+      ],
+      "tips": [
+        "选用嫩豆腐，口感更滑。"
+      ],
+      "categoryName": "凉菜小吃"
+    }
+  },
+  "liangban-haidai": {
+    "status": "ok",
+    "data": {
+      "id": "liangban-haidai",
+      "name": "凉拌海带丝",
+      "category": "cold",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "酸甜爽口",
+      "summary": "海带丝焯水后爽脆有嚼劲，白醋与蒜香调和，是清爽的凉拌小菜。",
+      "ingredients": [
+        {
+          "id": "haidai",
+          "name": "海带",
+          "category": "dry",
+          "amount": "1 把（泡发）",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "zhima",
+          "name": "芝麻",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        },
+        {
+          "id": "lajiaojiang",
+          "name": "辣椒酱",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "海带泡发后切丝，冷水下锅煮 3 分钟，捞出过凉。",
+        "蒜剁成蓉，与白醋、白糖、生抽和辣椒酱调匀。",
+        "海带丝沥干后放入碗中，淋入调好的汁。",
+        "撒芝麻、淋香油，拌匀即可。"
+      ],
+      "tips": [
+        "海带要煮透再过凉，口感才脆嫩。"
+      ],
+      "categoryName": "凉菜小吃"
+    }
+  },
+  "liangban-muer": {
+    "status": "ok",
+    "data": {
+      "id": "liangban-muer",
+      "name": "凉拌木耳",
+      "category": "cold",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "咸鲜爽脆",
+      "summary": "木耳焯烫后脆嫩爽口，配上彩椒与胡萝卜，颜色清爽，也很下饭。",
+      "ingredients": [
+        {
+          "id": "muer",
+          "name": "黑木耳",
+          "category": "dry",
+          "amount": "15 克（干品）",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "半个",
+          "role": "seasoning"
+        },
+        {
+          "id": "huluobo",
+          "name": "胡萝卜",
+          "category": "veg",
+          "amount": "半根",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "baicu",
+          "name": "白醋",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "木耳泡发，去根，撕成小朵。",
+        "胡萝卜、青椒切丝，蒜剁成蓉。",
+        "沸水中焯木耳、胡萝卜和青椒各 1 分钟，捞出过凉水。",
+        "沥干水分，加入蒜蓉、白醋、生抽、盐和香油拌匀。"
+      ],
+      "tips": [
+        "木耳焯水后立刻过凉，口感会更脆。"
+      ],
+      "categoryName": "凉菜小吃"
+    }
+  },
+  "liangban-jinzhengu": {
+    "status": "ok",
+    "data": {
+      "id": "liangban-jinzhengu",
+      "name": "凉拌金针菇",
+      "category": "cold",
+      "difficulty": "easy",
+      "time": 10,
+      "servings": 2,
+      "taste": "鲜咸微酸",
+      "summary": "金针菇焯熟后蘸上蒜香醋汁，清淡鲜爽，几乎不需要厨艺。",
+      "ingredients": [
+        {
+          "id": "jinzhengu",
+          "name": "金针菇",
+          "category": "fungi",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "lajiaojiang",
+          "name": "辣椒酱",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangcu",
+          "name": "香醋",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "金针菇去根，分成小把。",
+        "沸水中加少许盐，焯 1 分钟，捞出过凉水。",
+        "蒜剁成蓉，与香醋、生抽、辣椒酱和香油调匀。",
+        "金针菇沥干后淋入调料，拌匀即可。"
+      ],
+      "tips": [
+        "金针菇焯水不宜太久，断生即可。"
+      ],
+      "categoryName": "凉菜小吃"
+    }
+  },
+  "hongshao-niurou-mian": {
+    "status": "ok",
+    "data": {
+      "id": "hongshao-niurou-mian",
+      "name": "红烧牛肉面",
+      "category": "staple",
+      "difficulty": "medium",
+      "time": 120,
+      "servings": 2,
+      "taste": "咸鲜浓香",
+      "summary": "牛肉炖到软烂，汤汁里是八角与桂皮的香，配一碗劲道的面，最能慰藉人心。",
+      "image": "/images/food-noodle.jpg",
+      "ingredients": [
+        {
+          "id": "niurou",
+          "name": "牛肉",
+          "category": "meat",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "mian",
+          "name": "面条",
+          "category": "grain",
+          "amount": "2 份",
+          "role": "main"
+        },
+        {
+          "id": "doubanjiang",
+          "name": "豆瓣酱",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "bajiao",
+          "name": "八角",
+          "category": "dry",
+          "amount": "2 颗",
+          "role": "seasoning"
+        },
+        {
+          "id": "guipi",
+          "name": "桂皮",
+          "category": "dry",
+          "amount": "1 小段",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangye",
+          "name": "香叶",
+          "category": "dry",
+          "amount": "2 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "4 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "2 根",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "laochou",
+          "name": "老抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "1 小块",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "牛肉切块，冷水焯去血沫，洗净。",
+        "锅中少油炒香豆瓣、姜片、葱段，放入牛肉翻炒。",
+        "加入八角、桂皮、香叶、料酒、生抽、老抽和冰糖，倒入热水没过牛肉。",
+        "大火烧开后转小火炖 90 分钟，直到牛肉软烂，加盐调味。",
+        "面条煮熟过凉水，盛入碗中，浇上牛肉和汤汁，撒葱花。"
+      ],
+      "tips": [
+        "炖牛肉时加少许白萝卜，能让汤更清甜。",
+        "面条煮好后用凉水过一遍，口感更劲道。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "xiangjian-jitui-fan": {
+    "status": "ok",
+    "data": {
+      "id": "xiangjian-jitui-fan",
+      "name": "香煎鸡腿饭",
+      "category": "staple",
+      "difficulty": "easy",
+      "time": 30,
+      "servings": 1,
+      "taste": "咸香微甜",
+      "summary": "鸡腿皮煎至金黄酥脆，搭配浓郁的酱汁与米饭，一盒就能吃饱吃好。",
+      "image": "/images/food-chicken.jpg",
+      "ingredients": [
+        {
+          "id": "jitui",
+          "name": "鸡腿",
+          "category": "meat",
+          "amount": "1 只",
+          "role": "main"
+        },
+        {
+          "id": "dami",
+          "name": "大米",
+          "category": "grain",
+          "amount": "1 碗（米饭）",
+          "role": "main"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "haoyou",
+          "name": "蚝油",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "2 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "heihujiao",
+          "name": "黑胡椒",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "鸡腿去骨（或用带骨鸡腿），用生抽、蚝油、蒜末、黑胡椒和盐腌 20 分钟。",
+        "平底锅冷油放入鸡腿，皮朝下，小火煎至皮金黄。",
+        "翻面煎至全熟，切块。",
+        "用锅中余油加少许水，煮成浓汁。",
+        "米饭铺底，摆上鸡腿，淋上酱汁即可。"
+      ],
+      "tips": [
+        "从冷油开始煎鸡皮，出油更多，皮更脆。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "yangzhou-chaofan": {
+    "status": "ok",
+    "data": {
+      "id": "yangzhou-chaofan",
+      "name": "扬州炒饭",
+      "category": "staple",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 2,
+      "taste": "咸香",
+      "summary": "隔夜米饭炒得粒粒分明，配上鸡蛋、火腿与青豆，简单又出香。",
+      "ingredients": [
+        {
+          "id": "dami",
+          "name": "大米",
+          "category": "grain",
+          "amount": "2 碗（隔夜饭）",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "huluobo",
+          "name": "胡萝卜",
+          "category": "veg",
+          "amount": "半根",
+          "role": "seasoning"
+        },
+        {
+          "id": "wandou",
+          "name": "豌豆",
+          "category": "veg",
+          "amount": "50 克",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "米饭用手抓散，让每粒饭分开。",
+        "鸡蛋打散，热油炒成小块盛出。",
+        "胡萝卜切丁，与豌豆一起焯熟。",
+        "锅中热油，放入米饭大火翻炒至粒粒分明。",
+        "加入鸡蛋、胡萝卜、豌豆和葱花，加盐和生抽炒匀即可。"
+      ],
+      "tips": [
+        "隔夜饭更干爽，不容易粘锅。",
+        "用锅铲压散饭粒，炒出来更有颗粒感。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "fanqie-jidan-mian": {
+    "status": "ok",
+    "data": {
+      "id": "fanqie-jidan-mian",
+      "name": "番茄鸡蛋面",
+      "category": "staple",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 1,
+      "taste": "酸鲜",
+      "summary": "一碗番茄鸡蛋面，十几分钟搞定，是最治愈的一碗面。",
+      "ingredients": [
+        {
+          "id": "mian",
+          "name": "面条",
+          "category": "grain",
+          "amount": "1 份",
+          "role": "main"
+        },
+        {
+          "id": "fanqie",
+          "name": "番茄",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "半小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "番茄切块，鸡蛋打散。",
+        "锅中热油，炒番茄至出汁。",
+        "加水煮开，放入面条煮至八成熟。",
+        "淋入蛋液，搅成蛋花。",
+        "加盐、白糖调味，面条煮透后撒葱花即可。"
+      ],
+      "tips": [
+        "番茄先炒出汁，汤底会更红亮。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "zhajiang-mian": {
+    "status": "ok",
+    "data": {
+      "id": "zhajiang-mian",
+      "name": "炸酱面",
+      "category": "staple",
+      "difficulty": "medium",
+      "time": 40,
+      "servings": 2,
+      "taste": "咸鲜酱香",
+      "summary": "肉末、黄酱炒出的酱香浓郁，搭配黄瓜丝与豆芽，清爽又满足。",
+      "ingredients": [
+        {
+          "id": "mian",
+          "name": "面条",
+          "category": "grain",
+          "amount": "2 份",
+          "role": "main"
+        },
+        {
+          "id": "wuhuarou",
+          "name": "五花肉",
+          "category": "meat",
+          "amount": "150 克（肉末）",
+          "role": "main"
+        },
+        {
+          "id": "tianmianjiang",
+          "name": "甜面酱",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "huanggua",
+          "name": "黄瓜",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "seasoning"
+        },
+        {
+          "id": "douya",
+          "name": "豆芽",
+          "category": "veg",
+          "amount": "100 克",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "猪五花肉剁成末，葱切末，黄瓜切丝，豆芽焯水。",
+        "热锅下油，小火炒香肉末，直至出油变焦。",
+        "加入葱末炒香，倒入甜面酱和少许水，小火熬至浓稠。",
+        "面条煮熟过凉，盛入碗中。",
+        "浇上炸酱，配上黄瓜丝和豆芽即可。"
+      ],
+      "tips": [
+        "炸酱要小火慢熬，香味更深。",
+        "面条过凉水口感更爽滑。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "congyou-banmian": {
+    "status": "ok",
+    "data": {
+      "id": "congyou-banmian",
+      "name": "葱油拌面",
+      "category": "staple",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 1,
+      "taste": "咸香葱香",
+      "summary": "一把葱加热油，香气扑鼻，拌匀后的面条油亮入味，是懒人的快手面。",
+      "ingredients": [
+        {
+          "id": "mian",
+          "name": "面条",
+          "category": "grain",
+          "amount": "1 份",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "2 根（葱白葱绿）",
+          "role": "main"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "haoyou",
+          "name": "蚝油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "半小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "葱切成段，放入碗中。",
+        "热油浇在葱段上，激出香味。",
+        "加入生抽、蚝油、白糖和香油，调成葱油汁。",
+        "面条煮熟过凉水，沥干后加入葱油汁拌匀即可。"
+      ],
+      "tips": [
+        "热油浇葱时要小心溅油。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "baicai-rou-jianjiao": {
+    "status": "ok",
+    "data": {
+      "id": "baicai-rou-jianjiao",
+      "name": "猪肉白菜煎饺",
+      "category": "staple",
+      "difficulty": "medium",
+      "time": 35,
+      "servings": 3,
+      "taste": "咸鲜",
+      "summary": "底部煎得金黄酥脆，皮薄馅鲜，一口咬下汁水满溢。",
+      "ingredients": [
+        {
+          "id": "jiaozipi",
+          "name": "饺子皮",
+          "category": "grain",
+          "amount": "30 张",
+          "role": "main"
+        },
+        {
+          "id": "wuhuarou",
+          "name": "五花肉",
+          "category": "meat",
+          "amount": "250 克（肉馅）",
+          "role": "main"
+        },
+        {
+          "id": "baicai",
+          "name": "白菜",
+          "category": "veg",
+          "amount": "150 克",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱末）",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "2 片（姜末）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "heihujiao",
+          "name": "黑胡椒",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "白菜切碎，撒盐腌 10 分钟，挤干水分。",
+        "肉馅中加生抽、姜末、葱末、黑胡椒、香油和少许水，顺一个方向搅打上劲。",
+        "将白菜碎拌入肉馅中，搅匀成馅。",
+        "饺子皮包入馅料，捏成月牙形。",
+        "平底锅中放少许油，把饺子摆入，加半碗水，加盖中火煎至水干，底部金黄即可。"
+      ],
+      "tips": [
+        "馅料要顺着一个方向搅打，口感更弹。",
+        "煎饺加盖焖到水干，底部会更脆。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "niangao-chao-rou": {
+    "status": "ok",
+    "data": {
+      "id": "niangao-chao-rou",
+      "name": "年糕炒肉",
+      "category": "staple",
+      "difficulty": "easy",
+      "time": 20,
+      "servings": 2,
+      "taste": "咸鲜微甜",
+      "summary": "软糯的年糕裹上酱汁，与肉片、青椒一起炒，入口软糯、回味十足。",
+      "ingredients": [
+        {
+          "id": "niangao",
+          "name": "年糕",
+          "category": "grain",
+          "amount": "300 克",
+          "role": "main"
+        },
+        {
+          "id": "zhulijian",
+          "name": "猪里脊",
+          "category": "meat",
+          "amount": "150 克",
+          "role": "main"
+        },
+        {
+          "id": "qingjiao",
+          "name": "青椒",
+          "category": "veg",
+          "amount": "1 个",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "laochou",
+          "name": "老抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "3 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "年糕切片，用温水泡软。",
+        "猪里脊切片，用生抽和淀粉腌 5 分钟。",
+        "热锅热油，炒肉片至变色盛出。",
+        "原锅炒香蒜末，放入年糕和青椒片炒软。",
+        "倒回肉片，加生抽、老抽和盐炒匀即可。"
+      ],
+      "tips": [
+        "年糕泡软后再炒，不容易粘锅。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "niurou-chao-mifen": {
+    "status": "ok",
+    "data": {
+      "id": "niurou-chao-mifen",
+      "name": "牛肉炒米粉",
+      "category": "staple",
+      "difficulty": "medium",
+      "time": 25,
+      "servings": 2,
+      "taste": "咸鲜微辣",
+      "summary": "米粉吸饱了酱汁与牛肉的鲜香，口感软滑，是南方小吃的一道经典炒品。",
+      "ingredients": [
+        {
+          "id": "mifen",
+          "name": "米粉",
+          "category": "grain",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "niurou",
+          "name": "牛肉",
+          "category": "meat",
+          "amount": "150 克",
+          "role": "main"
+        },
+        {
+          "id": "yangcong",
+          "name": "洋葱",
+          "category": "veg",
+          "amount": "半个",
+          "role": "seasoning"
+        },
+        {
+          "id": "douya",
+          "name": "豆芽",
+          "category": "veg",
+          "amount": "100 克",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "laochou",
+          "name": "老抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "haoyou",
+          "name": "蚝油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "米粉用温水泡软，沥干备用。",
+        "牛肉切片，加生抽、淀粉腌 10 分钟。",
+        "大火炒牛肉至变色盛出，再炒洋葱和豆芽至断生。",
+        "放入米粉，加生抽、老抽、蚝油和白糖翻炒。",
+        "倒回牛肉，加盐炒匀即可。"
+      ],
+      "tips": [
+        "米粉泡软后再炒，不会断条。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "qiezi-gai-fan": {
+    "status": "ok",
+    "data": {
+      "id": "qiezi-gai-fan",
+      "name": "肉末茄子盖饭",
+      "category": "staple",
+      "difficulty": "easy",
+      "time": 25,
+      "servings": 1,
+      "taste": "咸鲜",
+      "summary": "软嫩的茄子吸饱肉末与酱汁，盖在热饭上，一碗就能让人满足。",
+      "ingredients": [
+        {
+          "id": "qiezi",
+          "name": "茄子",
+          "category": "veg",
+          "amount": "1 根",
+          "role": "main"
+        },
+        {
+          "id": "zhulijian",
+          "name": "猪里脊",
+          "category": "meat",
+          "amount": "80 克（肉末）",
+          "role": "main"
+        },
+        {
+          "id": "dami",
+          "name": "大米",
+          "category": "grain",
+          "amount": "1 碗（米饭）",
+          "role": "main"
+        },
+        {
+          "id": "doubanjiang",
+          "name": "豆瓣酱",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "suan",
+          "name": "大蒜",
+          "category": "veg",
+          "amount": "2 瓣",
+          "role": "seasoning"
+        },
+        {
+          "id": "baitang",
+          "name": "白糖",
+          "category": "sweet",
+          "amount": "半小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "dianfen",
+          "name": "淀粉",
+          "category": "season",
+          "amount": "半小勺（水淀粉）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "茄子切条，过油炸至软。",
+        "锅中留底油，炒香肉末和蒜末。",
+        "加入豆瓣、生抽和白糖炒香。",
+        "放入茄子翻炒，加少量水焖 2 分钟。",
+        "用水淀粉勾薄芡，浇在米饭上即可。"
+      ],
+      "tips": [
+        "茄子先过油，成品颜色亮，口感更软滑。"
+      ],
+      "categoryName": "主食面点"
+    }
+  },
+  "jidan-bing": {
+    "status": "ok",
+    "data": {
+      "id": "jidan-bing",
+      "name": "手抓饼鸡蛋卷",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 1,
+      "taste": "咸香",
+      "summary": "手抓饼煎至外酥里软，裹上鸡蛋、生菜与火腿，一卷就是一顿早餐。",
+      "ingredients": [
+        {
+          "id": "shoujiaobing",
+          "name": "手抓饼",
+          "category": "grain",
+          "amount": "1 张",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "shengcai",
+          "name": "生菜",
+          "category": "veg",
+          "amount": "2 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "huotui",
+          "name": "火腿",
+          "category": "meat",
+          "amount": "1 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "手抓饼放入平底锅，小火煎至两面微黄。",
+        "鸡蛋打在饼中间，用铲子摊开，撒少许盐。",
+        "蛋液凝固后翻面，将饼边折向中间。",
+        "放入生菜和火腿，卷起切段即可。"
+      ],
+      "tips": [
+        "鸡蛋摊开后再放配料，卷起来不容易散。"
+      ],
+      "categoryName": "早餐"
+    }
+  },
+  "pidan-shourou-zhou": {
+    "status": "ok",
+    "data": {
+      "id": "pidan-shourou-zhou",
+      "name": "皮蛋瘦肉粥",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "time": 60,
+      "servings": 2,
+      "taste": "咸鲜",
+      "summary": "大米熬到绵软，肉丝与皮蛋的鲜香融入粥底，暖胃又好消化。",
+      "ingredients": [
+        {
+          "id": "dami",
+          "name": "大米",
+          "category": "grain",
+          "amount": "100 克",
+          "role": "main"
+        },
+        {
+          "id": "pidan",
+          "name": "皮蛋",
+          "category": "soy",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "zhulijian",
+          "name": "猪里脊",
+          "category": "meat",
+          "amount": "80 克",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "3 片",
+          "role": "seasoning"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "heihujiao",
+          "name": "黑胡椒",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "大米洗净，浸泡 30 分钟。",
+        "猪里脊切丝，用生抽和淀粉腌 5 分钟。",
+        "锅中加水和大米，大火烧开后转小火熬 30 分钟，期间搅动防粘底。",
+        "皮蛋切块，放入粥中，加姜片再熬 10 分钟。",
+        "放入肉丝煮熟，加盐和黑胡椒调味，撒葱花即可。"
+      ],
+      "tips": [
+        "粥要用小火慢熬，搅动几次可以防止粘底。"
+      ],
+      "categoryName": "早餐"
+    }
+  },
+  "congyou-jidan-bing": {
+    "status": "ok",
+    "data": {
+      "id": "congyou-jidan-bing",
+      "name": "葱花鸡蛋饼",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "time": 15,
+      "servings": 1,
+      "taste": "咸香",
+      "summary": "面糊里加葱花与鸡蛋，煎至两面金黄，外香内软，是最简单的早餐饼。",
+      "ingredients": [
+        {
+          "id": "mianfen",
+          "name": "面粉",
+          "category": "grain",
+          "amount": "100 克",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "少许",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "面粉加水、盐搅成稀糊，加入鸡蛋和葱花搅匀。",
+        "平底锅热油，倒入面糊摊平。",
+        "中小火煎至底部定型，翻面再煎至两面金黄。",
+        "切块装盘即可。"
+      ],
+      "tips": [
+        "面糊稀一点，饼会更薄更脆。"
+      ],
+      "categoryName": "早餐"
+    }
+  },
+  "congyou-bing": {
+    "status": "ok",
+    "data": {
+      "id": "congyou-bing",
+      "name": "葱油饼",
+      "category": "breakfast",
+      "difficulty": "medium",
+      "time": 40,
+      "servings": 2,
+      "taste": "咸香酥脆",
+      "summary": "层层酥皮夹着葱香，一口咬下油香四溢，是街边早餐的经典。",
+      "ingredients": [
+        {
+          "id": "mianfen",
+          "name": "面粉",
+          "category": "grain",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "3 根",
+          "role": "main"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "huajiao",
+          "name": "花椒",
+          "category": "dry",
+          "amount": "少许",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "面粉加温水和成面团，醒发 20 分钟。",
+        "葱切末，加盐和热油拌匀。",
+        "面团擀成长方形，刷油、撒葱油和少许花椒。",
+        "卷成长条，盘成圆形，再擀成饼。",
+        "平底锅中小火煎至两面金黄即可。"
+      ],
+      "tips": [
+        "葱油要趁热拌，香味更足。"
+      ],
+      "categoryName": "早餐"
+    }
+  },
+  "shaomai": {
+    "status": "ok",
+    "data": {
+      "id": "shaomai",
+      "name": "猪肉烧麦",
+      "category": "breakfast",
+      "difficulty": "medium",
+      "time": 40,
+      "servings": 3,
+      "taste": "咸鲜",
+      "summary": "皮薄馅大，肉汁饱满，蒸好的烧麦冒着热气，早餐最有仪式感。",
+      "ingredients": [
+        {
+          "id": "wuhuarou",
+          "name": "五花肉",
+          "category": "meat",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "jiaozipi",
+          "name": "饺子皮",
+          "category": "grain",
+          "amount": "20 张（烧麦皮）",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱末）",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "2 片（姜末）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "liaojiu",
+          "name": "料酒",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "肉馅中加入生抽、料酒、姜末、葱末、盐和香油，搅打上劲。",
+        "烧麦皮中心放一勺馅，收拢捏成石榴状。",
+        "蒸锅上铺湿纱布，烧麦摆入，大火蒸 10 分钟。",
+        "趁热食用。"
+      ],
+      "tips": [
+        "肉馅中加一小勺水，蒸出来更多汁。"
+      ],
+      "categoryName": "早餐"
+    }
+  },
+  "tudou-bing": {
+    "status": "ok",
+    "data": {
+      "id": "tudou-bing",
+      "name": "土豆饼",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "time": 25,
+      "servings": 2,
+      "taste": "咸香",
+      "summary": "土豆丝拌上面粉和葱花，煎成金黄的小饼，外脆里糯。",
+      "ingredients": [
+        {
+          "id": "tudou",
+          "name": "土豆",
+          "category": "veg",
+          "amount": "2 个",
+          "role": "main"
+        },
+        {
+          "id": "mianfen",
+          "name": "面粉",
+          "category": "grain",
+          "amount": "3 大勺",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱花）",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        },
+        {
+          "id": "shiyongyou",
+          "name": "食用油",
+          "category": "season",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "土豆擦成丝，用清水漂洗后沥干。",
+        "加入面粉、葱花和盐拌匀。",
+        "平底锅热油，将土豆丝压成饼状放入。",
+        "中小火煎至两面金黄即可。"
+      ],
+      "tips": [
+        "土豆丝沥干后再拌面粉，饼更容易成型。"
+      ],
+      "categoryName": "早餐"
+    }
+  },
+  "yumi-wotou": {
+    "status": "ok",
+    "data": {
+      "id": "yumi-wotou",
+      "name": "玉米窝头",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "time": 40,
+      "servings": 3,
+      "taste": "清甜",
+      "summary": "玉米面蒸成的窝头带着天然甜香，搭配一碗粥，简单又实在。",
+      "ingredients": [
+        {
+          "id": "yumimian",
+          "name": "玉米面",
+          "category": "grain",
+          "amount": "250 克",
+          "role": "main"
+        },
+        {
+          "id": "mianfen",
+          "name": "面粉",
+          "category": "grain",
+          "amount": "50 克",
+          "role": "main"
+        }
+      ],
+      "steps": [
+        "玉米面与面粉混合，加少许温水和成较硬的面团。",
+        "分成小剂子，捏成中间凹陷的窝头形状。",
+        "蒸锅上汽后，窝头放入，大火蒸 20 分钟。",
+        "关火焖 3 分钟再取出，避免回缩。"
+      ],
+      "tips": [
+        "玉米面较粗，水要一次加够，不然不易成团。"
+      ],
+      "categoryName": "早餐"
+    }
+  },
+  "zhengjiao-roufeng": {
+    "status": "ok",
+    "data": {
+      "id": "zhengjiao-roufeng",
+      "name": "猪肉蒸饺",
+      "category": "breakfast",
+      "difficulty": "medium",
+      "time": 40,
+      "servings": 3,
+      "taste": "咸鲜",
+      "summary": "饺子皮包入鲜肉与汤汁，一口咬开汁水满溢，是早茶里的经典。",
+      "ingredients": [
+        {
+          "id": "jiaozipi",
+          "name": "饺子皮",
+          "category": "grain",
+          "amount": "20 张",
+          "role": "main"
+        },
+        {
+          "id": "wuhuarou",
+          "name": "五花肉",
+          "category": "meat",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "dacong",
+          "name": "大葱",
+          "category": "veg",
+          "amount": "1 根（葱末）",
+          "role": "seasoning"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "2 片（姜末）",
+          "role": "seasoning"
+        },
+        {
+          "id": "shengchou",
+          "name": "生抽",
+          "category": "season",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "xiangyou",
+          "name": "香油",
+          "category": "season",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        },
+        {
+          "id": "yan",
+          "name": "盐",
+          "category": "season",
+          "amount": "适量",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "肉馅加入生抽、姜末、葱末、盐和香油，加少许水搅打至上劲。",
+        "饺子皮中央放入馅料，对折捏出褶子。",
+        "蒸锅铺上湿纱布，饺子之间留出空隙。",
+        "大火蒸 8–10 分钟至肉馅熟透即可。"
+      ],
+      "tips": [
+        "肉馅加少量冰水搅打，口感更多汁。"
+      ],
+      "categoryName": "早餐"
+    }
+  },
+  "hongdou-sha": {
+    "status": "ok",
+    "data": {
+      "id": "hongdou-sha",
+      "name": "红豆沙",
+      "category": "dessert",
+      "difficulty": "medium",
+      "time": 90,
+      "servings": 4,
+      "taste": "甜糯",
+      "summary": "红豆煮到开花、捣成细沙，甜而不腻，可以直接喝，也能做馅料。",
+      "ingredients": [
+        {
+          "id": "hongdou",
+          "name": "红豆",
+          "category": "grain",
+          "amount": "200 克",
+          "role": "main"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "100 克",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "红豆洗净，浸泡一夜。",
+        "加入足量水，大火烧开后转小火煮 60 分钟，至红豆软烂。",
+        "用勺子压碎部分红豆，或用料理机打成细沙。",
+        "加入冰糖，小火边煮边搅，至浓稠即可。"
+      ],
+      "tips": [
+        "泡豆时间足够，煮的时间会大大缩短。",
+        "冰糖最后加，避免红豆变硬。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  },
+  "mangguo-ximi-lu": {
+    "status": "ok",
+    "data": {
+      "id": "mangguo-ximi-lu",
+      "name": "芒果西米露",
+      "category": "dessert",
+      "difficulty": "easy",
+      "time": 25,
+      "servings": 2,
+      "taste": "香甜清爽",
+      "summary": "芒果、椰奶与西米的组合，夏天冰镇后口感清凉，甜度可以自己控制。",
+      "ingredients": [
+        {
+          "id": "mangguo",
+          "name": "芒果",
+          "category": "fruit",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "ximi",
+          "name": "西米",
+          "category": "grain",
+          "amount": "50 克",
+          "role": "main"
+        },
+        {
+          "id": "niunai",
+          "name": "牛奶",
+          "category": "soy",
+          "amount": "200 毫升",
+          "role": "main"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "1 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "西米放入沸水中煮 10 分钟，中途搅动，直到中间只剩一点白芯。",
+        "关火加盖焖 10 分钟，过冷水沥干。",
+        "芒果去皮切块，取一半打成芒果泥。",
+        "碗中放西米，加入牛奶和冰糖，铺上芒果块，倒上芒果泥。",
+        "冷藏 30 分钟后食用。"
+      ],
+      "tips": [
+        "西米煮好后过冷水，可防止粘连。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  },
+  "suannai-shuiguo-bei": {
+    "status": "ok",
+    "data": {
+      "id": "suannai-shuiguo-bei",
+      "name": "酸奶水果杯",
+      "category": "dessert",
+      "difficulty": "easy",
+      "time": 10,
+      "servings": 1,
+      "taste": "清甜酸爽",
+      "summary": "一杯酸奶、几样水果，不需要任何烹饪，适合早餐或下午茶。",
+      "ingredients": [
+        {
+          "id": "suannai",
+          "name": "酸奶",
+          "category": "soy",
+          "amount": "1 杯（约 150 克）",
+          "role": "main"
+        },
+        {
+          "id": "pingguo",
+          "name": "苹果",
+          "category": "fruit",
+          "amount": "半个",
+          "role": "main"
+        },
+        {
+          "id": "boluo",
+          "name": "菠萝",
+          "category": "fruit",
+          "amount": "4 片",
+          "role": "main"
+        },
+        {
+          "id": "caomei",
+          "name": "草莓",
+          "category": "fruit",
+          "amount": "5 颗",
+          "role": "main"
+        },
+        {
+          "id": "fengmi",
+          "name": "蜂蜜",
+          "category": "sweet",
+          "amount": "1 小勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "苹果、菠萝切小丁，草莓切片。",
+        "杯底铺一层水果，倒入酸奶。",
+        "再铺一层水果，淋上蜂蜜。",
+        "冷藏 10 分钟后食用。"
+      ],
+      "tips": [
+        "选用原味酸奶，可以自由搭配水果。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  },
+  "yiner-lianzi-geng": {
+    "status": "ok",
+    "data": {
+      "id": "yiner-lianzi-geng",
+      "name": "银耳莲子羹",
+      "category": "dessert",
+      "difficulty": "medium",
+      "time": 90,
+      "servings": 3,
+      "taste": "清甜软糯",
+      "summary": "银耳煮到胶质丰润，加入莲子与红枣，一碗温润甘甜，适合秋冬夜晚。",
+      "ingredients": [
+        {
+          "id": "yiner",
+          "name": "银耳",
+          "category": "dry",
+          "amount": "1 朵（干）",
+          "role": "main"
+        },
+        {
+          "id": "lianzi",
+          "name": "莲子",
+          "category": "dry",
+          "amount": "30 克",
+          "role": "main"
+        },
+        {
+          "id": "hongzao",
+          "name": "红枣",
+          "category": "dry",
+          "amount": "5 颗",
+          "role": "seasoning"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "银耳泡发，去掉硬根，撕成小朵。",
+        "莲子泡软，去掉莲芯。",
+        "锅中加水，放入银耳大火煮开后转小火煮 40 分钟。",
+        "加入莲子和红枣，再煮 20 分钟。",
+        "加冰糖调味，煮至浓稠即可。"
+      ],
+      "tips": [
+        "银耳要小火慢煮，胶质才会丰富。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  },
+  "jiang-zhuang-nai": {
+    "status": "ok",
+    "data": {
+      "id": "jiang-zhuang-nai",
+      "name": "姜撞奶",
+      "category": "dessert",
+      "difficulty": "easy",
+      "time": 20,
+      "servings": 2,
+      "taste": "姜香微甜",
+      "summary": "姜汁与牛奶相撞，凝成嫩滑的奶冻，香气温和，冬天最舒服。",
+      "ingredients": [
+        {
+          "id": "niunai",
+          "name": "牛奶",
+          "category": "soy",
+          "amount": "250 毫升",
+          "role": "main"
+        },
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "1 小块（约 20 克）",
+          "role": "main"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "生姜捣碎，加少量温水挤出姜汁，过滤去渣。",
+        "牛奶加冰糖小火加热至温热（约 60 摄氏度），不要沸腾。",
+        "将姜汁缓缓倒入牛奶中，轻轻搅拌。",
+        "静置 10 分钟，待其凝固后即可食用。"
+      ],
+      "tips": [
+        "牛奶温度不宜过高，否则无法凝固。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  },
+  "jiaotang-bu-ding": {
+    "status": "ok",
+    "data": {
+      "id": "jiaotang-bu-ding",
+      "name": "焦糖布丁",
+      "category": "dessert",
+      "difficulty": "medium",
+      "time": 60,
+      "servings": 4,
+      "taste": "香甜焦香",
+      "summary": "蛋奶液蒸至嫩滑，表面淋上焦糖，口感丝滑，是西式甜点的入门款。",
+      "ingredients": [
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "3 个",
+          "role": "main"
+        },
+        {
+          "id": "niunai",
+          "name": "牛奶",
+          "category": "soy",
+          "amount": "250 毫升",
+          "role": "main"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "80 克",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "白糖加少量水小火熬至琥珀色，倒入模具底部。",
+        "牛奶加热至温热，加入糖搅匀。",
+        "鸡蛋打散，缓缓倒入牛奶中，过筛去除气泡。",
+        "将蛋奶液倒入模具，盖上保鲜膜。",
+        "蒸锅小火蒸 15 分钟，关火焖 5 分钟，冷藏后倒扣即可。"
+      ],
+      "tips": [
+        "蒸的时候火不要太大，表面才会光滑无孔。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  },
+  "nailao-shuangpi-nai": {
+    "status": "ok",
+    "data": {
+      "id": "nailao-shuangpi-nai",
+      "name": "双皮奶",
+      "category": "dessert",
+      "difficulty": "medium",
+      "time": 30,
+      "servings": 2,
+      "taste": "奶香顺滑",
+      "summary": "牛奶蒸出两层奶皮，口感细滑，是岭南甜品中的经典。",
+      "ingredients": [
+        {
+          "id": "niunai",
+          "name": "牛奶",
+          "category": "soy",
+          "amount": "300 毫升",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "1 个",
+          "role": "main"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "2 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "牛奶加冰糖小火煮至糖化，关火放凉。",
+        "鸡蛋打散，与放凉的牛奶混合，过筛。",
+        "将蛋奶液倒入碗中，表面撇去泡沫。",
+        "蒸锅小火蒸 12 分钟，关火焖 3 分钟。",
+        "放凉后冷藏，表面形成的奶皮即为双皮奶。"
+      ],
+      "tips": [
+        "牛奶不要煮沸，否则奶皮不够厚。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  },
+  "hongzao-huangtang-cha": {
+    "status": "ok",
+    "data": {
+      "id": "hongzao-huangtang-cha",
+      "name": "红枣黑糖姜茶",
+      "category": "dessert",
+      "difficulty": "easy",
+      "time": 25,
+      "servings": 2,
+      "taste": "甜辣暖身",
+      "summary": "姜片与红枣同煮，黑糖的醇厚让这杯暖茶驱寒又好喝。",
+      "ingredients": [
+        {
+          "id": "jiang",
+          "name": "生姜",
+          "category": "veg",
+          "amount": "4 片",
+          "role": "main"
+        },
+        {
+          "id": "hongzao",
+          "name": "红枣",
+          "category": "dry",
+          "amount": "5 颗",
+          "role": "main"
+        },
+        {
+          "id": "huangtang",
+          "name": "红糖",
+          "category": "sweet",
+          "amount": "30 克",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "姜切片，红枣去核或切开。",
+        "锅中加水，放入姜片和红枣。",
+        "大火煮开后转小火煮 15 分钟。",
+        "加入黑糖搅匀，煮至溶化即可。"
+      ],
+      "tips": [
+        "黑糖最后加，香气更浓郁。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  },
+  "ningmeng-dan-tian": {
+    "status": "ok",
+    "data": {
+      "id": "ningmeng-dan-tian",
+      "name": "柠檬蛋白甜挞",
+      "category": "dessert",
+      "difficulty": "hard",
+      "time": 60,
+      "servings": 6,
+      "taste": "酸甜清爽",
+      "summary": "柠檬奶油馅配上酥脆挞皮，顶部一层蛋白酥，清新又有层次。",
+      "image": "/images/food-dessert.jpg",
+      "ingredients": [
+        {
+          "id": "mianfen",
+          "name": "面粉",
+          "category": "grain",
+          "amount": "150 克（挞皮）",
+          "role": "main"
+        },
+        {
+          "id": "huangyou",
+          "name": "黄油",
+          "category": "soy",
+          "amount": "80 克",
+          "role": "main"
+        },
+        {
+          "id": "jidan",
+          "name": "鸡蛋",
+          "category": "soy",
+          "amount": "3 个",
+          "role": "main"
+        },
+        {
+          "id": "chengzi",
+          "name": "橙子",
+          "category": "fruit",
+          "amount": "1 个（取汁与皮屑）",
+          "role": "main"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "80 克",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "黄油软化，加入面粉和少许糖揉成面团，压入挞模。",
+        "挞皮铺上烘焙纸，压上重石，180 摄氏度烤 15 分钟，取出晾凉。",
+        "蛋黄与柠檬汁、柠檬皮屑、部分糖拌匀，隔水加热至浓稠，制成柠檬馅。",
+        "蛋白加剩余糖打至硬性发泡，做成蛋白霜。",
+        "挞壳中注入柠檬馅，铺上蛋白霜，用喷枪或烤箱上色。"
+      ],
+      "tips": [
+        "柠檬馅要隔水加热，避免蛋黄结块。",
+        "蛋白霜要尽快上色，以免塌陷。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  },
+  "huasheng-tang": {
+    "status": "ok",
+    "data": {
+      "id": "huasheng-tang",
+      "name": "花生汤",
+      "category": "dessert",
+      "difficulty": "easy",
+      "time": 60,
+      "servings": 3,
+      "taste": "香甜软糯",
+      "summary": "花生煮到软烂，汤汁绵香，是冬天里最朴素的一碗甜汤。",
+      "ingredients": [
+        {
+          "id": "huasheng",
+          "name": "花生",
+          "category": "dry",
+          "amount": "100 克",
+          "role": "main"
+        },
+        {
+          "id": "yiner",
+          "name": "银耳",
+          "category": "dry",
+          "amount": "半朵（可选）",
+          "role": "main"
+        },
+        {
+          "id": "bingtang",
+          "name": "冰糖",
+          "category": "sweet",
+          "amount": "3 大勺",
+          "role": "seasoning"
+        }
+      ],
+      "steps": [
+        "花生洗净，浸泡 2 小时。",
+        "加入足量水，大火烧开后转小火煮 45 分钟。",
+        "加入泡软的银耳（可选）继续煮 15 分钟。",
+        "加冰糖调味，煮至软烂即可。"
+      ],
+      "tips": [
+        "花生要泡透，煮的时间才会短。"
+      ],
+      "categoryName": "甜品饮品"
+    }
+  }
+}

@@ -142,7 +142,7 @@ onMounted(() => {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -185,7 +185,7 @@ onMounted(() => {
 
 .planner-slot {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
 }
 
@@ -198,7 +198,7 @@ onMounted(() => {
 .planner-item p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -214,7 +214,7 @@ onMounted(() => {
 .planner-foot {
   margin: 12px 0 0;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 

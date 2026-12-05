@@ -182,6 +182,7 @@ interface CanteenResponse {
 }
 
 const config = useRuntimeConfig()
+const { fetchCanteenList } = useCatalogFallback()
 const route = useRoute()
 const canteenFilter = ref('')
 const budgetFilter = ref('')
@@ -191,7 +192,7 @@ const activeWindowId = computed(() => typeof route.query.window === 'string' ? r
 
 const { data, pending, error } = await useAsyncData(
   'canteens',
-  () => $fetch<CanteenResponse>(`${config.public.apiBase}/api/canteens.php`),
+  () => fetchCanteenList<CanteenResponse>(),
 )
 
 const canteens = computed<Canteen[]>(() => data.value?.canteens ?? [])
@@ -291,7 +292,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
   margin: 0 0 5px;
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -335,7 +336,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
 
 .now-item > span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .now-item strong {
@@ -346,7 +347,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
 .now-item small {
   margin-top: auto;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .canteen-strip {
@@ -391,19 +392,19 @@ useHead({ title: '食堂窗口 · 食上最强' })
   display: block;
   margin-top: 2px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .canteen-card p {
   display: none;
   margin: 5px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .canteen-card > span:last-child {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -430,7 +431,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
 
 .browser-head > span {
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .filters {
@@ -454,7 +455,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
 .filter-group > span {
   margin-right: 3px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .filter-group button {
@@ -464,7 +465,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
   background: transparent;
   color: var(--faint);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -479,7 +480,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
   border: 1px dashed var(--line-strong);
   border-radius: 14px;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -515,7 +516,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
 
 .window-card header span:first-child {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .window-card h3 {
@@ -528,7 +529,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
   flex: none;
   padding: 4px 7px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .crowd-pill.low {
@@ -549,7 +550,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
 .window-card > p {
   margin: 11px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -567,7 +568,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
   align-items: center;
   gap: 4px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .signature-list {
@@ -580,7 +581,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
 
 .signature-list > span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .signature-list a {
@@ -588,7 +589,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -617,7 +618,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
   border-radius: 999px;
   background: var(--surface);
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .window-card footer a {
@@ -625,7 +626,7 @@ useHead({ title: '食堂窗口 · 食上最强' })
   align-items: center;
   gap: 3px;
   color: var(--tone);
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
   white-space: nowrap;
 }

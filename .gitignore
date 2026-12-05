@@ -42,6 +42,8 @@ out/
 
 # Go
 bin/
+!backend/bin/
+!backend/bin/**
 *.exe
 *.test
 
@@ -99,3 +101,7 @@ clients/android/dist/
 # Gradle wrapper 的 jar 是工程的一部分，必须提交，
 # 否则别人克隆下来 ./gradlew 跑不起来
 !clients/android/gradle/wrapper/gradle-wrapper.jar
+backend/database/
+backend/src/Support/Database.php
+backend/bin/db-migrate.php
+backend/bin/import-json.php

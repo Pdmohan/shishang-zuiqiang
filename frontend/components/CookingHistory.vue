@@ -95,7 +95,7 @@ function timeText(value: string): string {
 .history-head p:not(.panel-kicker) {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .history-stats {
@@ -103,7 +103,7 @@ function timeText(value: string): string {
   flex-wrap: wrap;
   gap: 8px 18px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .history-stats strong {
@@ -136,13 +136,13 @@ function timeText(value: string): string {
 
 .history-empty p {
   margin: 4px 0 0;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .history-empty a {
   margin-left: auto;
   color: var(--accent);
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -195,12 +195,12 @@ function timeText(value: string): string {
   display: block;
   margin-top: 3px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .history-item time {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
 }
 

@@ -6,7 +6,7 @@
       width: `${size}px`,
       height: `${size}px`,
       background: avatarColorValue(color),
-      fontSize: `${Math.max(10, Math.round(size * 0.42))}px`,
+      fontSize: `${Math.max(12, Math.round(size * 0.42))}px`,
     }"
   >
     {{ emoji || '食' }}

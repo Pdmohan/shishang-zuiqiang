@@ -152,7 +152,7 @@ const rhythm = computed(() => {
 .flavor-copy > p:not(.panel-kicker) {
   margin: 9px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -172,7 +172,7 @@ const rhythm = computed(() => {
   border-radius: 999px;
   background: var(--gold-soft);
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .flavor-bars {
@@ -192,7 +192,7 @@ const rhythm = computed(() => {
   align-items: center;
   gap: 6px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .flavor-label :deep(.iconify) {
@@ -217,7 +217,7 @@ const rhythm = computed(() => {
 .flavor-row em {
   color: var(--faint);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   text-align: right;
 }
@@ -231,7 +231,7 @@ const rhythm = computed(() => {
 
 .rhythm-kicker {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -246,7 +246,7 @@ const rhythm = computed(() => {
 .rhythm-card p {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -264,7 +264,7 @@ const rhythm = computed(() => {
   border-radius: 999px;
   background: var(--surface-soft);
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 @media (max-width: 1050px) {

@@ -144,7 +144,7 @@ onBeforeUnmount(stopTimer)
   margin: 0 0 4px;
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -158,7 +158,7 @@ onBeforeUnmount(stopTimer)
 .timer-copy p:not(.panel-kicker) {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -178,7 +178,7 @@ onBeforeUnmount(stopTimer)
   padding: 0 10px;
   border-radius: 999px;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -252,7 +252,7 @@ onBeforeUnmount(stopTimer)
 
 .dial-copy span {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.06em;
 }
 

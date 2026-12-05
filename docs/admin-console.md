@@ -32,7 +32,7 @@ ADMIN_USERNAMES=admin01,teacher php -S 127.0.0.1:8000 -t public
 
 ### 本地首次进入
 
-账号数据存在 `backend/storage/users/users.json`，属于本地运行产物（已被 `.gitignore` 忽略）。首次验证时先注册一个账号，再登录进后台：
+账号数据存在 MySQL `users` 表。首次验证时先注册一个账号，再登录进后台：
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/auth/register.php \
@@ -40,7 +40,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
   -d '{"username":"admin01","password":"admin123456","displayName":"管理员"}'
 ```
 
-注册后打开 http://localhost:3000/admin ，用同一账号登录即可。清空 `users.json` 相当于重置所有账号。
+注册后打开 http://localhost:3000/admin ，用同一账号登录即可。清空 `users` 表相当于重置所有账号。
 
 ## 功能模块
 
@@ -57,7 +57,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 
 ## 用户管理
 
-账号数据来自 `backend/storage/users/users.json`，字段与前台注册完全一致，因此后台新增的账号可以立刻在前台登录。
+账号数据来自 MySQL `users` 表，字段与前台注册完全一致，因此后台新增的账号可以立刻在前台登录。
 
 - **在线判定**：扫描 `backend/storage/sessions/`，读取每个会话文件里的 `user_id` 与修改时间；
   **30 分钟内有活动视为在线**。纯只读，不修改任何会话。
@@ -65,12 +65,12 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 - **当前账号**：表格中标记「本人」，删除按钮禁用——不能删掉自己正在用的号。
 - **删除账号**会同时销毁该账号的全部会话文件，使其立即掉线，不会留下可用的登录态。
 - **重置密码**通过 `password_hash` 重新生成哈希，不存明文。
-- **收藏数**（本版新增）：收藏已从浏览器 `localStorage` 迁移到账号级存储
-  `backend/storage/favorites/<userId>.json`，用户表直接显示服务端真实数量。
+- **收藏数**：收藏已从浏览器 `localStorage` 迁移到 MySQL `favorites` 表，
+  用户表直接显示服务端真实数量。
   未登录时点的心形仍只存访客本地，登录后由前端调用 `merge` 自动并入账号。
-- 删除账号时会一并清掉该账号的收藏文件、菜单文件与全部会话。
-- **菜单数**（本版新增）：用户在前台「收藏页 → 保存菜单」保存的搭配，
-  存在 `backend/storage/menus/<userId>.json`，后台直接显示数量，方便判断功能使用情况。
+- 删除账号时会一并清掉该账号的收藏、菜单、投稿与全部会话。
+- **菜单数**：用户在前台「收藏页 → 保存菜单」保存的搭配写入 `menu_plans` /
+  `menu_plan_items` 表，后台直接显示数量，方便判断功能使用情况。
 - 用户名唯一性在写入时校验（不区分大小写），冲突返回 `409`。
 
 ## 操作日志
@@ -148,7 +148,7 @@ curl -X POST http://127.0.0.1:8000/api/auth/register.php \
 
 ## 投稿审核
 
-- 投稿保存在 `backend/storage/community/community.json`，状态为 `pending` / `approved` / `rejected`。
+- 投稿保存在 MySQL `submissions` 表，状态为 `pending` / `approved` / `rejected`。
 - 后台只允许处理 `pending` 投稿，重复操作返回 `409`。
 - 通过时自动生成 `user-<hash>` 形式的菜谱 id，并检查与现有菜谱不冲突。
 - **收录前会按当前数据重新校验**：投稿是几天前提交的，期间分类可能被删、食材可能下架。校验不通过返回 `422`，并在 `errors` 里说明是哪一项，此时应该退回让作者修正，而不是硬写进菜谱库；已下架但仍有其他有效食材时，会剔除该食材并在响应 `data.droppedIngredients` 里列出。

@@ -233,6 +233,7 @@ interface FridgeResponse {
 }
 
 const config = useRuntimeConfig()
+const { fetchIngredientList, fetchFridgeMatches } = useCatalogFallback()
 const category = ref('')
 const keyword = ref('')
 const selectedIds = ref<string[]>([])
@@ -244,7 +245,7 @@ let requestSequence = 0
 
 const { data } = await useAsyncData(
   'fridge-ingredients',
-  () => $fetch<IngredientList>(`${config.public.apiBase}/api/ingredients.php`),
+  () => fetchIngredientList<IngredientList>(),
 )
 
 const categories = computed<Category[]>(() => data.value?.categories ?? [])
@@ -336,9 +337,7 @@ async function loadMatches() {
   error.value = false
 
   try {
-    const response = await $fetch<FridgeResponse>(`${config.public.apiBase}/api/fridge.php`, {
-      query: { ids: selectedIds.value.join(',') },
-    })
+    const response = await fetchFridgeMatches<FridgeResponse>(selectedIds.value)
 
     if (sequence === requestSequence) results.value = response.data
   } catch {
@@ -412,7 +411,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   margin: 0 0 4px;
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -430,7 +429,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -444,13 +443,13 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .selected-label {
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .selected-box p {
   margin: 6px 0 0;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .selected-chips {
@@ -470,7 +469,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: var(--gold-soft);
   color: var(--gold);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -480,7 +479,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .quick-row > span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -499,7 +498,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: transparent;
   color: var(--faint);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -570,7 +569,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   text-align: left;
   cursor: pointer;
 }
@@ -611,7 +610,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .results-head > span {
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .results-empty {
@@ -662,7 +661,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -719,7 +718,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .card-category {
   color: var(--tone-glow);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .card-top h3 {
@@ -731,7 +730,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 .card-top p {
   margin: 4px 0 0;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .card-summary {
@@ -739,7 +738,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   overflow: hidden;
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -753,7 +752,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
 
 .match-block > span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .match-chips {
@@ -768,7 +767,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 8%, transparent);
   color: var(--accent);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .missing-block {
@@ -781,7 +780,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   border-radius: 9px;
   background: var(--gold-soft);
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .missing-block.ready {
@@ -796,7 +795,7 @@ useHead({ title: '冰箱模式 · 食上最强' })
   margin-top: auto;
   padding-top: 12px;
   color: var(--tone-glow);
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
 }
 

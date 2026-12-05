@@ -2031,7 +2031,7 @@ useHead({
 
 .admin-brand-text { display: flex; flex-direction: column; min-width: 0; }
 .admin-brand-text strong { font-size: 14px; letter-spacing: 0.01em; }
-.admin-brand-text small { color: var(--tblr-secondary); font-size: 11px; }
+.admin-brand-text small { color: var(--tblr-secondary); font-size: 12px; }
 
 .admin-side .navbar-collapse {
   display: flex;
@@ -2063,7 +2063,7 @@ useHead({
 
 .admin-side .nav-link-icon { display: inline-flex; flex: none; color: inherit; }
 .admin-side .nav-link-title { flex: 1 1 auto; min-width: 0; }
-.admin-side .badge { font-size: 11px; }
+.admin-side .badge { font-size: 12px; }
 
 /* 深色下 -lt 徽标的文字提亮，保证数字可读 */
 .admin-shell[data-bs-theme='dark'] .badge.bg-primary-lt { color: #9ad8a6 !important; }
@@ -2095,7 +2095,7 @@ useHead({
 .admin-side-note {
   margin: 4px 8px 0;
   color: var(--tblr-secondary);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -2104,7 +2104,7 @@ useHead({
   border-radius: 3px;
   background: var(--tblr-bg-surface-secondary);
   color: var(--tblr-body-color);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* 顶栏 */
@@ -2140,7 +2140,7 @@ useHead({
 
 /* 页面头 */
 .admin-shell .page-header { margin-bottom: 0; }
-.admin-shell .page-pretitle { color: var(--tblr-secondary); font-size: 11px; letter-spacing: 0.08em; }
+.admin-shell .page-pretitle { color: var(--tblr-secondary); font-size: 12px; letter-spacing: 0.08em; }
 .admin-shell .page-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
 
 /* 卡片头里的筛选条 */
@@ -2152,7 +2152,10 @@ useHead({
 
 /* 卡片内小字 */
 .admin-cell-main { font-weight: 600; line-height: 1.4; }
-.admin-id { font-size: 11.5px; }
+.admin-id { font-size: 12px; }
+.admin-shell .subheader { font-size: 12px; }
+.admin-shell table th { font-size: 12px; }
+.admin-shell .badge { font-size: 12px; }
 .admin-cell-clip { max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .admin-user-cell { display: flex; align-items: center; gap: 10px; }
@@ -2160,7 +2163,7 @@ useHead({
 .admin-user-meta .badge { margin-left: 4px; }
 
 .admin-count-pair { display: inline-flex; align-items: baseline; gap: 5px; font-size: 13px; }
-.admin-count-pair i { color: var(--tblr-secondary); font-style: normal; font-size: 11px; }
+.admin-count-pair i { color: var(--tblr-secondary); font-style: normal; font-size: 12px; }
 .admin-count { color: var(--tblr-body-color); font-weight: 600; }
 .admin-count.menu { color: var(--tblr-primary); }
 .admin-count.zero { color: var(--tblr-secondary); font-weight: 400; }
@@ -2222,7 +2225,7 @@ useHead({
   gap: 8px;
   margin-top: 5px;
   color: var(--tblr-secondary);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .admin-log-meta .badge { color: var(--tblr-body-color); font-weight: 500; }
@@ -2268,7 +2271,7 @@ useHead({
 }
 
 .admin-submission-facts div { display: flex; align-items: baseline; gap: 6px; }
-.admin-submission-facts dt { color: var(--tblr-secondary); font-weight: 400; font-size: 11.5px; }
+.admin-submission-facts dt { color: var(--tblr-secondary); font-weight: 400; font-size: 12px; }
 .admin-submission-facts dd { margin: 0; font-size: 13px; font-weight: 600; }
 
 .admin-submission-detail { border-top: var(--tblr-border-width) dashed var(--tblr-border-color); padding-top: 10px; }
@@ -2331,7 +2334,7 @@ useHead({
 .admin-drawer-kicker {
   margin: 0;
   color: var(--tblr-primary);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -2397,7 +2400,7 @@ useHead({
   border-radius: var(--tblr-border-radius);
   background: var(--tblr-primary-lt);
   color: var(--tblr-primary);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -2484,7 +2487,7 @@ useHead({
   margin: 2px 0 6px;
   padding: 0 8px;
   color: var(--tblr-secondary);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -2518,7 +2521,7 @@ useHead({
   padding: 8px 8px 0;
   border-top: var(--tblr-border-width) solid var(--tblr-border-color);
   color: var(--tblr-secondary);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
 }
 

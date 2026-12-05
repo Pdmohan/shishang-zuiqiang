@@ -17,11 +17,11 @@
 
       <section class="feature-grid reveal">
         <NuxtLink
-          v-for="(feature, index) in features"
+          v-for="feature in features"
           :key="feature.to"
           :to="feature.to"
           class="feature-card"
-          :class="`feature-${index % 3}`"
+          :class="`feature-${feature.tone}`"
         >
           <span class="feature-icon">
             <UIcon :name="feature.icon" size="22" />
@@ -65,6 +65,7 @@ const features = [
   {
     to: '/health',
     icon: 'i-ri-heart-pulse-line',
+    tone: 'mint',
     kicker: 'Balanced for you',
     title: '健康饮食',
     description: '结合身体档案、饮食目标和最近做饭记录，生成更平衡的一周饭单。',
@@ -73,6 +74,7 @@ const features = [
   {
     to: '/fridge',
     icon: 'i-ri-fridge-line',
+    tone: 'blue',
     kicker: 'Cook what you have',
     title: '冰箱模式',
     description: '勾选手头食材，看看现在就能做什么，还差哪几样。',
@@ -81,6 +83,7 @@ const features = [
   {
     to: '/planner',
     icon: 'i-ri-calendar-2-line',
+    tone: 'amber',
     kicker: 'Seven day plan',
     title: '一周饭单',
     description: '把午饭和晚饭排进七天，自动汇总购物清单。',
@@ -89,6 +92,7 @@ const features = [
   {
     to: '/canteens',
     icon: 'i-ri-store-3-line',
+    tone: 'teal',
     kicker: 'Campus windows',
     title: '食堂窗口',
     description: '看营业时间、人均预算、排队情况和招牌菜。',
@@ -97,6 +101,7 @@ const features = [
   {
     to: '/meetups',
     icon: 'i-ri-group-line',
+    tone: 'red',
     kicker: 'Better together',
     title: '拼饭广场',
     description: '发起或加入一顿饭，和同校同学一起探索新窗口。',
@@ -105,6 +110,7 @@ const features = [
   {
     to: '/submit',
     icon: 'i-ri-quill-pen-line',
+    tone: 'magenta',
     kicker: 'Your recipe',
     title: '投稿菜谱',
     description: '把家里的拿手菜写进校园菜谱库，等待后台审核。',
@@ -113,6 +119,7 @@ const features = [
   {
     to: '/account',
     icon: 'i-ri-fire-line',
+    tone: 'violet',
     kicker: 'Cooking log',
     title: '做饭记录',
     description: '完成做饭模式后自动记录，看看自己最近开了几次火。',
@@ -136,7 +143,7 @@ useHead({ title: '探索 · 食上最强' })
 }
 
 .feature-card {
-  --feature-tone: var(--accent);
+  --feature-tone: var(--feature-tone-dark, var(--accent));
   position: relative;
   display: flex;
   flex-direction: column;
@@ -172,12 +179,16 @@ useHead({ title: '探索 · 食上最强' })
   transform: translateY(-4px);
 }
 
-.feature-1 {
-  --feature-tone: #c58f3f;
-}
+.feature-mint { --feature-tone-dark: #9fdcae; --feature-tone-light: #347a52; }
+.feature-teal { --feature-tone-dark: #7fd8cb; --feature-tone-light: #176e62; }
+.feature-blue { --feature-tone-dark: #93b1f0; --feature-tone-light: #3a5a9e; }
+.feature-amber { --feature-tone-dark: #e8c66e; --feature-tone-light: #86611c; }
+.feature-red { --feature-tone-dark: #ef8f8f; --feature-tone-light: #a13f3f; }
+.feature-magenta { --feature-tone-dark: #eb8fd6; --feature-tone-light: #9b357f; }
+.feature-violet { --feature-tone-dark: #b49cf0; --feature-tone-light: #6546a4; }
 
-.feature-2 {
-  --feature-tone: #8f7cc0;
+html[data-theme="light"] .feature-card {
+  --feature-tone: var(--feature-tone-light, var(--accent));
 }
 
 .feature-icon {
@@ -208,7 +219,7 @@ useHead({ title: '探索 · 食上最强' })
 .feature-card p {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -260,7 +271,7 @@ useHead({ title: '探索 · 食上最强' })
   max-width: 520px;
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -276,7 +287,7 @@ useHead({ title: '探索 · 食上最强' })
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .note-route i {

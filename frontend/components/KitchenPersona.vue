@@ -237,7 +237,7 @@ function openRandomFavorite() {
   bottom: 11px;
   color: rgba(255, 255, 255, 0.36);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 8px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.12em;
 }
@@ -253,7 +253,7 @@ function openRandomFavorite() {
 
 .persona-owner {
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -290,12 +290,12 @@ function openRandomFavorite() {
 
 .persona-traits small {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .persona-traits strong {
   color: var(--text);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .persona-action {
@@ -310,7 +310,7 @@ function openRandomFavorite() {
 
 .action-label {
   color: var(--faint);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -318,7 +318,7 @@ function openRandomFavorite() {
 .persona-action p {
   margin: 9px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -328,7 +328,7 @@ function openRandomFavorite() {
   gap: 5px;
   margin-top: 12px;
   color: var(--tone-glow);
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -345,7 +345,7 @@ function openRandomFavorite() {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 9px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -359,7 +359,7 @@ function openRandomFavorite() {
   margin-top: auto;
   padding-top: 12px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   text-decoration: none;
 }
 

@@ -8,7 +8,7 @@
         title="食材"
         lead="选择一种食材，查看它的挑选与储存要点，以及能做出哪些菜。"
         icon="i-ri-leaf-line"
-        :images="['/images/food-chicken.jpg', '/images/food-dessert.jpg', '/images/food-noodle.jpg']"
+        :images="[asset('/images/food-chicken.jpg'), asset('/images/food-dessert.jpg'), asset('/images/food-noodle.jpg')]"
         :stats="heroStats"
       />
 
@@ -197,6 +197,8 @@ interface IngredientResponse {
 
 const route = useRoute()
 const config = useRuntimeConfig()
+const asset = useAssetPath()
+const { fetchIngredientList, fetchIngredientDetail } = useCatalogFallback()
 
 const category = ref(typeof route.query.category === 'string' ? route.query.category : '')
 const keyword = ref('')
@@ -204,7 +206,7 @@ const selectedId = computed(() => (typeof route.query.id === 'string' ? route.qu
 
 const { data: list, pending: listPending, error: listError } = await useAsyncData(
   'ingredient-list',
-  () => $fetch<IngredientList>(`${config.public.apiBase}/api/ingredients.php`),
+  () => fetchIngredientList<IngredientList>(),
 )
 
 // 与菜谱详情同理：useAsyncData 的回调不能返回 null，否则会被判定为没拿到数据，
@@ -214,7 +216,7 @@ const MISSING = { __missing: true } as unknown as IngredientDetail
 const { data: detailData, pending: detailPending } = await useAsyncData(
   () => `ingredient-${selectedId.value}`,
   () => (selectedId.value
-    ? $fetch<IngredientResponse>(`${config.public.apiBase}/api/ingredient.php`, { query: { id: selectedId.value } })
+    ? fetchIngredientDetail<IngredientResponse>(selectedId.value)
       .then(res => res.data)
       .catch(() => MISSING)
     : Promise.resolve(MISSING)),

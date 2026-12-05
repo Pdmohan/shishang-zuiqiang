@@ -3,7 +3,7 @@
     <SiteHeader />
 
     <main>
-      <div id="top" class="hero-wrap">
+      <div id="top" class="hero-wrap" :style="{ '--hero-image': heroImage }">
         <section class="page-shell hero">
           <div class="hero-copy">
             <p class="eyebrow rise" style="--d: 0ms"><span class="eyebrow-line" />校园美食 · 每日灵感</p>
@@ -86,7 +86,7 @@
             :style="{ '--reveal-delay': `${index * 80}ms` }"
           >
             <div class="food-photo">
-              <img :src="food.image" :alt="food.name" loading="lazy">
+              <img :src="asset(food.image)" :alt="food.name" loading="lazy">
               <span class="food-tag">{{ food.tag }}</span>
             </div>
             <div class="food-body">
@@ -207,7 +207,10 @@
           <h2>一个人吃饭？不如找个饭搭子。</h2>
           <p>发布拼饭邀请，和同校同学一起发现新口味。</p>
         </div>
-        <span class="soon-btn" aria-disabled="true">拼饭功能即将开放</span>
+        <NuxtLink to="/meetups" class="soon-btn">
+          <UIcon name="i-ri-group-line" size="16" />
+          进入拼饭广场
+        </NuxtLink>
       </section>
     </main>
 
@@ -270,6 +273,9 @@ interface MenuRecipe {
 }
 
 const config = useRuntimeConfig()
+const asset = useAssetPath()
+const { fetchRecipeList, fetchIngredientList } = useCatalogFallback()
+const heroImage = `url('${asset('/images/hero-dining.jpg')}')`
 const apiState = ref<'checking' | 'online' | 'offline'>('checking')
 const apiMessage = computed(() => {
   if (apiState.value === 'online') return '后端 API 已连接'
@@ -411,8 +417,8 @@ const featuredFoods = [
 onMounted(async () => {
   const [healthResult, recipeResult, ingredientResult] = await Promise.allSettled([
     $fetch<ApiHealth>(`${config.public.apiBase}/api/health.php`),
-    $fetch<RecipeList>(`${config.public.apiBase}/api/recipes.php`),
-    $fetch<IngredientList>(`${config.public.apiBase}/api/ingredients.php`),
+    fetchRecipeList<RecipeList>(),
+    fetchIngredientList<IngredientList>(),
   ])
 
   apiState.value = healthResult.status === 'fulfilled' && healthResult.value.status === 'ok'
@@ -495,7 +501,7 @@ onMounted(async () => {
   background:
     radial-gradient(900px 620px at 78% 28%, rgba(213, 237, 139, 0.10), transparent 62%),
     linear-gradient(90deg, #0b0c0a 0%, rgba(11, 12, 10, 0.88) 40%, rgba(11, 12, 10, 0.5) 100%),
-    url('/images/hero-dining.jpg') center 40% / cover no-repeat,
+    var(--hero-image) center 40% / cover no-repeat,
     #0b0c0a;
 }
 .hero-wrap::after {
@@ -552,7 +558,7 @@ onMounted(async () => {
 .menu-list h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
 .menu-list p { margin: 0; color: var(--faint); font-size: 12px; }
 .menu-list strong { display: inline-flex; align-items: baseline; gap: 2px; color: var(--accent); font-size: 20px; font-weight: 600; white-space: nowrap; }
-.menu-list strong small { color: var(--faint); font-size: 11px; font-weight: 400; }
+.menu-list strong small { color: var(--faint); font-size: 12px; font-weight: 400; }
 .menu-link:hover h3 { color: var(--accent); }
 .menu-link:hover strong { color: #e3f5a6; }
 .menu-foot { position: relative; margin: 14px 0 0; color: var(--faint); font-size: 12px; letter-spacing: 0.04em; }
@@ -587,7 +593,7 @@ onMounted(async () => {
 .food-tag {
   position: absolute; top: 16px; right: 16px; z-index: 1; padding: 6px 12px; border-radius: 999px;
   background: rgba(11, 12, 10, 0.6); backdrop-filter: blur(8px); border: 1px solid rgba(232, 201, 138, 0.35);
-  color: var(--gold); font-size: 11px; letter-spacing: 0.06em;
+  color: var(--gold); font-size: 12px; letter-spacing: 0.06em;
 }
 .food-body { display: flex; flex-direction: column; flex: 1; padding: 28px 28px 0; }
 .food-no { color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 15px; }
@@ -687,7 +693,7 @@ onMounted(async () => {
   border-radius: 999px;
   background: var(--surface-soft);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .moment-cta {
   display: inline-flex;
@@ -777,8 +783,16 @@ onMounted(async () => {
 .community h2 { margin: 16px 0 14px; font-size: clamp(28px, 3vw, 36px); font-weight: 600; letter-spacing: -0.035em; }
 .community-text p:last-child { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
 .soon-btn {
-  flex: 0 0 auto; padding: 16px 28px; border-radius: 999px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 16px 28px; border-radius: 999px; white-space: nowrap; text-decoration: none;
   border: 1px solid rgba(232, 201, 138, 0.4); color: var(--gold); font-size: 14px; letter-spacing: 0.02em;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.soon-btn:hover {
+  border-color: var(--gold);
+  background: rgba(232, 201, 138, 0.08);
+  color: var(--text);
+  transform: translateY(-2px);
 }
 
 /* Footer */
@@ -831,7 +845,7 @@ onMounted(async () => {
     background:
       radial-gradient(700px 500px at 80% 10%, rgba(213, 237, 139, 0.10), transparent 62%),
       linear-gradient(180deg, rgba(11, 12, 10, 0.55) 0%, rgba(11, 12, 10, 0.92) 70%),
-      url('/images/hero-dining.jpg') center / cover no-repeat,
+      var(--hero-image) center / cover no-repeat,
       #0b0c0a;
   }
   .hero { grid-template-columns: 1fr; gap: 64px; padding: 96px 40px 104px; }

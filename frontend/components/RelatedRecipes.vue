@@ -56,6 +56,7 @@ const props = defineProps<{
 }>()
 
 const config = useRuntimeConfig()
+const { fetchRecipeListByCategory } = useCatalogFallback()
 const difficultyText: Record<string, string> = {
   easy: '新手友好',
   medium: '需要些功夫',
@@ -64,9 +65,7 @@ const difficultyText: Record<string, string> = {
 
 const { data } = await useAsyncData(
   'related-recipes',
-  () => $fetch<RelatedResponse>(`${config.public.apiBase}/api/recipes.php`, {
-    query: { category: props.category },
-  }),
+  () => fetchRecipeListByCategory<RelatedResponse>(props.category),
   { watch: [() => props.category] },
 )
 
@@ -146,7 +145,7 @@ watch(
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
@@ -184,7 +183,7 @@ watch(
 
 .related-card > span {
   color: var(--accent);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -215,7 +214,7 @@ watch(
 }
 
 .related-meta small {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .related-meta :deep(.iconify) {

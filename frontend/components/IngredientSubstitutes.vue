@@ -77,7 +77,7 @@ const groups = computed(() => props.items
   margin: 0 0 4px;
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -90,7 +90,7 @@ const groups = computed(() => props.items
 
 .substitutes-head > span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .substitute-groups {
@@ -121,7 +121,7 @@ const groups = computed(() => props.items
 
 .substitute-original span {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .substitute-original strong {
@@ -147,7 +147,7 @@ const groups = computed(() => props.items
 .option-name {
   overflow: hidden;
   color: var(--text);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -155,7 +155,7 @@ const groups = computed(() => props.items
 
 .option-ratio {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -163,7 +163,7 @@ const groups = computed(() => props.items
   grid-column: 1 / -1;
   margin: 0;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 

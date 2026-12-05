@@ -282,7 +282,7 @@ function dessertHint(recipe: DessertRecipe): string {
 .dessert-no {
   color: var(--faint);
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
   letter-spacing: 0.12em;
 }
@@ -331,7 +331,7 @@ function dessertHint(recipe: DessertRecipe): string {
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
@@ -371,7 +371,7 @@ function dessertHint(recipe: DessertRecipe): string {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
@@ -385,7 +385,7 @@ function dessertHint(recipe: DessertRecipe): string {
 
 .dessert-count {
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .dessert-grid {
@@ -454,7 +454,7 @@ function dessertHint(recipe: DessertRecipe): string {
 .dessert-card small {
   margin-top: 16px;
   color: rgba(255, 255, 255, 0.56);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .dessert-card h3 {
@@ -487,7 +487,7 @@ function dessertHint(recipe: DessertRecipe): string {
   border-radius: 999px;
   background: rgba(8, 9, 7, 0.14);
   color: rgba(255, 255, 255, 0.68);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .dessert-link {
@@ -497,7 +497,7 @@ function dessertHint(recipe: DessertRecipe): string {
   margin-top: auto;
   padding-top: 17px;
   color: var(--dessert-glow);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .dessert-orbit {
@@ -540,7 +540,7 @@ function dessertHint(recipe: DessertRecipe): string {
   gap: 10px;
   margin-top: 14px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .dessert-foot span {

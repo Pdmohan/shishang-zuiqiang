@@ -8,7 +8,7 @@
         title="我的收藏"
         lead="收藏喜欢的菜，下次不知道吃什么时，从这里开始。"
         icon="i-ri-heart-3-line"
-        :images="['/images/food-dessert.jpg', '/images/food-noodle.jpg', '/images/food-chicken.jpg']"
+        :images="[asset('/images/food-dessert.jpg'), asset('/images/food-noodle.jpg'), asset('/images/food-chicken.jpg')]"
         :stats="heroStats"
       >
         <template #actions>
@@ -88,6 +88,7 @@
 <script setup lang="ts">
 const { favorites, ready, syncing, error } = useFavorites()
 const { user } = useAuth()
+const asset = useAssetPath()
 
 const syncState = computed(() => {
   if (syncing.value) return 'syncing'
@@ -239,7 +240,7 @@ useHead({ title: '我的收藏 · 食上最强' })
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--faint);
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
 }
 

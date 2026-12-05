@@ -236,6 +236,7 @@ interface ShoppingDisplayItem {
 }
 
 const config = useRuntimeConfig()
+const { fetchRecipeList, fetchRecipeBatch } = useCatalogFallback()
 const {
   meals,
   plannedRecipes,
@@ -278,7 +279,7 @@ const todayId = computed<PlanDay>(() => {
 
 const { data: recipeData } = await useAsyncData(
   'planner-recipes',
-  () => $fetch<RecipeList>(`${config.public.apiBase}/api/recipes.php`),
+  () => fetchRecipeList<RecipeList>(),
 )
 
 const categories = computed(() => recipeData.value?.categories ?? [])
@@ -344,9 +345,7 @@ watch(detailSignature, async (signature: string) => {
   detailsLoading.value = true
 
   try {
-    const response = await $fetch<BatchResponse>(`${config.public.apiBase}/api/recipe-batch.php`, {
-      query: { ids: signature },
-    })
+    const response = await fetchRecipeBatch<BatchResponse>(signature.split(',').filter(Boolean))
     details.value = Object.fromEntries(response.data.map(recipe => [recipe.id, recipe]))
   } catch {
     details.value = {}
@@ -474,7 +473,7 @@ useHead({ title: '一周饭单 · 食上最强' })
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -513,7 +512,7 @@ useHead({ title: '一周饭单 · 食上最强' })
   margin: 0 0 4px;
   color: var(--accent);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   letter-spacing: 0.08em;
 }
@@ -529,7 +528,7 @@ useHead({ title: '一周饭单 · 食上最强' })
 .planner-head > span,
 .picker-head > span {
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .week-grid {
@@ -565,7 +564,7 @@ useHead({ title: '一周饭单 · 食上最强' })
   border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .day-card header {
@@ -579,18 +578,18 @@ useHead({ title: '一周饭单 · 食上最强' })
 .day-card header span {
   color: var(--faint);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
 }
 
 .day-card header strong {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .day-card header em {
   margin-left: auto;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -626,7 +625,7 @@ useHead({ title: '一周饭单 · 食上最强' })
   align-items: center;
   gap: 3px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .meal-slot strong {
@@ -634,7 +633,7 @@ useHead({ title: '一周饭单 · 食上最强' })
   overflow: hidden;
   margin-top: 5px;
   color: var(--text);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.35;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -643,14 +642,14 @@ useHead({ title: '一周饭单 · 食上最强' })
 .meal-slot small {
   margin-top: 3px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .slot-empty {
   display: block;
   margin-top: 13px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .slot-remove {
@@ -720,7 +719,7 @@ useHead({ title: '一周饭单 · 食上最强' })
   background: transparent;
   color: var(--faint);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -765,7 +764,7 @@ useHead({ title: '一周饭单 · 食上最强' })
 .picker-item strong {
   display: block;
   overflow: hidden;
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -774,7 +773,7 @@ useHead({ title: '一周饭单 · 食上最强' })
   display: block;
   margin-top: 2px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .picker-item :deep(.iconify) {
@@ -796,7 +795,7 @@ useHead({ title: '一周饭单 · 食上最强' })
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -813,7 +812,7 @@ useHead({ title: '一周饭单 · 食上最强' })
 .shopping-head p:not(.panel-kicker) {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .shopping-empty {
@@ -821,7 +820,7 @@ useHead({ title: '一周饭单 · 食上最强' })
   border: 1px dashed var(--line-strong);
   border-radius: 14px;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .shopping-grid {
@@ -862,7 +861,7 @@ useHead({ title: '一周饭单 · 食上最强' })
 
 .shopping-item strong {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .shopping-item small {
@@ -870,14 +869,14 @@ useHead({ title: '一周饭单 · 食上最强' })
   margin-top: 2px;
   overflow: hidden;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .shopping-item em {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
   white-space: nowrap;
 }

@@ -233,6 +233,7 @@ interface FridgeResponse {
 }
 
 const config = useRuntimeConfig()
+const { fetchIngredientList, fetchFridgeMatches } = useCatalogFallback()
 const category = ref('')
 const keyword = ref('')
 const selectedIds = ref<string[]>([])
@@ -244,7 +245,7 @@ let requestSequence = 0
 
 const { data } = await useAsyncData(
   'fridge-ingredients',
-  () => $fetch<IngredientList>(`${config.public.apiBase}/api/ingredients.php`),
+  () => fetchIngredientList<IngredientList>(),
 )
 
 const categories = computed<Category[]>(() => data.value?.categories ?? [])
@@ -336,9 +337,7 @@ async function loadMatches() {
   error.value = false
 
   try {
-    const response = await $fetch<FridgeResponse>(`${config.public.apiBase}/api/fridge.php`, {
-      query: { ids: selectedIds.value.join(',') },
-    })
+    const response = await fetchFridgeMatches<FridgeResponse>(selectedIds.value)
 
     if (sequence === requestSequence) results.value = response.data
   } catch {

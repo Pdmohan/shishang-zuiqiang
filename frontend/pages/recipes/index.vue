@@ -215,6 +215,7 @@ interface RecipeList {
 
 const config = useRuntimeConfig()
 const asset = useAssetPath()
+const { fetchRecipeList } = useCatalogFallback()
 const route = useRoute()
 const router = useRouter()
 const category = ref(typeof route.query.category === 'string' ? route.query.category : '')
@@ -224,7 +225,7 @@ const maxTime = ref<number | null>(null)
 
 const { data, pending, error } = await useAsyncData(
   'recipe-list',
-  () => $fetch<RecipeList>(`${config.public.apiBase}/api/recipes.php`),
+  () => fetchRecipeList<RecipeList>(),
 )
 
 const categories = computed<Category[]>(() => data.value?.categories ?? [])

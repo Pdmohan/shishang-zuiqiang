@@ -93,11 +93,12 @@ const props = defineProps<{
 }>()
 
 const config = useRuntimeConfig()
+const { fetchRecipeList } = useCatalogFallback()
 const activeSet = ref(0)
 
 const { data } = await useAsyncData(
   'recipe-pairing-pool',
-  () => $fetch<PairRecipeResponse>(`${config.public.apiBase}/api/recipes.php`),
+  () => fetchRecipeList<PairRecipeResponse>(),
 )
 
 const difficultyText: Record<string, string> = {

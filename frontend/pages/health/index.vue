@@ -63,13 +63,14 @@ interface RecipeList {
 }
 
 const config = useRuntimeConfig()
+const { fetchRecipeList } = useCatalogFallback()
 const { user, ready } = useAuth()
 const { openAuthModal } = useAuthModal()
 const { records } = useCookingHistory()
 
 const { data } = await useAsyncData(
   'health-recipes',
-  () => $fetch<RecipeList>(`${config.public.apiBase}/api/recipes.php`),
+  () => fetchRecipeList<RecipeList>(),
 )
 
 const healthRecipes = computed<RecipeSummary[]>(() => {

@@ -56,6 +56,7 @@ const props = defineProps<{
 }>()
 
 const config = useRuntimeConfig()
+const { fetchRecipeListByCategory } = useCatalogFallback()
 const difficultyText: Record<string, string> = {
   easy: '新手友好',
   medium: '需要些功夫',
@@ -64,9 +65,7 @@ const difficultyText: Record<string, string> = {
 
 const { data } = await useAsyncData(
   'related-recipes',
-  () => $fetch<RelatedResponse>(`${config.public.apiBase}/api/recipes.php`, {
-    query: { category: props.category },
-  }),
+  () => fetchRecipeListByCategory<RelatedResponse>(props.category),
   { watch: [() => props.category] },
 )
 

@@ -292,6 +292,7 @@ interface UploadResponse {
 }
 
 const config = useRuntimeConfig()
+const { fetchRecipeList, fetchIngredientList } = useCatalogFallback()
 const { user, ready: authReady } = useAuth()
 const { openAuthModal } = useAuthModal()
 const submitting = ref(false)
@@ -326,12 +327,12 @@ const form = reactive({
 
 const { data: recipeData } = await useAsyncData(
   'submit-categories',
-  () => $fetch<RecipeList>(`${config.public.apiBase}/api/recipes.php`),
+  () => fetchRecipeList<RecipeList>(),
 )
 
 const { data: ingredientData } = await useAsyncData(
   'submit-ingredients',
-  () => $fetch<IngredientList>(`${config.public.apiBase}/api/ingredients.php`),
+  () => fetchIngredientList<IngredientList>(),
 )
 
 const categories = computed<Category[]>(() => recipeData.value?.categories ?? [])

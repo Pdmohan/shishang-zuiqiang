@@ -193,6 +193,7 @@ async function ensureCatalog() {
   if (catalogReady.value || catalogLoading.value) return
 
   catalogLoading.value = true
+  let loaded = false
   const [recipeResponse, ingredientResponse] = await Promise.allSettled([
     fetchRecipeList<{ categories: Array<{ id: string, name: string }>, data: LauncherRecipe[] }>(),
     fetchIngredientList<{ categories: Array<{ id: string, name: string }>, data: LauncherIngredient[] }>(),
@@ -206,6 +207,7 @@ async function ensureCatalog() {
       ...recipe,
       categoryName: categories[recipe.category] ?? recipe.category,
     }))
+    loaded = true
   }
 
   if (ingredientResponse.status === 'fulfilled') {
@@ -216,19 +218,21 @@ async function ensureCatalog() {
       ...ingredient,
       categoryName: categories[ingredient.category] ?? ingredient.category,
     }))
+    loaded = true
   }
 
-  catalogReady.value = true
+  catalogReady.value = loaded
   catalogLoading.value = false
 }
 
-function openLauncher() {
-  isOpen.value = true
+watch(isOpen, (open: boolean) => {
+  if (!open) return
+
   query.value = ''
   activeIndex.value = 0
   void ensureCatalog()
   nextTick(() => searchInput.value?.focus())
-}
+})
 
 function goTo(target: string) {
   close()
@@ -259,14 +263,18 @@ function handleKeydown(event: KeyboardEvent) {
 function handleGlobalKeydown(event: KeyboardEvent) {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault()
-    isOpen.value ? close() : openLauncher()
+    if (isOpen.value) close()
+    else isOpen.value = true
     return
   }
 
   if (isOpen.value && event.key === 'Escape') close()
 }
 
-onMounted(() => document.addEventListener('keydown', handleGlobalKeydown))
+onMounted(() => {
+  document.addEventListener('keydown', handleGlobalKeydown)
+  void ensureCatalog()
+})
 onBeforeUnmount(() => document.removeEventListener('keydown', handleGlobalKeydown))
 </script>
 

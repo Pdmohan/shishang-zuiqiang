@@ -3,9 +3,12 @@ export default defineNuxtPlugin(() => {
 
   const baseURL = useRuntimeConfig().app.baseURL || '/'
   const register = () => {
-    navigator.serviceWorker.register(`${baseURL}sw.js`).catch(() => {
-      // 离线缓存失败时不影响在线使用
-    })
+    navigator.serviceWorker
+      .register(`${baseURL}sw.js`, { updateViaCache: 'none' })
+      .then(registration => registration.update())
+      .catch(() => {
+        // 离线缓存失败时不影响在线使用
+      })
   }
 
   if (document.readyState === 'complete') {

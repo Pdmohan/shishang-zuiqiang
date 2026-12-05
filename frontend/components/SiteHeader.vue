@@ -29,6 +29,17 @@
         </NuxtLink>
       </nav>
       <div class="header-actions">
+        <button
+          type="button"
+          class="quick-launch-trigger"
+          aria-label="打开快速搜索（Ctrl K）"
+          title="快速搜索（Ctrl K）"
+          @click="openLauncher()"
+        >
+          <UIcon name="i-ri-search-line" size="16" />
+          <span class="quick-label">搜索</span>
+          <kbd>Ctrl K</kbd>
+        </button>
         <ThemeToggle />
         <button
           v-if="!user"
@@ -59,6 +70,7 @@ const route = useRoute()
 const { favorites } = useFavorites()
 const { user } = useAuth()
 const { openAuthModal } = useAuthModal()
+const { open: openLauncher } = useQuickLauncher()
 
 const isActive = (prefix: string) => route.path === prefix || route.path.startsWith(`${prefix}/`)
 </script>
@@ -69,6 +81,42 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
   align-items: center;
   gap: 14px;
   min-width: 0;
+}
+
+.quick-launch-trigger {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.quick-launch-trigger:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.quick-launch-trigger kbd {
+  padding: 2px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--faint);
+  font: 600 12px/1 Inter, sans-serif;
+}
+
+.quick-label {
+  color: inherit;
 }
 
 .nav-count {
@@ -121,6 +169,11 @@ const isActive = (prefix: string) => route.path === prefix || route.path.startsW
 @media (max-width: 700px) {
   .header-actions {
     gap: 14px;
+  }
+
+  .quick-label,
+  .quick-launch-trigger kbd {
+    display: none;
   }
 
   .account-label {

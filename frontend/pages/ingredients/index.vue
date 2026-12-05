@@ -121,6 +121,8 @@
               </div>
             </dl>
 
+            <IngredientNutrition :name="detail.name" />
+
             <IngredientSubstitutes :items="[detail]" compact />
 
             <h3 class="recipes-title">能做的菜 <span class="site-muted">· {{ detail.recipes.length }} 道</span></h3>

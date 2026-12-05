@@ -182,6 +182,7 @@ interface CanteenResponse {
 }
 
 const config = useRuntimeConfig()
+const { fetchCanteenList } = useCatalogFallback()
 const route = useRoute()
 const canteenFilter = ref('')
 const budgetFilter = ref('')
@@ -191,7 +192,7 @@ const activeWindowId = computed(() => typeof route.query.window === 'string' ? r
 
 const { data, pending, error } = await useAsyncData(
   'canteens',
-  () => $fetch<CanteenResponse>(`${config.public.apiBase}/api/canteens.php`),
+  () => fetchCanteenList<CanteenResponse>(),
 )
 
 const canteens = computed<Canteen[]>(() => data.value?.canteens ?? [])

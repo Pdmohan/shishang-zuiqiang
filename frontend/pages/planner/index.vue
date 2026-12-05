@@ -236,6 +236,7 @@ interface ShoppingDisplayItem {
 }
 
 const config = useRuntimeConfig()
+const { fetchRecipeList, fetchRecipeBatch } = useCatalogFallback()
 const {
   meals,
   plannedRecipes,
@@ -278,7 +279,7 @@ const todayId = computed<PlanDay>(() => {
 
 const { data: recipeData } = await useAsyncData(
   'planner-recipes',
-  () => $fetch<RecipeList>(`${config.public.apiBase}/api/recipes.php`),
+  () => fetchRecipeList<RecipeList>(),
 )
 
 const categories = computed(() => recipeData.value?.categories ?? [])
@@ -344,9 +345,7 @@ watch(detailSignature, async (signature: string) => {
   detailsLoading.value = true
 
   try {
-    const response = await $fetch<BatchResponse>(`${config.public.apiBase}/api/recipe-batch.php`, {
-      query: { ids: signature },
-    })
+    const response = await fetchRecipeBatch<BatchResponse>(signature.split(',').filter(Boolean))
     details.value = Object.fromEntries(response.data.map(recipe => [recipe.id, recipe]))
   } catch {
     details.value = {}

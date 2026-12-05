@@ -274,6 +274,7 @@ interface MenuRecipe {
 
 const config = useRuntimeConfig()
 const asset = useAssetPath()
+const { fetchRecipeList, fetchIngredientList } = useCatalogFallback()
 const heroImage = `url('${asset('/images/hero-dining.jpg')}')`
 const apiState = ref<'checking' | 'online' | 'offline'>('checking')
 const apiMessage = computed(() => {
@@ -416,8 +417,8 @@ const featuredFoods = [
 onMounted(async () => {
   const [healthResult, recipeResult, ingredientResult] = await Promise.allSettled([
     $fetch<ApiHealth>(`${config.public.apiBase}/api/health.php`),
-    $fetch<RecipeList>(`${config.public.apiBase}/api/recipes.php`),
-    $fetch<IngredientList>(`${config.public.apiBase}/api/ingredients.php`),
+    fetchRecipeList<RecipeList>(),
+    fetchIngredientList<IngredientList>(),
   ])
 
   apiState.value = healthResult.status === 'fulfilled' && healthResult.value.status === 'ok'

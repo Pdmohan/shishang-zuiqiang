@@ -401,6 +401,7 @@ interface RecipeResponse {
 
 const route = useRoute()
 const config = useRuntimeConfig()
+const { fetchRecipeDetail } = useCatalogFallback()
 const id = computed(() => String(route.params.id))
 
 // 取不到菜谱时不能返回 null：useAsyncData 视 null/undefined 为「没拿到数据」，
@@ -409,7 +410,7 @@ const id = computed(() => String(route.params.id))
 const MISSING = { __missing: true } as unknown as RecipeDetail
 const { data, pending } = await useAsyncData(
   () => `recipe-${id.value}`,
-  () => $fetch<RecipeResponse>(`${config.public.apiBase}/api/recipe.php`, { query: { id: id.value } })
+  () => fetchRecipeDetail<RecipeResponse>(id.value)
     .then(res => res.data)
     .catch(() => MISSING),
 

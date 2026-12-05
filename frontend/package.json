@@ -6,6 +6,7 @@
     "dev": "nuxt dev",
     "build": "nuxt build",
     "generate": "nuxt generate",
+    "snapshot:catalog": "node scripts/snapshot-catalog.mjs",
     "preview": "nuxt preview",
     "typecheck": "nuxt typecheck"
   },

@@ -178,6 +178,7 @@ npm run preview
 - [账号 API](docs/account-api.md)
 - [社区与个性化 API](docs/community-api.md)
 - [投稿配图接口](docs/upload-api.md)
+- [客户端（小程序 / APK）](clients/README.md)
 - [健康饮食规划](docs/health-planning.md)
 - [天气与地区风味](docs/weather-food.md)
 - [后台数据管理](docs/admin-console.md)

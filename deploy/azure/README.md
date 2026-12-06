@@ -30,6 +30,15 @@
 
 绑定自有域名时，把 A 记录指向 VM 公网 IP。
 
+也可以直接用 Azure 自带 DNS 名称标签，无需购买域名：
+
+1. Azure 门户 → **公共 IP 地址** → 选择 VM 的公网 IP → **配置**
+2. 设置 **DNS 名称标签**，例如 `shishang-zuiqiang`
+3. 得到 `shishang-zuiqiang.<区域>.cloudapp.azure.com`（例如 East Asia 为 `eastasia`）
+4. 把该域名作为 `DOMAIN` 重新运行部署脚本，或执行 `certbot --nginx -d <域名>` 签发证书
+
+Let's Encrypt 不签发裸 IP 证书。没有域名时只能通过 HTTP 使用裸 IP；本脚本会把 `http://<公网IP>` 301 到 `https://<DOMAIN>`，因此建议始终配置一个域名。
+
 ## 3. 首次部署
 
 ```bash

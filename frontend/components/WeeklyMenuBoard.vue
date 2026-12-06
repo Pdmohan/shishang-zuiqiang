@@ -32,11 +32,11 @@
       <Transition name="week-swap" mode="out-in">
         <div :key="`${activeDay}-${seed}`" class="meal-pair">
           <NuxtLink
-            v-for="meal in meals"
+            v-for="(meal, index) in meals"
             :key="meal.id"
             :to="`/recipes/${meal.id}`"
             class="meal-card"
-            :style="recipeToneStyle(meal.category)"
+            :style="{ ...recipeToneStyle(meal.category), '--meal-weight': mealWeights[index] }"
           >
             <span class="meal-slot">
               <UIcon :name="meal.slotIcon" size="15" />
@@ -156,6 +156,16 @@ const activeDayLabel = computed(() => days[activeDay.value]?.name ?? '今天')
 const totalTime = computed<number>(() =>
   meals.value.reduce((sum: number, meal: WeekRecipe & { slot: string, slotIcon: string }) => sum + meal.time, 0),
 )
+const mealWeights = computed<number[]>(() => {
+  return meals.value.map((meal: WeekRecipe & { slot: string, slotIcon: string }) => {
+    if (meal.time <= 15) return 1
+    if (meal.time <= 30) return 1.18
+    if (meal.time <= 45) return 1.34
+    if (meal.time <= 60) return 1.5
+    if (meal.time <= 90) return 1.68
+    return 1.85
+  })
+})
 const categoryCount = computed<number>(() =>
   new Set(meals.value.map((meal: WeekRecipe & { slot: string, slotIcon: string }) => meal.categoryName)).size,
 )
@@ -333,15 +343,17 @@ watch(
 }
 
 .meal-pair {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  align-items: stretch;
   gap: 10px;
 }
 
 .meal-card {
   position: relative;
   display: flex;
+  flex: var(--meal-weight, 1) 1 0;
   flex-direction: column;
+  min-width: 0;
   min-height: 192px;
   overflow: hidden;
   padding: 20px;
@@ -551,7 +563,12 @@ watch(
     grid-template-columns: 1fr;
   }
 
+  .meal-pair {
+    flex-direction: column;
+  }
+
   .meal-card {
+    flex: none;
     min-height: 165px;
   }
 

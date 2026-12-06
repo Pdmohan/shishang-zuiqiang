@@ -15,6 +15,8 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 echo "==> Updating source"
+# storage/ is owned by www-data; git needs write access to tracked files inside it.
+chown -R "$APP_USER":www-data "$APP_DIR/backend/storage"
 sudo -u "$APP_USER" git -C "$APP_DIR" fetch --depth 1 origin "$BRANCH"
 sudo -u "$APP_USER" git -C "$APP_DIR" reset --hard "origin/$BRANCH"
 
@@ -31,6 +33,7 @@ set +a
 cd "$APP_DIR/backend"
 "php${PHP_VERSION}" bin/db-migrate.php
 chown -R www-data:www-data "$APP_DIR/backend/storage"
+chown "$APP_USER":www-data "$APP_DIR/backend/storage/.gitignore" 2>/dev/null || true
 
 echo "==> Restarting services"
 systemctl restart shishang-frontend

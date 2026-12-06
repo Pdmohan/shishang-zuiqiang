@@ -58,6 +58,8 @@ mkdir -p "$(dirname "$APP_DIR")"
 if [ ! -d "$APP_DIR/.git" ]; then
   git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$APP_DIR"
 else
+  # storage/ is owned by www-data after the first run; give git write access back.
+  chown -R "$APP_USER":www-data "$APP_DIR/backend/storage" 2>/dev/null || true
   git -C "$APP_DIR" fetch --depth 1 origin "$BRANCH"
   git -C "$APP_DIR" reset --hard "origin/$BRANCH"
 fi
@@ -72,6 +74,7 @@ mkdir -p \
   "$APP_DIR/backend/storage/audit" \
   "$APP_DIR/backend/storage/uploads"
 chown -R www-data:www-data "$APP_DIR/backend/storage"
+chown "$APP_USER":www-data "$APP_DIR/backend/storage/.gitignore" 2>/dev/null || true
 find "$APP_DIR/backend/storage" -type d -exec chmod 775 {} +
 
 echo "==> Configuring MySQL"
@@ -146,6 +149,7 @@ DB_USER="$DB_USER" \
 DB_PASSWORD="$DB_PASSWORD" \
 "php${PHP_VERSION}" bin/db-migrate.php
 chown -R www-data:www-data "$APP_DIR/backend/storage"
+chown "$APP_USER":www-data "$APP_DIR/backend/storage/.gitignore" 2>/dev/null || true
 
 echo "==> Configuring frontend service"
 cat >/etc/systemd/system/shishang-frontend.service <<SERVICE

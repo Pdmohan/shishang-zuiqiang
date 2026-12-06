@@ -193,6 +193,18 @@ NUXT_PUBLIC_API_BASE=https://你的后端域名
 
 请勿把真实密码、API Key、数据库连接串或其他密钥提交到仓库。
 
+## 服务器部署（Azure）
+
+完整前后端（Nuxt SSR + PHP API + MySQL）可部署到一台 Ubuntu 24.04 虚拟机。首次部署与日常更新脚本、Azure NSG 端口配置、HTTPS 证书和排查步骤见 [deploy/azure/README.md](deploy/azure/README.md)。
+
+```bash
+# 首次部署
+sudo DOMAIN=your.domain PUBLIC_IP=1.2.3.4 bash deploy/azure/deploy.sh
+
+# 后续更新
+sudo bash deploy/azure/update.sh
+```
+
 ## 团队协作
 
 1. 从 `main` 创建功能分支，例如 `feature/food-search`。

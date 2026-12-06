@@ -230,6 +230,11 @@
 </template>
 
 <script setup lang="ts">
+useSeoMeta({
+  title: '食上最强 · 校园美食发现与拼饭协作',
+  description: '从食堂窗口到校门口的小店，发现菜谱、记录口味、约上同学一起吃饭。',
+})
+
 interface ApiHealth {
   status: string
   service: string

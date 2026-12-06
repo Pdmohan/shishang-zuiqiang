@@ -178,10 +178,10 @@ systemctl daemon-reload
 systemctl enable --now shishang-frontend
 
 echo "==> Configuring Nginx"
-SERVER_NAMES="${DOMAIN} ${PUBLIC_IP}"
-SERVER_NAMES="$(echo "$SERVER_NAMES" | xargs)"
-if [ -z "$SERVER_NAMES" ]; then
-  SERVER_NAMES="_"
+if [ -n "$DOMAIN" ]; then
+  SERVER_NAMES="$DOMAIN"
+else
+  SERVER_NAMES="${PUBLIC_IP:-_}"
 fi
 
 cat >/etc/nginx/sites-available/shishang.conf <<NGINX
@@ -243,6 +243,19 @@ NGINX
 
 ln -sf /etc/nginx/sites-available/shishang.conf /etc/nginx/sites-enabled/shishang.conf
 rm -f /etc/nginx/sites-enabled/default
+
+if [ -n "$DOMAIN" ] && [ -n "$PUBLIC_IP" ]; then
+  cat >>/etc/nginx/sites-available/shishang.conf <<NGINX
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${PUBLIC_IP};
+    return 301 https://${DOMAIN}\$request_uri;
+}
+NGINX
+fi
+
 nginx -t
 systemctl restart "php${PHP_VERSION}-fpm"
 systemctl restart shishang-frontend
@@ -254,8 +267,11 @@ ufw allow 'Nginx Full'
 ufw --force enable
 
 if [ -n "$DOMAIN" ] && [ "${SKIP_CERTBOT:-0}" != "1" ]; then
-  echo "==> Requesting HTTPS certificate"
-  if ! certbot certificates 2>/dev/null | grep -q "Certificate Name: ${DOMAIN}"; then
+  if [ -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" ]; then
+    echo "==> Reinstalling existing HTTPS certificate"
+    certbot install --nginx --cert-name "$DOMAIN" --redirect --non-interactive || true
+  else
+    echo "==> Requesting HTTPS certificate"
     certbot --nginx \
       -d "$DOMAIN" \
       --non-interactive \

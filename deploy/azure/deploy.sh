@@ -189,6 +189,16 @@ server {
     root ${APP_DIR}/frontend/.output/public;
     client_max_body_size 12m;
 
+    # @nuxt/icon fetches extra icon data from Nitro at /api/_nuxt_icon.
+    location ^~ /api/_nuxt_icon/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+    }
+
     location ^~ /api {
         include fastcgi_params;
         fastcgi_pass unix:/run/php/php${PHP_VERSION}-fpm-shishang.sock;

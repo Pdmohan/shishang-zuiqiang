@@ -80,7 +80,12 @@
           </template>
         </aside>
 
-        <section class="detail" aria-live="polite">
+        <section
+          ref="detailPanel"
+          class="detail"
+          :class="{ 'detail-focus': detailFocus }"
+          aria-live="polite"
+        >
           <div v-if="!selectedId" class="detail-empty">
             <span class="detail-empty-icon">
               <UIcon name="i-ri-leaf-line" size="28" />
@@ -205,6 +210,9 @@ const { fetchIngredientList, fetchIngredientDetail } = useCatalogFallback()
 const category = ref(typeof route.query.category === 'string' ? route.query.category : '')
 const keyword = ref('')
 const selectedId = computed(() => (typeof route.query.id === 'string' ? route.query.id : ''))
+const detailPanel = ref<HTMLElement | null>(null)
+const detailFocus = ref(false)
+let detailFocusTimer: ReturnType<typeof setTimeout> | undefined
 
 const { data: list, pending: listPending, error: listError } = await useAsyncData(
   'ingredient-list',
@@ -269,6 +277,30 @@ const seasoningRecipes = computed(() => detail.value?.recipes.filter((item: Ingr
 function selectCategory(value: string) {
   category.value = value
 }
+
+async function revealDetail(id: string, previous: string) {
+  if (!id || id === previous) return
+
+  await nextTick()
+  const panel = detailPanel.value
+  if (!panel) return
+
+  const rect = panel.getBoundingClientRect()
+  if (rect.top < 88 || rect.top > window.innerHeight * 0.82) {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  detailFocus.value = false
+  await nextTick()
+  detailFocus.value = true
+  clearTimeout(detailFocusTimer)
+  detailFocusTimer = setTimeout(() => {
+    detailFocus.value = false
+  }, 1400)
+}
+
+watch(selectedId, revealDetail)
+onUnmounted(() => clearTimeout(detailFocusTimer))
 
 useHead({ title: '食材 · 食上最强' })
 </script>
@@ -408,6 +440,23 @@ useHead({ title: '食材 · 食上最强' })
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--surface-soft);
+  scroll-margin-top: 96px;
+}
+
+.detail-focus {
+  animation: detail-focus-ring 1.2s ease;
+}
+
+@keyframes detail-focus-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 42%, transparent);
+  }
+  45% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
 }
 
 .detail-empty {

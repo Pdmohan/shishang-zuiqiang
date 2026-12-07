@@ -42,6 +42,13 @@ nginx -t
 systemctl reload nginx
 
 echo "==> Health check"
-curl -fsS http://127.0.0.1/api/health.php
-echo
-curl -sS -o /dev/null -w "frontend_http=%{http_code}\n" http://127.0.0.1/
+CERT_DOMAIN="$(find /etc/letsencrypt/live -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | head -n 1)"
+if [ -n "$CERT_DOMAIN" ]; then
+  curl -kfsS -H "Host: ${CERT_DOMAIN}" https://127.0.0.1/api/health.php
+  echo
+  curl -ksS -o /dev/null -w "frontend_https=%{http_code}\n" -H "Host: ${CERT_DOMAIN}" https://127.0.0.1/
+else
+  curl -fsS http://127.0.0.1/api/health.php
+  echo
+  curl -sS -o /dev/null -w "frontend_http=%{http_code}\n" http://127.0.0.1/
+fi

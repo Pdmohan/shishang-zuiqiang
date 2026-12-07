@@ -282,9 +282,15 @@ if [ -n "$DOMAIN" ] && [ "${SKIP_CERTBOT:-0}" != "1" ]; then
 fi
 
 echo "==> Verifying local services"
-curl -fsS http://127.0.0.1/api/health.php
-echo
-curl -sS -o /dev/null -w "frontend_http=%{http_code}\n" http://127.0.0.1/
+if [ -n "$DOMAIN" ] && [ -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" ]; then
+  curl -kfsS -H "Host: ${DOMAIN}" https://127.0.0.1/api/health.php
+  echo
+  curl -ksS -o /dev/null -w "frontend_https=%{http_code}\n" -H "Host: ${DOMAIN}" https://127.0.0.1/
+else
+  curl -fsS http://127.0.0.1/api/health.php
+  echo
+  curl -sS -o /dev/null -w "frontend_http=%{http_code}\n" http://127.0.0.1/
+fi
 systemctl --no-pager --full status shishang-frontend | sed -n '1,12p'
 
 echo "==> Deployment complete"
